@@ -1,0 +1,3 @@
+vm1->10.10.1.12 rtt min/avg/max/mdev = 0.354/0.540/2.729/0.341 ms
+vm1->10.10.1.13 rtt min/avg/max/mdev = 0.541/0.779/3.862/0.375 ms
+vm2->10.10.1.13 rtt min/avg/max/mdev = 0.568/0.735/2.370/0.190 ms

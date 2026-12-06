@@ -1,0 +1,17 @@
+{
+    "name": "ebar-cc",
+    "version": "2.0.0",
+    "description": "Evidence-Bound Audit Record (EBAR) chaincode with model and explainer registries",
+    "main": "index.js",
+    "engines": { "node": ">=20" },
+    "scripts": {
+        "start": "fabric-chaincode-node start",
+        "test": "node --test test/*.test.js"
+    },
+    "engineStrict": true,
+    "license": "Apache-2.0",
+    "dependencies": {
+        "fabric-contract-api": "~2.5",
+        "fabric-shim": "~2.5"
+    }
+}

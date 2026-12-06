@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EBAR v2 (Evidence-Bound Audit Record)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["v","uavId","ctr","tsClient","p_q","hWin","modelId","round","aggId","cfgId","hBg","hPhi","hCtx","casPtr"],
+  "properties": {
+    "v":        {"const": 2},
+    "uavId":    {"type": "string", "pattern": "^[A-Za-z0-9_-]{1,64}$"},
+    "ctr":      {"type": "integer", "minimum": 1},
+    "tsClient": {"type": "integer", "description": "unix ms; chaincode checks |tsClient - txTs| <= 30000"},
+    "p_q":      {"type": "integer", "minimum": 0, "maximum": 1000000, "description": "attack-risk p quantised at 1e-6; trust s = 1 - p"},
+    "hWin":     {"$ref": "#/$defs/h"},
+    "modelId":  {"$ref": "#/$defs/h", "description": "= hTheta of a ModelRegistry entry"},
+    "round":    {"type": "integer", "minimum": 0},
+    "aggId":    {"type": "string", "enum": ["fedavg","krum","multikrum","trmean","median","bulyan","cclip","repgate","central"]},
+    "cfgId":    {"$ref": "#/$defs/h", "description": "hash of canonical explainer config; must exist in ExplainerRegistry"},
+    "hBg":      {"$ref": "#/$defs/h"},
+    "hPhi":     {"$ref": "#/$defs/h"},
+    "hCtx":     {"$ref": "#/$defs/h", "description": "H(modelId||cfgId||hWin||p_q)"},
+    "casPtr":   {"$ref": "#/$defs/h", "description": "content address of the off-chain bundle manifest"},
+    "sigDev":   {"type": "string", "pattern": "^[0-9a-f]{128}$", "description": "optional (X14): UAV Ed25519 signature over htag('dev', {uavId, ctr, tsClient, hWin}); required once the UAV key is enrolled"}
+  },
+  "$defs": { "h": {"type": "string", "pattern": "^[0-9a-f]{64}$"} }
+}

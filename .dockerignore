@@ -1,0 +1,8 @@
+# Keep the build context small; the image only needs the lock file, src/, tests/, tools/.
+*
+!requirements-lock.txt
+!src/
+!tests/
+!tools/
+**/__pycache__
+**/*.pyc

@@ -1,0 +1,26 @@
+{
+ "cpu": "Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz",
+ "python": "3.12.16",
+ "node": "v22.23.5",
+ "python_sign": {
+  "median_us": 47.5,
+  "p99_us": 72.70100000000002,
+  "n": 10000
+ },
+ "python_verify": {
+  "median_us": 137.5,
+  "p99_us": 173.40100000000004,
+  "n": 10000
+ },
+ "node_sign": {
+  "median_us": 39.1,
+  "p99_us": 70.50100000000002,
+  "n": 10000
+ },
+ "node_verify": {
+  "median_us": 116.0,
+  "p99_us": 188.90899000000022,
+  "n": 10000
+ },
+ "note": "python times include the htag message digest and hex encoding (device.sign / device.verify)"
+}

@@ -1,0 +1,163 @@
+(* X18: symbolic model of EBAR (docs/preregistration.md "X15-X19"). Template: tools/x18_proverif.sh fills
+   @SEED@ (seed rule) and @READSET@ (Fabric read-set check on the device key) and writes three variants.
+
+   Abstractions (stated in the paper):
+   - Dolev-Yao network; SHA-256 and signatures are ideal (free constructors). No probabilities, no time.
+   - Org1 (operator, scoring service, aggregator, CAS) is compromised: its signing key is public.
+   - Fabric: a transaction commits if it carries a valid endorsement from an honest organisation (Org2 or Org3).
+     With OutOf(2) and only Org1 corrupt this is the same condition. Ordering is not modelled.
+   - The record counter is abstracted as a fresh name per decision (uniqueness, not order).
+   - A mission has two planned decision slots (abstracts count >= minCount).
+   - Explanations are a deterministic function explain(theta, window, background, seed). *)
+
+free c: channel.
+
+type skey.
+type pkey.
+fun pk(skey): pkey.
+fun sign(bitstring, skey): bitstring.
+reduc forall m: bitstring, k: skey; checksign(sign(m, k), pk(k)) = m.
+reduc forall m: bitstring, k: skey; getmsg(sign(m, k)) = m.
+
+fun h(bitstring): bitstring.
+fun explain(bitstring, bitstring, bitstring, bitstring): bitstring.
+fun seedv2(bitstring): bitstring.                          (* one seed per approved configuration *)
+fun seedv1(bitstring, bitstring, bitstring): bitstring.    (* first rule: cfgId, uavId, counter *)
+
+const nosig: bitstring.
+const nodev: pkey.
+const tRec, tCfg, tDev, tModel, tDisp: bitstring.
+
+free sk1: skey.                    (* Org1, compromised *)
+free sk2: skey [private].          (* Org2, regulator *)
+free sk3: skey [private].          (* Org3, hospital *)
+free skr: skey [private].          (* the regulator's client identity (Org2MSP); not a peer key *)
+
+table models(bitstring).
+table cfgs(bitstring, bitstring).                                  (* cfgId, hBg *)
+table devices(bitstring, pkey).                                    (* uavId, device key *)
+table ledger(bitstring, bitstring, bitstring, bitstring, bitstring, bitstring). (* uav, ctr, hWin, modelId, cfgId, hPhi *)
+table dispatches(bitstring, bitstring, bitstring, bitstring).      (* mission, uav, slot 1, slot 2 *)
+
+event ModelRegistered(bitstring).
+event CfgApproved(bitstring).
+event Enrolled(bitstring, pkey).
+event UAVSigned(bitstring, bitstring, bitstring).
+event CommittedRec(bitstring, bitstring, bitstring, bitstring, bitstring, bitstring).
+event CommittedEnrolled(bitstring, bitstring, bitstring).
+event DispatchCommitted(bitstring, bitstring, bitstring, bitstring).
+event MissionComplete(bitstring, bitstring, bitstring, bitstring).
+event RapAccept(bitstring, bitstring, bitstring, bitstring, bitstring, bitstring).
+event RapAcceptU(bitstring, bitstring, bitstring, bitstring).
+
+(* P3 registry consistency *)
+query uav: bitstring, ctr: bitstring, hw: bitstring, mid: bitstring, cid: bitstring, hp: bitstring;
+  event(CommittedRec(uav, ctr, hw, mid, cid, hp)) ==> event(ModelRegistered(mid)) && event(CfgApproved(cid)).
+(* P7 input origin *)
+query uav: bitstring, ctr: bitstring, hw: bitstring;
+  event(CommittedEnrolled(uav, ctr, hw)) ==> event(UAVSigned(uav, ctr, hw)).
+(* P1/P4 replay soundness: RAP accepts only committed records *)
+query uav: bitstring, ctr: bitstring, hw: bitstring, mid: bitstring, cid: bitstring, hp: bitstring;
+  event(RapAccept(uav, ctr, hw, mid, cid, hp)) ==> event(CommittedRec(uav, ctr, hw, mid, cid, hp)).
+(* P6 explanation uniqueness *)
+query hw: bitstring, mid: bitstring, cid: bitstring, hp1: bitstring, hp2: bitstring;
+  event(RapAcceptU(hw, mid, cid, hp1)) && event(RapAcceptU(hw, mid, cid, hp2)) ==> hp1 = hp2.
+(* P5 omission evidence *)
+(* variables only in the conclusion are existential *)
+query ms: bitstring, uav: bitstring, s1: bitstring, s2: bitstring, hw1: bitstring, m1: bitstring, c1: bitstring,
+      p1: bitstring, hw2: bitstring, m2: bitstring, c2: bitstring, p2: bitstring;
+  event(MissionComplete(ms, uav, s1, s2)) ==> event(DispatchCommitted(ms, uav, s1, s2))
+     && event(CommittedRec(uav, s1, hw1, m1, c1, p1)) && event(CommittedRec(uav, s2, hw2, m2, c2, p2)).
+(* sanity: the regulator's and hospital's keys stay secret *)
+query attacker(sk2).
+query attacker(sk3).
+query attacker(skr).
+
+(* An honest endorsing peer (Org2 or Org3): runs the chaincode checks on its state and signs the result.
+   For records it also signs what it read for the device key (the read set). *)
+let Peer(skp: skey) =
+  ( ! in(c, (=tRec, uav: bitstring, ctr: bitstring, hw: bitstring, mid: bitstring, cid: bitstring, hp: bitstring, sd: bitstring));
+      get models(=mid) in
+      get cfgs(=cid, hbg) in
+      get devices(=uav, pkd) in
+        (if checksign(sd, pkd) = (uav, ctr, hw) then
+           out(c, sign((tRec, uav, ctr, hw, mid, cid, hp, sd, pkd), skp)))
+      else
+        (if sd = nosig then out(c, sign((tRec, uav, ctr, hw, mid, cid, hp, sd, nodev), skp))) )
+| ( ! in(c, (=tCfg, cid: bitstring, hbg: bitstring, cs: bitstring));
+      if checksign(cs, pk(skr)) = (tCfg, cid, hbg) then out(c, sign((tCfg, cid, hbg), skp)) )
+| ( ! in(c, (=tDev, uav: bitstring, pkd: pkey, cs: bitstring));
+      if checksign(cs, pk(skr)) = (tDev, uav, pkd) then
+        get devices(=uav, x) in 0 else
+        get ledger(=uav, a, b, d, e, f) in 0 else           (* ALREADY_ACTIVE *)
+        out(c, sign((tDev, uav, pkd), skp)) )
+| ( ! in(c, (=tModel, mid: bitstring)); out(c, sign((tModel, mid), skp)) )        (* any aggregator model *)
+| ( ! in(c, (=tDisp, ms: bitstring, uav: bitstring, s1: bitstring, s2: bitstring));
+      get dispatches(=ms, u, x1, x2) in 0 else out(c, sign((tDisp, ms, uav, s1, s2), skp)) ).
+
+(* total check: true iff e is k's signature on m; never fails, so the disjunction below is well defined *)
+fun okby(bitstring, pkey, bitstring): bool
+  reduc forall m: bitstring, k: skey; okby(sign(m, k), pk(k), m) = true
+  otherwise forall e: bitstring, p: pkey, m: bitstring; okby(e, p, m) = false.
+letfun honest(m: bitstring, e: bitstring) = okby(e, pk(sk2), m) || okby(e, pk(sk3), m).
+
+(* The committer: applies a transaction that carries an honest endorsement (and re-checks the read set). *)
+let Committer =
+  ( ! in(c, (uav: bitstring, ctr: bitstring, hw: bitstring, mid: bitstring, cid: bitstring, hp: bitstring, sd: bitstring,
+             rd: pkey, e: bitstring));
+      if honest((tRec, uav, ctr, hw, mid, cid, hp, sd, rd), e) then
+      get ledger(=uav, =ctr, a, b, d, f) in 0 else
+      @READSET@
+        event CommittedRec(uav, ctr, hw, mid, cid, hp);
+        insert ledger(uav, ctr, hw, mid, cid, hp);
+        get devices(=uav, pkd) in event CommittedEnrolled(uav, ctr, hw) )
+| ( ! in(c, (cid: bitstring, hbg: bitstring, e: bitstring));
+      if honest((tCfg, cid, hbg), e) then insert cfgs(cid, hbg) )
+| ( ! in(c, (uav: bitstring, pkd: pkey, e: bitstring));
+      if honest((tDev, uav, pkd), e) then
+      get devices(=uav, x) in 0 else
+      get ledger(=uav, a, b, d, f, g) in 0 else             (* read set: ALREADY_ACTIVE and DUPLICATE re-checked *)
+      insert devices(uav, pkd) )
+| ( ! in(c, (mid: bitstring, e: bitstring));
+      if honest((tModel, mid), e) then event ModelRegistered(mid); insert models(mid) )
+| ( ! in(c, (ms: bitstring, uav: bitstring, s1: bitstring, s2: bitstring, e: bitstring));
+      if honest((tDisp, ms, uav, s1, s2), e) then
+      get dispatches(=ms, u, x1, x2) in 0 else
+      event DispatchCommitted(ms, uav, s1, s2); insert dispatches(ms, uav, s1, s2) ).
+
+(* The regulator approves explainer configurations and enrols UAV keys. *)
+let Regulator =
+  ( ! new bgv: bitstring; new cfgbody: bitstring;
+      let cid = h((cfgbody, h(bgv))) in
+      event CfgApproved(cid);
+      out(c, (bgv, cfgbody, sign((tCfg, cid, h(bgv)), skr))) ).
+
+(* A UAV with a key in secure hardware: enrolled by the regulator, then signs each window it measures. *)
+let UAV =
+  ! new uav: bitstring; new skd: skey;
+    event Enrolled(uav, pk(skd));
+    out(c, (uav, pk(skd), sign((tDev, uav, pk(skd)), skr)));
+    ! new w: bitstring; new ctr: bitstring;
+      event UAVSigned(uav, ctr, h(w));
+      out(c, (w, ctr, sign((uav, ctr, h(w)), skd))).
+
+(* Replay audit by any organisation; the operator serves the bundle. *)
+let RAP =
+  ! in(c, (uav: bitstring, ctr: bitstring, w: bitstring, th: bitstring, bgv: bitstring, ph: bitstring));
+    get ledger(=uav, =ctr, hw, mid, cid, hp) in
+    get cfgs(=cid, hbg) in
+    if h(w) = hw && h(th) = mid && h(bgv) = hbg && h(ph) = hp && ph = explain(th, w, bgv, @SEED@) then
+      event RapAccept(uav, ctr, hw, mid, cid, hp);
+      event RapAcceptU(hw, mid, cid, hp).
+
+(* CheckMission: complete only if both planned slots have committed records. *)
+let Check =
+  ! in(c, ms: bitstring);
+    get dispatches(=ms, uav, s1, s2) in
+    get ledger(=uav, =s1, a1, b1, c1, d1) in
+    get ledger(=uav, =s2, a2, b2, c2, d2) in
+    event MissionComplete(ms, uav, s1, s2).
+
+process
+  out(c, pk(sk2)); out(c, pk(sk3)); out(c, pk(skr));
+  ( Peer(sk2) | Peer(sk3) | Committer | Regulator | UAV | RAP | Check )

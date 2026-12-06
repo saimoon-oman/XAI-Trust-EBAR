@@ -1,0 +1,1 @@
+{"e1_config_hash": "f6d96c79ca87a38958de655fdd84119c54bd65b967db4cec3f0fb33c4f456a73", "dataset": "rflymad", "seed": 3, "n_features": 182, "n_flagged": 1243, "n_windows": 500, "test_f1": 0.6615969581749049, "b_budget": 1000, "seconds": 2527.3}

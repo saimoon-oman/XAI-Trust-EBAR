@@ -1,0 +1,6 @@
+2026-12-05T18:22:25.674Z registry setup ok (try 1)
+2026-12-05T18:22:25.682Z heights before: org1  | org3 
+2026-12-05T18:22:28.779Z caliper record r25 rep1 start
+2026-12-05T18:26:00.995Z caliper record r25 rep1 exit 0
+2026-12-05T18:31:06.247Z heights after: org1  | org3 
+2026-12-05T18:31:06.276Z measure done

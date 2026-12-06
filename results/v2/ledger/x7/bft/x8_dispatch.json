@@ -1,0 +1,57 @@
+{
+ "uavA": "x8a-b361e9",
+ "uavB": "x8b-b361e9",
+ "dispatchA": "OK",
+ "dispatchB": "OK",
+ "recordsA": [
+  "OK",
+  "OK",
+  "OK",
+  "OK",
+  "OK",
+  "OK",
+  "OK"
+ ],
+ "recordsB": [
+  "OK",
+  "OK",
+  "OK",
+  "OK",
+  "OK",
+  "OK",
+  "OK",
+  "OK",
+  "OK",
+  "OK"
+ ],
+ "checkA": {
+  "expected": 10,
+  "present": 7,
+  "shortfall": 3
+ },
+ "checkB": {
+  "expected": 10,
+  "present": 10,
+  "shortfall": 0
+ },
+ "countersA": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "late": "LATE_DISPATCH",
+ "overlap": "OVERLAP",
+ "from_org2": "MSP",
+ "checks": {
+  "a_shortfall_3_no_gap": true,
+  "b_complete": true,
+  "c_late": true,
+  "d_overlap": true,
+  "e_msp": true
+ },
+ "pass": true
+}

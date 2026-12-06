@@ -1,0 +1,1 @@
+Network bring-up failed again 2026-12-02 (addOrg3 FORBIDDEN, orderer not yet serving the channel). Fixed with a readiness wait in up_bft.sh/up_raft4.sh.

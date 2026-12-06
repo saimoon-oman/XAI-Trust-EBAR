@@ -1,0 +1,15 @@
+orderer,group,stage,mean,p50,p95,p99,max
+raft4,edge,score_ms,0.09,0.09,0.12,0.18,
+raft4,edge,explain_ms,20.22,20.13,20.98,22.43,
+raft4,edge,hash_cas_ms,25.46,23.9,27.27,36.38,
+raft4,ledger,submit_ms,20.51,19.74,25.01,34.3,
+raft4,ledger,commit_ms,2074.06,2073.05,2089.44,2100.3,
+raft4,auditor,rap_ms,36.46,35.34,44.04,58.89,
+raft4,total,edge_plus_ledger_ms,,2137.32,2157.05,2170.2,3381.27
+bft,edge,score_ms,0.11,0.1,0.15,0.2,
+bft,edge,explain_ms,26.55,26.08,30.98,35.38,
+bft,edge,hash_cas_ms,28.77,27.25,34.41,37.41,
+bft,ledger,submit_ms,23.94,23.28,28.59,38.99,
+bft,ledger,commit_ms,97.62,103.35,122.5,133.48,
+bft,auditor,rap_ms,40.39,39.84,47.94,50.68,
+bft,total,edge_plus_ledger_ms,,184.53,203.84,221.04,1365.88

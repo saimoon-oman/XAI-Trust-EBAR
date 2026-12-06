@@ -1,0 +1,560 @@
+{
+ "job": "e1",
+ "config_hash": "f6d96c79ca87a38958de655fdd84119c54bd65b967db4cec3f0fb33c4f456a73",
+ "expected_cells": 30,
+ "found_cells": 30,
+ "missing": [],
+ "problems": [],
+ "failed_then_rerun_ok": [
+  [
+   "px4sih",
+   0
+  ],
+  [
+   "px4sih",
+   1
+  ],
+  [
+   "px4sih",
+   2
+  ],
+  [
+   "px4sih",
+   3
+  ],
+  [
+   "px4sih",
+   4
+  ],
+  [
+   "px4sih",
+   5
+  ],
+  [
+   "px4sih",
+   6
+  ],
+  [
+   "px4sih",
+   7
+  ],
+  [
+   "px4sih",
+   8
+  ],
+  [
+   "px4sih",
+   9
+  ],
+  [
+   "uav_attack",
+   0
+  ],
+  [
+   "uav_attack",
+   1
+  ],
+  [
+   "uav_attack",
+   2
+  ],
+  [
+   "uav_attack",
+   3
+  ],
+  [
+   "uav_attack",
+   4
+  ],
+  [
+   "uav_attack",
+   5
+  ],
+  [
+   "uav_attack",
+   6
+  ],
+  [
+   "uav_attack",
+   7
+  ],
+  [
+   "uav_attack",
+   8
+  ],
+  [
+   "uav_attack",
+   9
+  ]
+ ],
+ "failed_not_recovered": [],
+ "shards": [
+  {
+   "source": "results/kaggle/e1/s0/results/e1/shard0",
+   "shard": "shard0",
+   "hours": 0.5564731678697799,
+   "env_present": true,
+   "python": "3.12.3",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "bundle_sha": "032c4e0a09b1",
+   "pip_differences": 0,
+   "failed_cells": [
+    {
+     "cell": [
+      "px4sih",
+      0
+     ],
+     "rc": 1
+    },
+    {
+     "cell": [
+      "px4sih",
+      6
+     ],
+     "rc": 1
+    },
+    {
+     "cell": [
+      "uav_attack",
+      2
+     ],
+     "rc": 1
+    },
+    {
+     "cell": [
+      "uav_attack",
+      8
+     ],
+     "rc": 1
+    }
+   ]
+  },
+  {
+   "source": "results/kaggle/e1/s1/results/e1/shard1",
+   "shard": "shard1",
+   "hours": 0.5701641688744227,
+   "env_present": true,
+   "python": "3.12.3",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "bundle_sha": "032c4e0a09b1",
+   "pip_differences": 0,
+   "failed_cells": [
+    {
+     "cell": [
+      "px4sih",
+      1
+     ],
+     "rc": 1
+    },
+    {
+     "cell": [
+      "px4sih",
+      7
+     ],
+     "rc": 1
+    },
+    {
+     "cell": [
+      "uav_attack",
+      3
+     ],
+     "rc": 1
+    },
+    {
+     "cell": [
+      "uav_attack",
+      9
+     ],
+     "rc": 1
+    }
+   ]
+  },
+  {
+   "source": "results/kaggle/e1/s2/results/e1/shard2",
+   "shard": "shard2",
+   "hours": 0.6119207459025913,
+   "env_present": true,
+   "python": "3.12.3",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "bundle_sha": "032c4e0a09b1",
+   "pip_differences": 0,
+   "failed_cells": [
+    {
+     "cell": [
+      "px4sih",
+      2
+     ],
+     "rc": 1
+    },
+    {
+     "cell": [
+      "px4sih",
+      8
+     ],
+     "rc": 1
+    },
+    {
+     "cell": [
+      "uav_attack",
+      4
+     ],
+     "rc": 1
+    }
+   ]
+  },
+  {
+   "source": "results/kaggle/e1/s3/results/e1/shard3",
+   "shard": "shard3",
+   "hours": 0.62814412481255,
+   "env_present": true,
+   "python": "3.12.3",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "bundle_sha": "032c4e0a09b1",
+   "pip_differences": 0,
+   "failed_cells": [
+    {
+     "cell": [
+      "px4sih",
+      3
+     ],
+     "rc": 1
+    },
+    {
+     "cell": [
+      "px4sih",
+      9
+     ],
+     "rc": 1
+    },
+    {
+     "cell": [
+      "uav_attack",
+      5
+     ],
+     "rc": 1
+    }
+   ]
+  },
+  {
+   "source": "results/kaggle/e1/s4/results/e1/shard4",
+   "shard": "shard4",
+   "hours": 0.40241141193442875,
+   "env_present": true,
+   "python": "3.12.3",
+   "cpu": "AMD EPYC 7B12",
+   "bundle_sha": "032c4e0a09b1",
+   "pip_differences": 0,
+   "failed_cells": [
+    {
+     "cell": [
+      "px4sih",
+      4
+     ],
+     "rc": 1
+    },
+    {
+     "cell": [
+      "uav_attack",
+      0
+     ],
+     "rc": 1
+    },
+    {
+     "cell": [
+      "uav_attack",
+      6
+     ],
+     "rc": 1
+    }
+   ]
+  },
+  {
+   "source": "results/kaggle/e1/s5/results/e1/shard5",
+   "shard": "shard5",
+   "hours": 0.637383250395457,
+   "env_present": true,
+   "python": "3.12.3",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "bundle_sha": "032c4e0a09b1",
+   "pip_differences": 0,
+   "failed_cells": [
+    {
+     "cell": [
+      "px4sih",
+      5
+     ],
+     "rc": 1
+    },
+    {
+     "cell": [
+      "uav_attack",
+      1
+     ],
+     "rc": 1
+    },
+    {
+     "cell": [
+      "uav_attack",
+      7
+     ],
+     "rc": 1
+    }
+   ]
+  },
+  {
+   "source": "results/kaggle/e1_rerun/s0/results/e1/shard0",
+   "shard": "shard0",
+   "hours": 0.07607330911689335,
+   "env_present": true,
+   "python": "3.12.3",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "bundle_sha": "032c4e0a09b1",
+   "pip_differences": 0,
+   "failed_cells": [
+    {
+     "cell": [
+      "px4sih",
+      0
+     ],
+     "rc": 1
+    },
+    {
+     "cell": [
+      "px4sih",
+      5
+     ],
+     "rc": 1
+    },
+    {
+     "cell": [
+      "uav_attack",
+      0
+     ],
+     "rc": 1
+    },
+    {
+     "cell": [
+      "uav_attack",
+      5
+     ],
+     "rc": 1
+    }
+   ]
+  },
+  {
+   "source": "results/kaggle/e1_rerun/s1/results/e1/shard1",
+   "shard": "shard1",
+   "hours": 0.07641628675990635,
+   "env_present": true,
+   "python": "3.12.3",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "bundle_sha": "032c4e0a09b1",
+   "pip_differences": 0,
+   "failed_cells": [
+    {
+     "cell": [
+      "px4sih",
+      1
+     ],
+     "rc": 1
+    },
+    {
+     "cell": [
+      "px4sih",
+      6
+     ],
+     "rc": 1
+    },
+    {
+     "cell": [
+      "uav_attack",
+      1
+     ],
+     "rc": 1
+    },
+    {
+     "cell": [
+      "uav_attack",
+      6
+     ],
+     "rc": 1
+    }
+   ]
+  },
+  {
+   "source": "results/kaggle/e1_rerun/s2/results/e1/shard2",
+   "shard": "shard2",
+   "hours": 0.05793026129404704,
+   "env_present": true,
+   "python": "3.12.3",
+   "cpu": "AMD EPYC 7B12",
+   "bundle_sha": "032c4e0a09b1",
+   "pip_differences": 0,
+   "failed_cells": [
+    {
+     "cell": [
+      "px4sih",
+      2
+     ],
+     "rc": 1
+    },
+    {
+     "cell": [
+      "px4sih",
+      7
+     ],
+     "rc": 1
+    },
+    {
+     "cell": [
+      "uav_attack",
+      2
+     ],
+     "rc": 1
+    },
+    {
+     "cell": [
+      "uav_attack",
+      7
+     ],
+     "rc": 1
+    }
+   ]
+  },
+  {
+   "source": "results/kaggle/e1_rerun/s3/results/e1/shard3",
+   "shard": "shard3",
+   "hours": 0.21516487307018703,
+   "env_present": true,
+   "python": "3.12.3",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "bundle_sha": "032c4e0a09b1",
+   "pip_differences": 0,
+   "failed_cells": [
+    {
+     "cell": [
+      "px4sih",
+      3
+     ],
+     "rc": 1
+    },
+    {
+     "cell": [
+      "px4sih",
+      8
+     ],
+     "rc": 1
+    },
+    {
+     "cell": [
+      "uav_attack",
+      3
+     ],
+     "rc": 1
+    },
+    {
+     "cell": [
+      "uav_attack",
+      8
+     ],
+     "rc": 1
+    }
+   ]
+  },
+  {
+   "source": "results/kaggle/e1_rerun/s4/results/e1/shard4",
+   "shard": "shard4",
+   "hours": 0.05745446397198571,
+   "env_present": true,
+   "python": "3.12.3",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "bundle_sha": "032c4e0a09b1",
+   "pip_differences": 0,
+   "failed_cells": [
+    {
+     "cell": [
+      "px4sih",
+      4
+     ],
+     "rc": 1
+    },
+    {
+     "cell": [
+      "px4sih",
+      9
+     ],
+     "rc": 1
+    },
+    {
+     "cell": [
+      "uav_attack",
+      4
+     ],
+     "rc": 1
+    },
+    {
+     "cell": [
+      "uav_attack",
+      9
+     ],
+     "rc": 1
+    }
+   ]
+  },
+  {
+   "source": "results/kaggle/e1_rerun2/s0/results/e1/shard0",
+   "shard": "shard0",
+   "hours": 3.2383648514085346,
+   "env_present": true,
+   "python": "3.12.3",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "bundle_sha": "053cf966a43c",
+   "pip_differences": 0,
+   "failed_cells": []
+  },
+  {
+   "source": "results/kaggle/e1_rerun2/s1/results/e1/shard1",
+   "shard": "shard1",
+   "hours": 3.782267235848639,
+   "env_present": true,
+   "python": "3.12.3",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "bundle_sha": "053cf966a43c",
+   "pip_differences": 0,
+   "failed_cells": []
+  },
+  {
+   "source": "results/kaggle/e1_rerun2/s2/results/e1/shard2",
+   "shard": "shard2",
+   "hours": 3.5058709796269736,
+   "env_present": true,
+   "python": "3.12.3",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "bundle_sha": "053cf966a43c",
+   "pip_differences": 0,
+   "failed_cells": []
+  },
+  {
+   "source": "results/kaggle/e1_rerun2/s3/results/e1/shard3",
+   "shard": "shard3",
+   "hours": 4.010190915200446,
+   "env_present": true,
+   "python": "3.12.3",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "bundle_sha": "053cf966a43c",
+   "pip_differences": 0,
+   "failed_cells": []
+  },
+  {
+   "source": "results/kaggle/e1_rerun2/s4/results/e1/shard4",
+   "shard": "shard4",
+   "hours": 3.543977491325802,
+   "env_present": true,
+   "python": "3.12.3",
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "bundle_sha": "053cf966a43c",
+   "pip_differences": 0,
+   "failed_cells": []
+  }
+ ]
+}

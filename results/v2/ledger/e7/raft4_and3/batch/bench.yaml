@@ -1,0 +1,509 @@
+test:
+  name: e7-batch
+  workers:
+    number: 1
+  rounds:
+    - label: warm_batch_r10_rep1
+      txDuration: 10
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 10
+      workload:
+        module: /home/saimoon/XAI-Trust/src/chain/fabric_v2/caliper/workload/anchorBatch.js
+        arguments:
+          label: warm_batch_r10_rep1
+          tps: 10
+          batch: 32
+          outDir: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/batch/lat
+          setup: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/setup.json
+    - label: batch_r10_rep1
+      txDuration: 60
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 10
+      workload:
+        module: /home/saimoon/XAI-Trust/src/chain/fabric_v2/caliper/workload/anchorBatch.js
+        arguments:
+          label: batch_r10_rep1
+          tps: 10
+          batch: 32
+          outDir: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/batch/lat
+          setup: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/setup.json
+    - label: warm_batch_r25_rep1
+      txDuration: 10
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 25
+      workload:
+        module: /home/saimoon/XAI-Trust/src/chain/fabric_v2/caliper/workload/anchorBatch.js
+        arguments:
+          label: warm_batch_r25_rep1
+          tps: 25
+          batch: 32
+          outDir: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/batch/lat
+          setup: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/setup.json
+    - label: batch_r25_rep1
+      txDuration: 60
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 25
+      workload:
+        module: /home/saimoon/XAI-Trust/src/chain/fabric_v2/caliper/workload/anchorBatch.js
+        arguments:
+          label: batch_r25_rep1
+          tps: 25
+          batch: 32
+          outDir: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/batch/lat
+          setup: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/setup.json
+    - label: warm_batch_r50_rep1
+      txDuration: 10
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 50
+      workload:
+        module: /home/saimoon/XAI-Trust/src/chain/fabric_v2/caliper/workload/anchorBatch.js
+        arguments:
+          label: warm_batch_r50_rep1
+          tps: 50
+          batch: 32
+          outDir: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/batch/lat
+          setup: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/setup.json
+    - label: batch_r50_rep1
+      txDuration: 60
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 50
+      workload:
+        module: /home/saimoon/XAI-Trust/src/chain/fabric_v2/caliper/workload/anchorBatch.js
+        arguments:
+          label: batch_r50_rep1
+          tps: 50
+          batch: 32
+          outDir: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/batch/lat
+          setup: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/setup.json
+    - label: warm_batch_r100_rep1
+      txDuration: 10
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 100
+      workload:
+        module: /home/saimoon/XAI-Trust/src/chain/fabric_v2/caliper/workload/anchorBatch.js
+        arguments:
+          label: warm_batch_r100_rep1
+          tps: 100
+          batch: 32
+          outDir: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/batch/lat
+          setup: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/setup.json
+    - label: batch_r100_rep1
+      txDuration: 60
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 100
+      workload:
+        module: /home/saimoon/XAI-Trust/src/chain/fabric_v2/caliper/workload/anchorBatch.js
+        arguments:
+          label: batch_r100_rep1
+          tps: 100
+          batch: 32
+          outDir: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/batch/lat
+          setup: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/setup.json
+    - label: warm_batch_r150_rep1
+      txDuration: 10
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 150
+      workload:
+        module: /home/saimoon/XAI-Trust/src/chain/fabric_v2/caliper/workload/anchorBatch.js
+        arguments:
+          label: warm_batch_r150_rep1
+          tps: 150
+          batch: 32
+          outDir: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/batch/lat
+          setup: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/setup.json
+    - label: batch_r150_rep1
+      txDuration: 60
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 150
+      workload:
+        module: /home/saimoon/XAI-Trust/src/chain/fabric_v2/caliper/workload/anchorBatch.js
+        arguments:
+          label: batch_r150_rep1
+          tps: 150
+          batch: 32
+          outDir: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/batch/lat
+          setup: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/setup.json
+    - label: warm_batch_r200_rep1
+      txDuration: 10
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 200
+      workload:
+        module: /home/saimoon/XAI-Trust/src/chain/fabric_v2/caliper/workload/anchorBatch.js
+        arguments:
+          label: warm_batch_r200_rep1
+          tps: 200
+          batch: 32
+          outDir: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/batch/lat
+          setup: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/setup.json
+    - label: batch_r200_rep1
+      txDuration: 60
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 200
+      workload:
+        module: /home/saimoon/XAI-Trust/src/chain/fabric_v2/caliper/workload/anchorBatch.js
+        arguments:
+          label: batch_r200_rep1
+          tps: 200
+          batch: 32
+          outDir: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/batch/lat
+          setup: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/setup.json
+    - label: warm_batch_r10_rep2
+      txDuration: 10
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 10
+      workload:
+        module: /home/saimoon/XAI-Trust/src/chain/fabric_v2/caliper/workload/anchorBatch.js
+        arguments:
+          label: warm_batch_r10_rep2
+          tps: 10
+          batch: 32
+          outDir: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/batch/lat
+          setup: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/setup.json
+    - label: batch_r10_rep2
+      txDuration: 60
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 10
+      workload:
+        module: /home/saimoon/XAI-Trust/src/chain/fabric_v2/caliper/workload/anchorBatch.js
+        arguments:
+          label: batch_r10_rep2
+          tps: 10
+          batch: 32
+          outDir: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/batch/lat
+          setup: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/setup.json
+    - label: warm_batch_r25_rep2
+      txDuration: 10
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 25
+      workload:
+        module: /home/saimoon/XAI-Trust/src/chain/fabric_v2/caliper/workload/anchorBatch.js
+        arguments:
+          label: warm_batch_r25_rep2
+          tps: 25
+          batch: 32
+          outDir: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/batch/lat
+          setup: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/setup.json
+    - label: batch_r25_rep2
+      txDuration: 60
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 25
+      workload:
+        module: /home/saimoon/XAI-Trust/src/chain/fabric_v2/caliper/workload/anchorBatch.js
+        arguments:
+          label: batch_r25_rep2
+          tps: 25
+          batch: 32
+          outDir: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/batch/lat
+          setup: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/setup.json
+    - label: warm_batch_r50_rep2
+      txDuration: 10
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 50
+      workload:
+        module: /home/saimoon/XAI-Trust/src/chain/fabric_v2/caliper/workload/anchorBatch.js
+        arguments:
+          label: warm_batch_r50_rep2
+          tps: 50
+          batch: 32
+          outDir: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/batch/lat
+          setup: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/setup.json
+    - label: batch_r50_rep2
+      txDuration: 60
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 50
+      workload:
+        module: /home/saimoon/XAI-Trust/src/chain/fabric_v2/caliper/workload/anchorBatch.js
+        arguments:
+          label: batch_r50_rep2
+          tps: 50
+          batch: 32
+          outDir: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/batch/lat
+          setup: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/setup.json
+    - label: warm_batch_r100_rep2
+      txDuration: 10
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 100
+      workload:
+        module: /home/saimoon/XAI-Trust/src/chain/fabric_v2/caliper/workload/anchorBatch.js
+        arguments:
+          label: warm_batch_r100_rep2
+          tps: 100
+          batch: 32
+          outDir: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/batch/lat
+          setup: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/setup.json
+    - label: batch_r100_rep2
+      txDuration: 60
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 100
+      workload:
+        module: /home/saimoon/XAI-Trust/src/chain/fabric_v2/caliper/workload/anchorBatch.js
+        arguments:
+          label: batch_r100_rep2
+          tps: 100
+          batch: 32
+          outDir: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/batch/lat
+          setup: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/setup.json
+    - label: warm_batch_r150_rep2
+      txDuration: 10
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 150
+      workload:
+        module: /home/saimoon/XAI-Trust/src/chain/fabric_v2/caliper/workload/anchorBatch.js
+        arguments:
+          label: warm_batch_r150_rep2
+          tps: 150
+          batch: 32
+          outDir: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/batch/lat
+          setup: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/setup.json
+    - label: batch_r150_rep2
+      txDuration: 60
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 150
+      workload:
+        module: /home/saimoon/XAI-Trust/src/chain/fabric_v2/caliper/workload/anchorBatch.js
+        arguments:
+          label: batch_r150_rep2
+          tps: 150
+          batch: 32
+          outDir: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/batch/lat
+          setup: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/setup.json
+    - label: warm_batch_r200_rep2
+      txDuration: 10
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 200
+      workload:
+        module: /home/saimoon/XAI-Trust/src/chain/fabric_v2/caliper/workload/anchorBatch.js
+        arguments:
+          label: warm_batch_r200_rep2
+          tps: 200
+          batch: 32
+          outDir: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/batch/lat
+          setup: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/setup.json
+    - label: batch_r200_rep2
+      txDuration: 60
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 200
+      workload:
+        module: /home/saimoon/XAI-Trust/src/chain/fabric_v2/caliper/workload/anchorBatch.js
+        arguments:
+          label: batch_r200_rep2
+          tps: 200
+          batch: 32
+          outDir: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/batch/lat
+          setup: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/setup.json
+    - label: warm_batch_r10_rep3
+      txDuration: 10
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 10
+      workload:
+        module: /home/saimoon/XAI-Trust/src/chain/fabric_v2/caliper/workload/anchorBatch.js
+        arguments:
+          label: warm_batch_r10_rep3
+          tps: 10
+          batch: 32
+          outDir: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/batch/lat
+          setup: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/setup.json
+    - label: batch_r10_rep3
+      txDuration: 60
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 10
+      workload:
+        module: /home/saimoon/XAI-Trust/src/chain/fabric_v2/caliper/workload/anchorBatch.js
+        arguments:
+          label: batch_r10_rep3
+          tps: 10
+          batch: 32
+          outDir: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/batch/lat
+          setup: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/setup.json
+    - label: warm_batch_r25_rep3
+      txDuration: 10
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 25
+      workload:
+        module: /home/saimoon/XAI-Trust/src/chain/fabric_v2/caliper/workload/anchorBatch.js
+        arguments:
+          label: warm_batch_r25_rep3
+          tps: 25
+          batch: 32
+          outDir: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/batch/lat
+          setup: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/setup.json
+    - label: batch_r25_rep3
+      txDuration: 60
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 25
+      workload:
+        module: /home/saimoon/XAI-Trust/src/chain/fabric_v2/caliper/workload/anchorBatch.js
+        arguments:
+          label: batch_r25_rep3
+          tps: 25
+          batch: 32
+          outDir: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/batch/lat
+          setup: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/setup.json
+    - label: warm_batch_r50_rep3
+      txDuration: 10
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 50
+      workload:
+        module: /home/saimoon/XAI-Trust/src/chain/fabric_v2/caliper/workload/anchorBatch.js
+        arguments:
+          label: warm_batch_r50_rep3
+          tps: 50
+          batch: 32
+          outDir: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/batch/lat
+          setup: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/setup.json
+    - label: batch_r50_rep3
+      txDuration: 60
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 50
+      workload:
+        module: /home/saimoon/XAI-Trust/src/chain/fabric_v2/caliper/workload/anchorBatch.js
+        arguments:
+          label: batch_r50_rep3
+          tps: 50
+          batch: 32
+          outDir: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/batch/lat
+          setup: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/setup.json
+    - label: warm_batch_r100_rep3
+      txDuration: 10
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 100
+      workload:
+        module: /home/saimoon/XAI-Trust/src/chain/fabric_v2/caliper/workload/anchorBatch.js
+        arguments:
+          label: warm_batch_r100_rep3
+          tps: 100
+          batch: 32
+          outDir: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/batch/lat
+          setup: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/setup.json
+    - label: batch_r100_rep3
+      txDuration: 60
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 100
+      workload:
+        module: /home/saimoon/XAI-Trust/src/chain/fabric_v2/caliper/workload/anchorBatch.js
+        arguments:
+          label: batch_r100_rep3
+          tps: 100
+          batch: 32
+          outDir: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/batch/lat
+          setup: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/setup.json
+    - label: warm_batch_r150_rep3
+      txDuration: 10
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 150
+      workload:
+        module: /home/saimoon/XAI-Trust/src/chain/fabric_v2/caliper/workload/anchorBatch.js
+        arguments:
+          label: warm_batch_r150_rep3
+          tps: 150
+          batch: 32
+          outDir: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/batch/lat
+          setup: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/setup.json
+    - label: batch_r150_rep3
+      txDuration: 60
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 150
+      workload:
+        module: /home/saimoon/XAI-Trust/src/chain/fabric_v2/caliper/workload/anchorBatch.js
+        arguments:
+          label: batch_r150_rep3
+          tps: 150
+          batch: 32
+          outDir: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/batch/lat
+          setup: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/setup.json
+    - label: warm_batch_r200_rep3
+      txDuration: 10
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 200
+      workload:
+        module: /home/saimoon/XAI-Trust/src/chain/fabric_v2/caliper/workload/anchorBatch.js
+        arguments:
+          label: warm_batch_r200_rep3
+          tps: 200
+          batch: 32
+          outDir: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/batch/lat
+          setup: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/setup.json
+    - label: batch_r200_rep3
+      txDuration: 60
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 200
+      workload:
+        module: /home/saimoon/XAI-Trust/src/chain/fabric_v2/caliper/workload/anchorBatch.js
+        arguments:
+          label: batch_r200_rep3
+          tps: 200
+          batch: 32
+          outDir: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/batch/lat
+          setup: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft4_and3/setup.json

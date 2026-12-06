@@ -1,0 +1,1 @@
+{"env": "kaggle-self", "n": 1000, "bit_exact": 1000, "nondet": 0, "tamper": 0, "other": 0, "mean_ms": 1876.181, "p95_ms": 1961.563, "python": "3.12.3", "identical_records": 1000}

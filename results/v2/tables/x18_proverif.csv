@@ -1,0 +1,25 @@
+variant,query_no,query,result
+main,1,"event(CommittedRec(uav_12,ctr_5,hw_4,mid_7,cid_8,hp_4)) ==> event(ModelRegistered(mid_7)) && event(CfgApproved(cid_8))",true
+main,2,"event(CommittedEnrolled(uav_12,ctr_5,hw_4)) ==> event(UAVSigned(uav_12,ctr_5,hw_4))",true
+main,3,"event(RapAccept(uav_12,ctr_5,hw_4,mid_7,cid_8,hp_4)) ==> event(CommittedRec(uav_12,ctr_5,hw_4,mid_7,cid_8,hp_4))",true
+main,4,"event(RapAcceptU(hw_4,mid_7,cid_8,hp1)) && event(RapAcceptU(hw_4,mid_7,cid_8,hp2)) ==> hp1 = hp2",true
+main,5,"event(MissionComplete(ms_4,uav_12,s1_4,s2_4)) ==> event(DispatchCommitted(ms_4,uav_12,s1_4,s2_4)) && event(CommittedRec(uav_12,s1_4,hw1,m1,c1_1,p1)) && event(CommittedRec(uav_12,s2_4,hw2,m2,c2_1,p2))",true
+main,6,"not attacker(sk2[])",true
+main,7,"not attacker(sk3[])",true
+main,8,"not attacker(skr[])",true
+v1seed,1,"event(CommittedRec(uav_12,ctr_5,hw_4,mid_7,cid_8,hp_4)) ==> event(ModelRegistered(mid_7)) && event(CfgApproved(cid_8))",true
+v1seed,2,"event(CommittedEnrolled(uav_12,ctr_5,hw_4)) ==> event(UAVSigned(uav_12,ctr_5,hw_4))",true
+v1seed,3,"event(RapAccept(uav_12,ctr_5,hw_4,mid_7,cid_8,hp_4)) ==> event(CommittedRec(uav_12,ctr_5,hw_4,mid_7,cid_8,hp_4))",true
+v1seed,4,"event(RapAcceptU(hw_4,mid_7,cid_8,hp1)) && event(RapAcceptU(hw_4,mid_7,cid_8,hp2)) ==> hp1 = hp2",false
+v1seed,5,"event(MissionComplete(ms_4,uav_12,s1_4,s2_4)) ==> event(DispatchCommitted(ms_4,uav_12,s1_4,s2_4)) && event(CommittedRec(uav_12,s1_4,hw1,m1,c1_1,p1)) && event(CommittedRec(uav_12,s2_4,hw2,m2,c2_1,p2))",true
+v1seed,6,"not attacker(sk2[])",true
+v1seed,7,"not attacker(sk3[])",true
+v1seed,8,"not attacker(skr[])",true
+noreadset,1,"event(CommittedRec(uav_12,ctr_5,hw_4,mid_7,cid_8,hp_4)) ==> event(ModelRegistered(mid_7)) && event(CfgApproved(cid_8))",true
+noreadset,2,"event(CommittedEnrolled(uav_12,ctr_5,hw_4)) ==> event(UAVSigned(uav_12,ctr_5,hw_4))",false
+noreadset,3,"event(RapAccept(uav_12,ctr_5,hw_4,mid_7,cid_8,hp_4)) ==> event(CommittedRec(uav_12,ctr_5,hw_4,mid_7,cid_8,hp_4))",true
+noreadset,4,"event(RapAcceptU(hw_4,mid_7,cid_8,hp1)) && event(RapAcceptU(hw_4,mid_7,cid_8,hp2)) ==> hp1 = hp2",true
+noreadset,5,"event(MissionComplete(ms_4,uav_12,s1_4,s2_4)) ==> event(DispatchCommitted(ms_4,uav_12,s1_4,s2_4)) && event(CommittedRec(uav_12,s1_4,hw1,m1,c1_1,p1)) && event(CommittedRec(uav_12,s2_4,hw2,m2,c2_1,p2))",true
+noreadset,6,"not attacker(sk2[])",true
+noreadset,7,"not attacker(sk3[])",true
+noreadset,8,"not attacker(skr[])",true

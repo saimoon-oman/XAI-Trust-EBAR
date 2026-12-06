@@ -1,0 +1,7 @@
+experiment,family,aggregator,attack,a,b,n,mean_diff,p,p_lower,p_upper,equivalent
+e9,H6,fedavg,none,eps8,eps_inf,10,-0.0958233,0.990154,0.990154,0.000960347,False
+e9,H6,fedavg,alie,eps8,eps_inf,10,-0.0912385,0.988907,0.988907,0.000985862,False
+e9,H6,trimmed_mean,none,eps8,eps_inf,10,-0.102014,0.988522,0.988522,0.00139554,False
+e9,H6,trimmed_mean,alie,eps8,eps_inf,10,-0.100038,0.991759,0.991759,0.000848304,False
+e9,H6,krum,none,eps8,eps_inf,10,-0.0859839,0.899555,0.899555,0.0269305,False
+e9,H6,krum,alie,eps8,eps_inf,10,-0.059612,0.852762,0.852762,0.0260373,False

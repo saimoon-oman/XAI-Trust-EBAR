@@ -1,0 +1,1 @@
+Failed 2026-12-02: peer0.org1 OOM-killed (exit 137) at --memory 700m during record_r200_rep2; every later round failed (ECONNREFUSED). Pinning adjusted once (peers 1200m, orderers 700m; orderer peak was 194 MiB) and the block re-run. Not used in any table.

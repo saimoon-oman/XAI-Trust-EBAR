@@ -1,0 +1,1 @@
+{"env": "docker", "n": 1000, "bit_exact": 1000, "nondet": 0, "tamper": 0, "other": 0, "mean_ms": 1723.676, "p95_ms": 1858.953, "python": "3.12.16"}

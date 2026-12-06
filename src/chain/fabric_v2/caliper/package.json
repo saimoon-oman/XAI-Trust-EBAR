@@ -1,0 +1,14 @@
+{
+    "name": "xai-trust-ebar-caliper",
+    "version": "1.0.0",
+    "description": "Caliper workspace for E7 (P09): EBAR RecordDecision / AnchorBatch on Fabric 3.1",
+    "private": true,
+    "scripts": {
+        "start": "caliper launch manager --caliper-workspace ./ --caliper-networkconfig networks/networkconfig.yaml --caliper-benchconfig benchmarks/xai-trust-benchmark-config.yaml --caliper-flow-only-test --caliper-fabric-gateway-enabled"
+    },
+    "dependencies": {
+        "@grpc/grpc-js": "^1.13.1",
+        "@hyperledger/caliper-cli": "^0.7.1",
+        "@hyperledger/fabric-gateway": "^1.7.1"
+    }
+}

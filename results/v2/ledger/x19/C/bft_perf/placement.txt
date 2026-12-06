@@ -1,0 +1,3 @@
+vm1c 4 cpu 16760324096 B: peer0.org1.example.com orderer4.example.com orderer.example.com 
+vm2c 4 cpu 16760324096 B: peer0.org2.example.com orderer2.example.com 
+vm3c 4 cpu 16722055168 B: peer0.org3.example.com orderer3.example.com 

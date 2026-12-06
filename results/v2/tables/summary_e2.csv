@@ -1,0 +1,6 @@
+build_env,replay_env,n,bit_exact,nondet,tamper,mean_ms,p95_ms,bit_exact_rate
+local,local,1000,1000,0,0,36.694,39.075,1
+local,docker,1000,1000,0,0,41.731,41.913,1
+local,kaggle,1000,1000,0,0,46.766,44.49,1
+kaggle,kaggle,1000,1000,0,0,43.597,43.513,1
+kaggle,local,1000,1000,0,0,60.007,77.742,1

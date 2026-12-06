@@ -1,0 +1,9 @@
+arm,orderer,last_view,last_view_seq,last_view_time,leader_named_after_overload,self_leader_lines
+C,orderer,0,1,2026-12-06T06:04:29,,0
+C,orderer2,0,1,2026-12-06T06:04:29,,0
+C,orderer3,0,1,2026-12-06T06:04:29,,0
+C,orderer4,0,1,2026-12-06T06:04:29,,0
+W2,orderer,59,4157,2026-12-06T06:00:20,4,53206
+W2,orderer2,8,1424,2026-12-06T05:34:38,,0
+W2,orderer3,59,4157,2026-12-06T06:00:21,4,45968
+W2,orderer4,59,4089,2026-12-06T05:58:57,1,79031

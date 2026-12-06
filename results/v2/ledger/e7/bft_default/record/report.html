@@ -1,0 +1,1609 @@
+<!doctype html>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.5.0/Chart.min.js"></script>
+<script>
+    function plotChart(divId, chartData) {
+        // Convert from stringified html, to valid JSON
+        const chartDetails = JSON.parse(chartData.replace(/&quot;/g,'"'));
+        new Chart(document.getElementById(divId), {
+            type: chartDetails.type,
+            data: {
+                labels: chartDetails.labels,
+                datasets: chartDetails.datasets
+            },
+            options: {
+                legend: { display: chartDetails.legend },
+                title: {
+                    display: true,
+                    text: chartDetails.title
+                }
+            }
+        });
+    }
+</script>
+<html>
+<head>
+    <title>Hyperledger Caliper Report</title>
+    <meta charset="UTF-8"/>
+    <style type="text/css">
+        .left-column {
+            position: fixed;
+            width:20%;
+        }
+        .left-column ul {
+            display: block;
+            padding: 0;
+            list-style: none;
+            border-bottom: 1px solid #d9d9d9;
+            font-size: 14px;
+        }
+        .left-column h2{
+            font-size: 24px;
+            font-weight: 400;
+            margin-block-end: 0.5em;
+        }
+        .left-column h3{
+            font-size: 18px;
+            font-weight: 400;
+            margin-block-end: 0.5em;
+        }
+        .left-column li{
+            margin-left: 10px;
+            margin-bottom: 5px;
+            color: #5e6b73;
+        }
+        .right-column {
+            margin-left: 22%;
+            width:60%;
+        }
+        .right-column table {
+            font-size:11px;
+            color:#333333;
+            border-width: 1px;
+            border-color: #666666;
+            border-collapse: collapse;
+            margin-bottom: 10px;
+        }
+        .right-column h2{
+            font-weight: 400;
+        }
+        .right-column h3{
+            font-weight: 400;
+        }
+        .right-column h4 {
+            font-weight: 400;
+            margin-block-end: 0;
+        }
+        .right-column th {
+            border-width: 1px;
+            font-size: small;
+            padding: 8px;
+            border-style: solid;
+            border-color: #666666;
+            background-color: #f2f2f2;
+        }
+        .right-column td {
+            border-width: 1px;
+            font-size: small;
+            padding: 8px;
+            border-style: solid;
+            border-color: #666666;
+            background-color: #ffffff;
+            font-weight: 400;
+        }
+        .tag {
+            margin-bottom: 10px;
+            padding: 5px 10px;
+        }
+        pre {
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            background-color: #f2f2f2;
+            -webkit-border-radius: 5px;
+            -moz-border-radius: 5px;
+            -khtml-border-radius: 5px;
+            overflow:auto;
+            max-height:300px;
+            font-size:12px;
+        }
+        .charting {
+            display:flex;
+            flex-direction:row;
+            flex-wrap: wrap;
+            page-break-inside: auto;
+        }
+        .chart {
+            display:flex;
+            flex:1;
+            max-width: 50%;
+        }
+    </style>
+</head>
+<body style="font-family: IBM Plex Sans; font-weight: 200;">
+    <main>
+        <div class="left-column">
+            <img src="https://hyperledger-caliper.github.io/caliper/assets/img/hyperledger_caliper_logo_color.png" style="width:95%;" alt="">
+            <ul>
+                <h3>&nbspBasic information</h3>
+                <li>DLT: &nbsp<span style="font-weight: 500;">fabric</span></li>
+                <li>Name: &nbsp<span style="font-weight: 500;">e7-record</span></li>
+                <li>Description: &nbsp<span style="font-weight: 500;"></span></li>
+                <li>Benchmark Rounds: &nbsp<span style="font-weight: 500;">36</span></li>
+                <li><a href="#benchmarkInfo">Details</a></li>
+            </ul>
+            <ul>
+                <h3>&nbspBenchmark results</h3>
+                <li><a href="#benchmarksummary">Summary</a></li>
+                    <li><a href="#warm_record_r10_rep1">warm_record_r10_rep1</a></li>
+                    <li><a href="#record_r10_rep1">record_r10_rep1</a></li>
+                    <li><a href="#warm_record_r25_rep1">warm_record_r25_rep1</a></li>
+                    <li><a href="#record_r25_rep1">record_r25_rep1</a></li>
+                    <li><a href="#warm_record_r50_rep1">warm_record_r50_rep1</a></li>
+                    <li><a href="#record_r50_rep1">record_r50_rep1</a></li>
+                    <li><a href="#warm_record_r100_rep1">warm_record_r100_rep1</a></li>
+                    <li><a href="#record_r100_rep1">record_r100_rep1</a></li>
+                    <li><a href="#warm_record_r150_rep1">warm_record_r150_rep1</a></li>
+                    <li><a href="#record_r150_rep1">record_r150_rep1</a></li>
+                    <li><a href="#warm_record_r200_rep1">warm_record_r200_rep1</a></li>
+                    <li><a href="#record_r200_rep1">record_r200_rep1</a></li>
+                    <li><a href="#warm_record_r10_rep2">warm_record_r10_rep2</a></li>
+                    <li><a href="#record_r10_rep2">record_r10_rep2</a></li>
+                    <li><a href="#warm_record_r25_rep2">warm_record_r25_rep2</a></li>
+                    <li><a href="#record_r25_rep2">record_r25_rep2</a></li>
+                    <li><a href="#warm_record_r50_rep2">warm_record_r50_rep2</a></li>
+                    <li><a href="#record_r50_rep2">record_r50_rep2</a></li>
+                    <li><a href="#warm_record_r100_rep2">warm_record_r100_rep2</a></li>
+                    <li><a href="#record_r100_rep2">record_r100_rep2</a></li>
+                    <li><a href="#warm_record_r150_rep2">warm_record_r150_rep2</a></li>
+                    <li><a href="#record_r150_rep2">record_r150_rep2</a></li>
+                    <li><a href="#warm_record_r200_rep2">warm_record_r200_rep2</a></li>
+                    <li><a href="#record_r200_rep2">record_r200_rep2</a></li>
+                    <li><a href="#warm_record_r10_rep3">warm_record_r10_rep3</a></li>
+                    <li><a href="#record_r10_rep3">record_r10_rep3</a></li>
+                    <li><a href="#warm_record_r25_rep3">warm_record_r25_rep3</a></li>
+                    <li><a href="#record_r25_rep3">record_r25_rep3</a></li>
+                    <li><a href="#warm_record_r50_rep3">warm_record_r50_rep3</a></li>
+                    <li><a href="#record_r50_rep3">record_r50_rep3</a></li>
+                    <li><a href="#warm_record_r100_rep3">warm_record_r100_rep3</a></li>
+                    <li><a href="#record_r100_rep3">record_r100_rep3</a></li>
+                    <li><a href="#warm_record_r150_rep3">warm_record_r150_rep3</a></li>
+                    <li><a href="#record_r150_rep3">record_r150_rep3</a></li>
+                    <li><a href="#warm_record_r200_rep3">warm_record_r200_rep3</a></li>
+                    <li><a href="#record_r200_rep3">record_r200_rep3</a></li>
+            </ul>
+            <ul>
+                <h3>&nbspSystem under test</h3>
+                <li><a href="#sutdetails">Details</a></li>
+            </ul>
+        </div>
+
+        <div class="right-column">
+            <h1 style="padding-top: 3em; font-weight: 500;">Caliper report</h1>
+            <div style="border-bottom: 1px solid #d9d9d9; margin-bottom: 10px;" id="benchmarksummary">
+                <table style="min-width: 100%;">
+                    <h3>Summary of performance metrics</h3>
+                    <tr>
+                         <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                    </tr>
+
+                    <tr>
+                         <td>warm_record_r10_rep1</td> <td>101</td> <td>0</td> <td>10.1</td> <td>0.27</td> <td>0.10</td> <td>0.16</td> <td>10.0</td>
+                    </tr>
+                    <tr>
+                         <td>record_r10_rep1</td> <td>601</td> <td>0</td> <td>10.0</td> <td>2.44</td> <td>0.11</td> <td>0.38</td> <td>10.0</td>
+                    </tr>
+                    <tr>
+                         <td>warm_record_r25_rep1</td> <td>251</td> <td>0</td> <td>25.1</td> <td>0.31</td> <td>0.10</td> <td>0.19</td> <td>24.5</td>
+                    </tr>
+                    <tr>
+                         <td>record_r25_rep1</td> <td>1501</td> <td>0</td> <td>25.0</td> <td>1.14</td> <td>0.10</td> <td>0.30</td> <td>24.9</td>
+                    </tr>
+                    <tr>
+                         <td>warm_record_r50_rep1</td> <td>501</td> <td>0</td> <td>50.1</td> <td>0.49</td> <td>0.11</td> <td>0.27</td> <td>49.0</td>
+                    </tr>
+                    <tr>
+                         <td>record_r50_rep1</td> <td>3001</td> <td>0</td> <td>50.0</td> <td>1.82</td> <td>0.12</td> <td>0.49</td> <td>49.8</td>
+                    </tr>
+                    <tr>
+                         <td>warm_record_r100_rep1</td> <td>998</td> <td>0</td> <td>99.7</td> <td>9.14</td> <td>0.12</td> <td>6.47</td> <td>67.8</td>
+                    </tr>
+                    <tr>
+                         <td>record_r100_rep1</td> <td>4242</td> <td>1752</td> <td>99.8</td> <td>27.27</td> <td>0.16</td> <td>18.25</td> <td>86.2</td>
+                    </tr>
+                    <tr>
+                         <td>warm_record_r150_rep1</td> <td>1501</td> <td>0</td> <td>150.1</td> <td>16.77</td> <td>0.16</td> <td>13.74</td> <td>67.4</td>
+                    </tr>
+                    <tr>
+                         <td>record_r150_rep1</td> <td>3559</td> <td>5211</td> <td>146.2</td> <td>73.84</td> <td>0.16</td> <td>47.58</td> <td>90.6</td>
+                    </tr>
+                    <tr>
+                         <td>warm_record_r200_rep1</td> <td>1955</td> <td>0</td> <td>195.4</td> <td>20.60</td> <td>0.29</td> <td>17.78</td> <td>72.1</td>
+                    </tr>
+                    <tr>
+                         <td>record_r200_rep1</td> <td>2468</td> <td>9118</td> <td>193.1</td> <td>84.68</td> <td>0.19</td> <td>72.73</td> <td>118.9</td>
+                    </tr>
+                    <tr>
+                         <td>warm_record_r10_rep2</td> <td>101</td> <td>0</td> <td>10.1</td> <td>0.23</td> <td>0.10</td> <td>0.16</td> <td>10.0</td>
+                    </tr>
+                    <tr>
+                         <td>record_r10_rep2</td> <td>601</td> <td>0</td> <td>10.0</td> <td>1.97</td> <td>0.10</td> <td>0.25</td> <td>10.0</td>
+                    </tr>
+                    <tr>
+                         <td>warm_record_r25_rep2</td> <td>251</td> <td>0</td> <td>25.1</td> <td>0.28</td> <td>0.10</td> <td>0.18</td> <td>24.7</td>
+                    </tr>
+                    <tr>
+                         <td>record_r25_rep2</td> <td>1501</td> <td>0</td> <td>25.0</td> <td>1.06</td> <td>0.12</td> <td>0.25</td> <td>24.9</td>
+                    </tr>
+                    <tr>
+                         <td>warm_record_r50_rep2</td> <td>501</td> <td>0</td> <td>50.1</td> <td>1.24</td> <td>0.10</td> <td>0.74</td> <td>46.4</td>
+                    </tr>
+                    <tr>
+                         <td>record_r50_rep2</td> <td>3001</td> <td>0</td> <td>50.0</td> <td>8.53</td> <td>0.12</td> <td>2.31</td> <td>49.0</td>
+                    </tr>
+                    <tr>
+                         <td>warm_record_r100_rep2</td> <td>999</td> <td>0</td> <td>99.0</td> <td>10.01</td> <td>0.21</td> <td>6.79</td> <td>67.5</td>
+                    </tr>
+                    <tr>
+                         <td>record_r100_rep2</td> <td>4085</td> <td>1916</td> <td>100.0</td> <td>26.71</td> <td>0.12</td> <td>18.76</td> <td>87.2</td>
+                    </tr>
+                    <tr>
+                         <td>warm_record_r150_rep2</td> <td>1423</td> <td>0</td> <td>142.4</td> <td>14.01</td> <td>0.25</td> <td>11.75</td> <td>72.0</td>
+                    </tr>
+                    <tr>
+                         <td>record_r150_rep2</td> <td>3022</td> <td>5936</td> <td>149.3</td> <td>77.45</td> <td>0.20</td> <td>47.93</td> <td>85.9</td>
+                    </tr>
+                    <tr>
+                         <td>warm_record_r200_rep2</td> <td>1821</td> <td>0</td> <td>176.8</td> <td>20.80</td> <td>0.32</td> <td>17.66</td> <td>69.6</td>
+                    </tr>
+                    <tr>
+                         <td>record_r200_rep2</td> <td>2471</td> <td>8602</td> <td>184.6</td> <td>87.79</td> <td>0.24</td> <td>69.02</td> <td>103.1</td>
+                    </tr>
+                    <tr>
+                         <td>warm_record_r10_rep3</td> <td>101</td> <td>0</td> <td>10.1</td> <td>0.22</td> <td>0.12</td> <td>0.15</td> <td>9.9</td>
+                    </tr>
+                    <tr>
+                         <td>record_r10_rep3</td> <td>601</td> <td>0</td> <td>10.0</td> <td>0.24</td> <td>0.10</td> <td>0.16</td> <td>10.0</td>
+                    </tr>
+                    <tr>
+                         <td>warm_record_r25_rep3</td> <td>251</td> <td>0</td> <td>25.1</td> <td>1.12</td> <td>0.10</td> <td>0.53</td> <td>24.7</td>
+                    </tr>
+                    <tr>
+                         <td>record_r25_rep3</td> <td>1501</td> <td>0</td> <td>25.0</td> <td>1.34</td> <td>0.11</td> <td>0.31</td> <td>24.9</td>
+                    </tr>
+                    <tr>
+                         <td>warm_record_r50_rep3</td> <td>501</td> <td>0</td> <td>50.1</td> <td>0.51</td> <td>0.11</td> <td>0.29</td> <td>48.8</td>
+                    </tr>
+                    <tr>
+                         <td>record_r50_rep3</td> <td>3001</td> <td>0</td> <td>50.0</td> <td>1.75</td> <td>0.11</td> <td>0.48</td> <td>48.9</td>
+                    </tr>
+                    <tr>
+                         <td>warm_record_r100_rep3</td> <td>1001</td> <td>0</td> <td>100.1</td> <td>13.46</td> <td>0.18</td> <td>9.28</td> <td>51.2</td>
+                    </tr>
+                    <tr>
+                         <td>record_r100_rep3</td> <td>4248</td> <td>1745</td> <td>99.9</td> <td>24.53</td> <td>0.14</td> <td>18.15</td> <td>82.2</td>
+                    </tr>
+                    <tr>
+                         <td>warm_record_r150_rep3</td> <td>1496</td> <td>0</td> <td>149.6</td> <td>14.38</td> <td>0.19</td> <td>11.93</td> <td>73.5</td>
+                    </tr>
+                    <tr>
+                         <td>record_r150_rep3</td> <td>3824</td> <td>5177</td> <td>150.0</td> <td>77.66</td> <td>0.16</td> <td>50.44</td> <td>88.9</td>
+                    </tr>
+                    <tr>
+                         <td>warm_record_r200_rep3</td> <td>1941</td> <td>0</td> <td>194.2</td> <td>22.98</td> <td>0.27</td> <td>18.93</td> <td>69.6</td>
+                    </tr>
+                    <tr>
+                         <td>record_r200_rep3</td> <td>3195</td> <td>8255</td> <td>190.8</td> <td>84.91</td> <td>0.29</td> <td>71.33</td> <td>114.4</td>
+                    </tr>
+                </table>
+            </div>
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="warm_record_r10_rep1">
+                <h2>Benchmark round: warm_record_r10_rep1</h2>
+                <p></p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 10
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 10
+</pre>
+                        <h3>Performance metrics for warm_record_r10_rep1</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>warm_record_r10_rep1</td> <td>101</td> <td>0</td> <td>10.1</td> <td>0.27</td> <td>0.10</td> <td>0.16</td> <td>10.0</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for warm_record_r10_rep1</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="record_r10_rep1">
+                <h2>Benchmark round: record_r10_rep1</h2>
+                <p></p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 60
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 10
+</pre>
+                        <h3>Performance metrics for record_r10_rep1</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>record_r10_rep1</td> <td>601</td> <td>0</td> <td>10.0</td> <td>2.44</td> <td>0.11</td> <td>0.38</td> <td>10.0</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for record_r10_rep1</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="warm_record_r25_rep1">
+                <h2>Benchmark round: warm_record_r25_rep1</h2>
+                <p></p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 10
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 25
+</pre>
+                        <h3>Performance metrics for warm_record_r25_rep1</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>warm_record_r25_rep1</td> <td>251</td> <td>0</td> <td>25.1</td> <td>0.31</td> <td>0.10</td> <td>0.19</td> <td>24.5</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for warm_record_r25_rep1</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="record_r25_rep1">
+                <h2>Benchmark round: record_r25_rep1</h2>
+                <p></p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 60
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 25
+</pre>
+                        <h3>Performance metrics for record_r25_rep1</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>record_r25_rep1</td> <td>1501</td> <td>0</td> <td>25.0</td> <td>1.14</td> <td>0.10</td> <td>0.30</td> <td>24.9</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for record_r25_rep1</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="warm_record_r50_rep1">
+                <h2>Benchmark round: warm_record_r50_rep1</h2>
+                <p></p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 10
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 50
+</pre>
+                        <h3>Performance metrics for warm_record_r50_rep1</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>warm_record_r50_rep1</td> <td>501</td> <td>0</td> <td>50.1</td> <td>0.49</td> <td>0.11</td> <td>0.27</td> <td>49.0</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for warm_record_r50_rep1</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="record_r50_rep1">
+                <h2>Benchmark round: record_r50_rep1</h2>
+                <p></p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 60
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 50
+</pre>
+                        <h3>Performance metrics for record_r50_rep1</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>record_r50_rep1</td> <td>3001</td> <td>0</td> <td>50.0</td> <td>1.82</td> <td>0.12</td> <td>0.49</td> <td>49.8</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for record_r50_rep1</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="warm_record_r100_rep1">
+                <h2>Benchmark round: warm_record_r100_rep1</h2>
+                <p></p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 10
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 100
+</pre>
+                        <h3>Performance metrics for warm_record_r100_rep1</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>warm_record_r100_rep1</td> <td>998</td> <td>0</td> <td>99.7</td> <td>9.14</td> <td>0.12</td> <td>6.47</td> <td>67.8</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for warm_record_r100_rep1</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="record_r100_rep1">
+                <h2>Benchmark round: record_r100_rep1</h2>
+                <p></p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 60
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 100
+</pre>
+                        <h3>Performance metrics for record_r100_rep1</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>record_r100_rep1</td> <td>4242</td> <td>1752</td> <td>99.8</td> <td>27.27</td> <td>0.16</td> <td>18.25</td> <td>86.2</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for record_r100_rep1</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="warm_record_r150_rep1">
+                <h2>Benchmark round: warm_record_r150_rep1</h2>
+                <p></p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 10
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 150
+</pre>
+                        <h3>Performance metrics for warm_record_r150_rep1</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>warm_record_r150_rep1</td> <td>1501</td> <td>0</td> <td>150.1</td> <td>16.77</td> <td>0.16</td> <td>13.74</td> <td>67.4</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for warm_record_r150_rep1</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="record_r150_rep1">
+                <h2>Benchmark round: record_r150_rep1</h2>
+                <p></p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 60
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 150
+</pre>
+                        <h3>Performance metrics for record_r150_rep1</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>record_r150_rep1</td> <td>3559</td> <td>5211</td> <td>146.2</td> <td>73.84</td> <td>0.16</td> <td>47.58</td> <td>90.6</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for record_r150_rep1</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="warm_record_r200_rep1">
+                <h2>Benchmark round: warm_record_r200_rep1</h2>
+                <p></p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 10
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 200
+</pre>
+                        <h3>Performance metrics for warm_record_r200_rep1</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>warm_record_r200_rep1</td> <td>1955</td> <td>0</td> <td>195.4</td> <td>20.60</td> <td>0.29</td> <td>17.78</td> <td>72.1</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for warm_record_r200_rep1</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="record_r200_rep1">
+                <h2>Benchmark round: record_r200_rep1</h2>
+                <p></p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 60
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 200
+</pre>
+                        <h3>Performance metrics for record_r200_rep1</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>record_r200_rep1</td> <td>2468</td> <td>9118</td> <td>193.1</td> <td>84.68</td> <td>0.19</td> <td>72.73</td> <td>118.9</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for record_r200_rep1</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="warm_record_r10_rep2">
+                <h2>Benchmark round: warm_record_r10_rep2</h2>
+                <p></p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 10
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 10
+</pre>
+                        <h3>Performance metrics for warm_record_r10_rep2</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>warm_record_r10_rep2</td> <td>101</td> <td>0</td> <td>10.1</td> <td>0.23</td> <td>0.10</td> <td>0.16</td> <td>10.0</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for warm_record_r10_rep2</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="record_r10_rep2">
+                <h2>Benchmark round: record_r10_rep2</h2>
+                <p></p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 60
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 10
+</pre>
+                        <h3>Performance metrics for record_r10_rep2</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>record_r10_rep2</td> <td>601</td> <td>0</td> <td>10.0</td> <td>1.97</td> <td>0.10</td> <td>0.25</td> <td>10.0</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for record_r10_rep2</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="warm_record_r25_rep2">
+                <h2>Benchmark round: warm_record_r25_rep2</h2>
+                <p></p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 10
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 25
+</pre>
+                        <h3>Performance metrics for warm_record_r25_rep2</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>warm_record_r25_rep2</td> <td>251</td> <td>0</td> <td>25.1</td> <td>0.28</td> <td>0.10</td> <td>0.18</td> <td>24.7</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for warm_record_r25_rep2</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="record_r25_rep2">
+                <h2>Benchmark round: record_r25_rep2</h2>
+                <p></p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 60
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 25
+</pre>
+                        <h3>Performance metrics for record_r25_rep2</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>record_r25_rep2</td> <td>1501</td> <td>0</td> <td>25.0</td> <td>1.06</td> <td>0.12</td> <td>0.25</td> <td>24.9</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for record_r25_rep2</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="warm_record_r50_rep2">
+                <h2>Benchmark round: warm_record_r50_rep2</h2>
+                <p></p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 10
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 50
+</pre>
+                        <h3>Performance metrics for warm_record_r50_rep2</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>warm_record_r50_rep2</td> <td>501</td> <td>0</td> <td>50.1</td> <td>1.24</td> <td>0.10</td> <td>0.74</td> <td>46.4</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for warm_record_r50_rep2</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="record_r50_rep2">
+                <h2>Benchmark round: record_r50_rep2</h2>
+                <p></p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 60
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 50
+</pre>
+                        <h3>Performance metrics for record_r50_rep2</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>record_r50_rep2</td> <td>3001</td> <td>0</td> <td>50.0</td> <td>8.53</td> <td>0.12</td> <td>2.31</td> <td>49.0</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for record_r50_rep2</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="warm_record_r100_rep2">
+                <h2>Benchmark round: warm_record_r100_rep2</h2>
+                <p></p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 10
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 100
+</pre>
+                        <h3>Performance metrics for warm_record_r100_rep2</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>warm_record_r100_rep2</td> <td>999</td> <td>0</td> <td>99.0</td> <td>10.01</td> <td>0.21</td> <td>6.79</td> <td>67.5</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for warm_record_r100_rep2</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="record_r100_rep2">
+                <h2>Benchmark round: record_r100_rep2</h2>
+                <p></p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 60
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 100
+</pre>
+                        <h3>Performance metrics for record_r100_rep2</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>record_r100_rep2</td> <td>4085</td> <td>1916</td> <td>100.0</td> <td>26.71</td> <td>0.12</td> <td>18.76</td> <td>87.2</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for record_r100_rep2</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="warm_record_r150_rep2">
+                <h2>Benchmark round: warm_record_r150_rep2</h2>
+                <p></p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 10
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 150
+</pre>
+                        <h3>Performance metrics for warm_record_r150_rep2</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>warm_record_r150_rep2</td> <td>1423</td> <td>0</td> <td>142.4</td> <td>14.01</td> <td>0.25</td> <td>11.75</td> <td>72.0</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for warm_record_r150_rep2</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="record_r150_rep2">
+                <h2>Benchmark round: record_r150_rep2</h2>
+                <p></p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 60
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 150
+</pre>
+                        <h3>Performance metrics for record_r150_rep2</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>record_r150_rep2</td> <td>3022</td> <td>5936</td> <td>149.3</td> <td>77.45</td> <td>0.20</td> <td>47.93</td> <td>85.9</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for record_r150_rep2</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="warm_record_r200_rep2">
+                <h2>Benchmark round: warm_record_r200_rep2</h2>
+                <p></p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 10
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 200
+</pre>
+                        <h3>Performance metrics for warm_record_r200_rep2</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>warm_record_r200_rep2</td> <td>1821</td> <td>0</td> <td>176.8</td> <td>20.80</td> <td>0.32</td> <td>17.66</td> <td>69.6</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for warm_record_r200_rep2</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="record_r200_rep2">
+                <h2>Benchmark round: record_r200_rep2</h2>
+                <p></p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 60
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 200
+</pre>
+                        <h3>Performance metrics for record_r200_rep2</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>record_r200_rep2</td> <td>2471</td> <td>8602</td> <td>184.6</td> <td>87.79</td> <td>0.24</td> <td>69.02</td> <td>103.1</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for record_r200_rep2</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="warm_record_r10_rep3">
+                <h2>Benchmark round: warm_record_r10_rep3</h2>
+                <p></p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 10
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 10
+</pre>
+                        <h3>Performance metrics for warm_record_r10_rep3</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>warm_record_r10_rep3</td> <td>101</td> <td>0</td> <td>10.1</td> <td>0.22</td> <td>0.12</td> <td>0.15</td> <td>9.9</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for warm_record_r10_rep3</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="record_r10_rep3">
+                <h2>Benchmark round: record_r10_rep3</h2>
+                <p></p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 60
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 10
+</pre>
+                        <h3>Performance metrics for record_r10_rep3</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>record_r10_rep3</td> <td>601</td> <td>0</td> <td>10.0</td> <td>0.24</td> <td>0.10</td> <td>0.16</td> <td>10.0</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for record_r10_rep3</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="warm_record_r25_rep3">
+                <h2>Benchmark round: warm_record_r25_rep3</h2>
+                <p></p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 10
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 25
+</pre>
+                        <h3>Performance metrics for warm_record_r25_rep3</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>warm_record_r25_rep3</td> <td>251</td> <td>0</td> <td>25.1</td> <td>1.12</td> <td>0.10</td> <td>0.53</td> <td>24.7</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for warm_record_r25_rep3</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="record_r25_rep3">
+                <h2>Benchmark round: record_r25_rep3</h2>
+                <p></p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 60
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 25
+</pre>
+                        <h3>Performance metrics for record_r25_rep3</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>record_r25_rep3</td> <td>1501</td> <td>0</td> <td>25.0</td> <td>1.34</td> <td>0.11</td> <td>0.31</td> <td>24.9</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for record_r25_rep3</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="warm_record_r50_rep3">
+                <h2>Benchmark round: warm_record_r50_rep3</h2>
+                <p></p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 10
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 50
+</pre>
+                        <h3>Performance metrics for warm_record_r50_rep3</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>warm_record_r50_rep3</td> <td>501</td> <td>0</td> <td>50.1</td> <td>0.51</td> <td>0.11</td> <td>0.29</td> <td>48.8</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for warm_record_r50_rep3</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="record_r50_rep3">
+                <h2>Benchmark round: record_r50_rep3</h2>
+                <p></p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 60
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 50
+</pre>
+                        <h3>Performance metrics for record_r50_rep3</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>record_r50_rep3</td> <td>3001</td> <td>0</td> <td>50.0</td> <td>1.75</td> <td>0.11</td> <td>0.48</td> <td>48.9</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for record_r50_rep3</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="warm_record_r100_rep3">
+                <h2>Benchmark round: warm_record_r100_rep3</h2>
+                <p></p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 10
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 100
+</pre>
+                        <h3>Performance metrics for warm_record_r100_rep3</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>warm_record_r100_rep3</td> <td>1001</td> <td>0</td> <td>100.1</td> <td>13.46</td> <td>0.18</td> <td>9.28</td> <td>51.2</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for warm_record_r100_rep3</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="record_r100_rep3">
+                <h2>Benchmark round: record_r100_rep3</h2>
+                <p></p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 60
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 100
+</pre>
+                        <h3>Performance metrics for record_r100_rep3</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>record_r100_rep3</td> <td>4248</td> <td>1745</td> <td>99.9</td> <td>24.53</td> <td>0.14</td> <td>18.15</td> <td>82.2</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for record_r100_rep3</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="warm_record_r150_rep3">
+                <h2>Benchmark round: warm_record_r150_rep3</h2>
+                <p></p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 10
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 150
+</pre>
+                        <h3>Performance metrics for warm_record_r150_rep3</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>warm_record_r150_rep3</td> <td>1496</td> <td>0</td> <td>149.6</td> <td>14.38</td> <td>0.19</td> <td>11.93</td> <td>73.5</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for warm_record_r150_rep3</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="record_r150_rep3">
+                <h2>Benchmark round: record_r150_rep3</h2>
+                <p></p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 60
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 150
+</pre>
+                        <h3>Performance metrics for record_r150_rep3</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>record_r150_rep3</td> <td>3824</td> <td>5177</td> <td>150.0</td> <td>77.66</td> <td>0.16</td> <td>50.44</td> <td>88.9</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for record_r150_rep3</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="warm_record_r200_rep3">
+                <h2>Benchmark round: warm_record_r200_rep3</h2>
+                <p></p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 10
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 200
+</pre>
+                        <h3>Performance metrics for warm_record_r200_rep3</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>warm_record_r200_rep3</td> <td>1941</td> <td>0</td> <td>194.2</td> <td>22.98</td> <td>0.27</td> <td>18.93</td> <td>69.6</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for warm_record_r200_rep3</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;" id="record_r200_rep3">
+                <h2>Benchmark round: record_r200_rep3</h2>
+                <p></p>
+                <pre style="overflow: visible;white-space: pre-wrap;max-height:100%;">txDuration: 60
+rateControl:
+  type: fixed-rate
+  opts:
+    tps: 200
+</pre>
+                        <h3>Performance metrics for record_r200_rep3</h3>
+                            <table style="min-width: 100%;">
+                                <tr>
+                                     <th>Name</th> <th>Succ</th> <th>Fail</th> <th>Send Rate (TPS)</th> <th>Max Latency (s)</th> <th>Min Latency (s)</th> <th>Avg Latency (s)</th> <th>Throughput (TPS)</th>
+                                </tr>
+                                <tr>
+                                     <td>record_r200_rep3</td> <td>3195</td> <td>8255</td> <td>190.8</td> <td>84.91</td> <td>0.29</td> <td>71.33</td> <td>114.4</td>
+                                </tr>
+                            </table>
+                        <h3>Resource utilization for record_r200_rep3</h3>
+            </div>
+
+            <div style="border-bottom: 1px solid #d9d9d9; padding-bottom: 10px;">
+                <h2>Test Environment</h2>
+                <h3>benchmark config</h3>
+                <pre id="benchmarkInfo" style="overflow: visible;white-space: pre-wrap;max-height:100%;">name: e7-record
+workers:
+  number: 1
+rounds:
+  - label: warm_record_r10_rep1
+    txDuration: 10
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 10
+    workload:
+      module: &gt;-
+        &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;src&#x2F;chain&#x2F;fabric_v2&#x2F;caliper&#x2F;workload&#x2F;recordDecision.js
+      arguments:
+        label: warm_record_r10_rep1
+        tps: 10
+        batch: 32
+        outDir: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;record&#x2F;lat
+        setup: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;setup.json
+  - label: record_r10_rep1
+    txDuration: 60
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 10
+    workload:
+      module: &gt;-
+        &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;src&#x2F;chain&#x2F;fabric_v2&#x2F;caliper&#x2F;workload&#x2F;recordDecision.js
+      arguments:
+        label: record_r10_rep1
+        tps: 10
+        batch: 32
+        outDir: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;record&#x2F;lat
+        setup: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;setup.json
+  - label: warm_record_r25_rep1
+    txDuration: 10
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 25
+    workload:
+      module: &gt;-
+        &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;src&#x2F;chain&#x2F;fabric_v2&#x2F;caliper&#x2F;workload&#x2F;recordDecision.js
+      arguments:
+        label: warm_record_r25_rep1
+        tps: 25
+        batch: 32
+        outDir: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;record&#x2F;lat
+        setup: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;setup.json
+  - label: record_r25_rep1
+    txDuration: 60
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 25
+    workload:
+      module: &gt;-
+        &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;src&#x2F;chain&#x2F;fabric_v2&#x2F;caliper&#x2F;workload&#x2F;recordDecision.js
+      arguments:
+        label: record_r25_rep1
+        tps: 25
+        batch: 32
+        outDir: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;record&#x2F;lat
+        setup: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;setup.json
+  - label: warm_record_r50_rep1
+    txDuration: 10
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 50
+    workload:
+      module: &gt;-
+        &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;src&#x2F;chain&#x2F;fabric_v2&#x2F;caliper&#x2F;workload&#x2F;recordDecision.js
+      arguments:
+        label: warm_record_r50_rep1
+        tps: 50
+        batch: 32
+        outDir: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;record&#x2F;lat
+        setup: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;setup.json
+  - label: record_r50_rep1
+    txDuration: 60
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 50
+    workload:
+      module: &gt;-
+        &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;src&#x2F;chain&#x2F;fabric_v2&#x2F;caliper&#x2F;workload&#x2F;recordDecision.js
+      arguments:
+        label: record_r50_rep1
+        tps: 50
+        batch: 32
+        outDir: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;record&#x2F;lat
+        setup: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;setup.json
+  - label: warm_record_r100_rep1
+    txDuration: 10
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 100
+    workload:
+      module: &gt;-
+        &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;src&#x2F;chain&#x2F;fabric_v2&#x2F;caliper&#x2F;workload&#x2F;recordDecision.js
+      arguments:
+        label: warm_record_r100_rep1
+        tps: 100
+        batch: 32
+        outDir: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;record&#x2F;lat
+        setup: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;setup.json
+  - label: record_r100_rep1
+    txDuration: 60
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 100
+    workload:
+      module: &gt;-
+        &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;src&#x2F;chain&#x2F;fabric_v2&#x2F;caliper&#x2F;workload&#x2F;recordDecision.js
+      arguments:
+        label: record_r100_rep1
+        tps: 100
+        batch: 32
+        outDir: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;record&#x2F;lat
+        setup: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;setup.json
+  - label: warm_record_r150_rep1
+    txDuration: 10
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 150
+    workload:
+      module: &gt;-
+        &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;src&#x2F;chain&#x2F;fabric_v2&#x2F;caliper&#x2F;workload&#x2F;recordDecision.js
+      arguments:
+        label: warm_record_r150_rep1
+        tps: 150
+        batch: 32
+        outDir: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;record&#x2F;lat
+        setup: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;setup.json
+  - label: record_r150_rep1
+    txDuration: 60
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 150
+    workload:
+      module: &gt;-
+        &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;src&#x2F;chain&#x2F;fabric_v2&#x2F;caliper&#x2F;workload&#x2F;recordDecision.js
+      arguments:
+        label: record_r150_rep1
+        tps: 150
+        batch: 32
+        outDir: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;record&#x2F;lat
+        setup: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;setup.json
+  - label: warm_record_r200_rep1
+    txDuration: 10
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 200
+    workload:
+      module: &gt;-
+        &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;src&#x2F;chain&#x2F;fabric_v2&#x2F;caliper&#x2F;workload&#x2F;recordDecision.js
+      arguments:
+        label: warm_record_r200_rep1
+        tps: 200
+        batch: 32
+        outDir: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;record&#x2F;lat
+        setup: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;setup.json
+  - label: record_r200_rep1
+    txDuration: 60
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 200
+    workload:
+      module: &gt;-
+        &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;src&#x2F;chain&#x2F;fabric_v2&#x2F;caliper&#x2F;workload&#x2F;recordDecision.js
+      arguments:
+        label: record_r200_rep1
+        tps: 200
+        batch: 32
+        outDir: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;record&#x2F;lat
+        setup: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;setup.json
+  - label: warm_record_r10_rep2
+    txDuration: 10
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 10
+    workload:
+      module: &gt;-
+        &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;src&#x2F;chain&#x2F;fabric_v2&#x2F;caliper&#x2F;workload&#x2F;recordDecision.js
+      arguments:
+        label: warm_record_r10_rep2
+        tps: 10
+        batch: 32
+        outDir: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;record&#x2F;lat
+        setup: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;setup.json
+  - label: record_r10_rep2
+    txDuration: 60
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 10
+    workload:
+      module: &gt;-
+        &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;src&#x2F;chain&#x2F;fabric_v2&#x2F;caliper&#x2F;workload&#x2F;recordDecision.js
+      arguments:
+        label: record_r10_rep2
+        tps: 10
+        batch: 32
+        outDir: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;record&#x2F;lat
+        setup: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;setup.json
+  - label: warm_record_r25_rep2
+    txDuration: 10
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 25
+    workload:
+      module: &gt;-
+        &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;src&#x2F;chain&#x2F;fabric_v2&#x2F;caliper&#x2F;workload&#x2F;recordDecision.js
+      arguments:
+        label: warm_record_r25_rep2
+        tps: 25
+        batch: 32
+        outDir: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;record&#x2F;lat
+        setup: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;setup.json
+  - label: record_r25_rep2
+    txDuration: 60
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 25
+    workload:
+      module: &gt;-
+        &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;src&#x2F;chain&#x2F;fabric_v2&#x2F;caliper&#x2F;workload&#x2F;recordDecision.js
+      arguments:
+        label: record_r25_rep2
+        tps: 25
+        batch: 32
+        outDir: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;record&#x2F;lat
+        setup: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;setup.json
+  - label: warm_record_r50_rep2
+    txDuration: 10
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 50
+    workload:
+      module: &gt;-
+        &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;src&#x2F;chain&#x2F;fabric_v2&#x2F;caliper&#x2F;workload&#x2F;recordDecision.js
+      arguments:
+        label: warm_record_r50_rep2
+        tps: 50
+        batch: 32
+        outDir: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;record&#x2F;lat
+        setup: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;setup.json
+  - label: record_r50_rep2
+    txDuration: 60
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 50
+    workload:
+      module: &gt;-
+        &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;src&#x2F;chain&#x2F;fabric_v2&#x2F;caliper&#x2F;workload&#x2F;recordDecision.js
+      arguments:
+        label: record_r50_rep2
+        tps: 50
+        batch: 32
+        outDir: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;record&#x2F;lat
+        setup: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;setup.json
+  - label: warm_record_r100_rep2
+    txDuration: 10
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 100
+    workload:
+      module: &gt;-
+        &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;src&#x2F;chain&#x2F;fabric_v2&#x2F;caliper&#x2F;workload&#x2F;recordDecision.js
+      arguments:
+        label: warm_record_r100_rep2
+        tps: 100
+        batch: 32
+        outDir: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;record&#x2F;lat
+        setup: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;setup.json
+  - label: record_r100_rep2
+    txDuration: 60
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 100
+    workload:
+      module: &gt;-
+        &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;src&#x2F;chain&#x2F;fabric_v2&#x2F;caliper&#x2F;workload&#x2F;recordDecision.js
+      arguments:
+        label: record_r100_rep2
+        tps: 100
+        batch: 32
+        outDir: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;record&#x2F;lat
+        setup: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;setup.json
+  - label: warm_record_r150_rep2
+    txDuration: 10
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 150
+    workload:
+      module: &gt;-
+        &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;src&#x2F;chain&#x2F;fabric_v2&#x2F;caliper&#x2F;workload&#x2F;recordDecision.js
+      arguments:
+        label: warm_record_r150_rep2
+        tps: 150
+        batch: 32
+        outDir: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;record&#x2F;lat
+        setup: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;setup.json
+  - label: record_r150_rep2
+    txDuration: 60
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 150
+    workload:
+      module: &gt;-
+        &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;src&#x2F;chain&#x2F;fabric_v2&#x2F;caliper&#x2F;workload&#x2F;recordDecision.js
+      arguments:
+        label: record_r150_rep2
+        tps: 150
+        batch: 32
+        outDir: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;record&#x2F;lat
+        setup: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;setup.json
+  - label: warm_record_r200_rep2
+    txDuration: 10
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 200
+    workload:
+      module: &gt;-
+        &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;src&#x2F;chain&#x2F;fabric_v2&#x2F;caliper&#x2F;workload&#x2F;recordDecision.js
+      arguments:
+        label: warm_record_r200_rep2
+        tps: 200
+        batch: 32
+        outDir: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;record&#x2F;lat
+        setup: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;setup.json
+  - label: record_r200_rep2
+    txDuration: 60
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 200
+    workload:
+      module: &gt;-
+        &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;src&#x2F;chain&#x2F;fabric_v2&#x2F;caliper&#x2F;workload&#x2F;recordDecision.js
+      arguments:
+        label: record_r200_rep2
+        tps: 200
+        batch: 32
+        outDir: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;record&#x2F;lat
+        setup: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;setup.json
+  - label: warm_record_r10_rep3
+    txDuration: 10
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 10
+    workload:
+      module: &gt;-
+        &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;src&#x2F;chain&#x2F;fabric_v2&#x2F;caliper&#x2F;workload&#x2F;recordDecision.js
+      arguments:
+        label: warm_record_r10_rep3
+        tps: 10
+        batch: 32
+        outDir: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;record&#x2F;lat
+        setup: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;setup.json
+  - label: record_r10_rep3
+    txDuration: 60
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 10
+    workload:
+      module: &gt;-
+        &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;src&#x2F;chain&#x2F;fabric_v2&#x2F;caliper&#x2F;workload&#x2F;recordDecision.js
+      arguments:
+        label: record_r10_rep3
+        tps: 10
+        batch: 32
+        outDir: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;record&#x2F;lat
+        setup: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;setup.json
+  - label: warm_record_r25_rep3
+    txDuration: 10
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 25
+    workload:
+      module: &gt;-
+        &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;src&#x2F;chain&#x2F;fabric_v2&#x2F;caliper&#x2F;workload&#x2F;recordDecision.js
+      arguments:
+        label: warm_record_r25_rep3
+        tps: 25
+        batch: 32
+        outDir: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;record&#x2F;lat
+        setup: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;setup.json
+  - label: record_r25_rep3
+    txDuration: 60
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 25
+    workload:
+      module: &gt;-
+        &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;src&#x2F;chain&#x2F;fabric_v2&#x2F;caliper&#x2F;workload&#x2F;recordDecision.js
+      arguments:
+        label: record_r25_rep3
+        tps: 25
+        batch: 32
+        outDir: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;record&#x2F;lat
+        setup: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;setup.json
+  - label: warm_record_r50_rep3
+    txDuration: 10
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 50
+    workload:
+      module: &gt;-
+        &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;src&#x2F;chain&#x2F;fabric_v2&#x2F;caliper&#x2F;workload&#x2F;recordDecision.js
+      arguments:
+        label: warm_record_r50_rep3
+        tps: 50
+        batch: 32
+        outDir: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;record&#x2F;lat
+        setup: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;setup.json
+  - label: record_r50_rep3
+    txDuration: 60
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 50
+    workload:
+      module: &gt;-
+        &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;src&#x2F;chain&#x2F;fabric_v2&#x2F;caliper&#x2F;workload&#x2F;recordDecision.js
+      arguments:
+        label: record_r50_rep3
+        tps: 50
+        batch: 32
+        outDir: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;record&#x2F;lat
+        setup: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;setup.json
+  - label: warm_record_r100_rep3
+    txDuration: 10
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 100
+    workload:
+      module: &gt;-
+        &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;src&#x2F;chain&#x2F;fabric_v2&#x2F;caliper&#x2F;workload&#x2F;recordDecision.js
+      arguments:
+        label: warm_record_r100_rep3
+        tps: 100
+        batch: 32
+        outDir: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;record&#x2F;lat
+        setup: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;setup.json
+  - label: record_r100_rep3
+    txDuration: 60
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 100
+    workload:
+      module: &gt;-
+        &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;src&#x2F;chain&#x2F;fabric_v2&#x2F;caliper&#x2F;workload&#x2F;recordDecision.js
+      arguments:
+        label: record_r100_rep3
+        tps: 100
+        batch: 32
+        outDir: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;record&#x2F;lat
+        setup: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;setup.json
+  - label: warm_record_r150_rep3
+    txDuration: 10
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 150
+    workload:
+      module: &gt;-
+        &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;src&#x2F;chain&#x2F;fabric_v2&#x2F;caliper&#x2F;workload&#x2F;recordDecision.js
+      arguments:
+        label: warm_record_r150_rep3
+        tps: 150
+        batch: 32
+        outDir: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;record&#x2F;lat
+        setup: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;setup.json
+  - label: record_r150_rep3
+    txDuration: 60
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 150
+    workload:
+      module: &gt;-
+        &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;src&#x2F;chain&#x2F;fabric_v2&#x2F;caliper&#x2F;workload&#x2F;recordDecision.js
+      arguments:
+        label: record_r150_rep3
+        tps: 150
+        batch: 32
+        outDir: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;record&#x2F;lat
+        setup: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;setup.json
+  - label: warm_record_r200_rep3
+    txDuration: 10
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 200
+    workload:
+      module: &gt;-
+        &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;src&#x2F;chain&#x2F;fabric_v2&#x2F;caliper&#x2F;workload&#x2F;recordDecision.js
+      arguments:
+        label: warm_record_r200_rep3
+        tps: 200
+        batch: 32
+        outDir: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;record&#x2F;lat
+        setup: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;setup.json
+  - label: record_r200_rep3
+    txDuration: 60
+    rateControl:
+      type: fixed-rate
+      opts:
+        tps: 200
+    workload:
+      module: &gt;-
+        &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;src&#x2F;chain&#x2F;fabric_v2&#x2F;caliper&#x2F;workload&#x2F;recordDecision.js
+      arguments:
+        label: record_r200_rep3
+        tps: 200
+        batch: 32
+        outDir: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;record&#x2F;lat
+        setup: &#x2F;home&#x2F;saimoon&#x2F;XAI-Trust&#x2F;results&#x2F;v2&#x2F;ledger&#x2F;e7&#x2F;bft_default&#x2F;setup.json
+</pre>
+                <h3>SUT</h3>
+                <pre id="sutdetails">not provided</pre>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

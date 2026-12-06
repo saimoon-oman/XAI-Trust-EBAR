@@ -1,0 +1,7 @@
+/peer0.org3.example.com restarts=0 oom=false status=running
+/peer0.org2.example.com restarts=0 oom=false status=running
+/orderer2.example.com restarts=0 oom=false status=running
+/orderer4.example.com restarts=0 oom=false status=running
+/peer0.org1.example.com restarts=0 oom=false status=running
+/orderer.example.com restarts=0 oom=false status=running
+/orderer3.example.com restarts=0 oom=false status=running

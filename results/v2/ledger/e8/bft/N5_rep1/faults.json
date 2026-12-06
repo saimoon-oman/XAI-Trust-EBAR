@@ -1,0 +1,1 @@
+{"orderer":"bft","scenario":"N5","rep":1,"targets":"orderer3.example.com orderer4.example.com","t_round_seen":1796240572.950669450,"t_fault":1796240632.988010892,"t_fault_done":1796240634.690051395,"t_heal":1796240694.704756828,"t_heal_done":1796240695.595961250,"caliper_rc":0}

@@ -1,0 +1,6 @@
+build_env,replay_env,n,bit_exact,nondet,tamper,identical_records,bit_exact_rate,mean_ms,p95_ms,local_cpu,kaggle_cpu,local_python,kaggle_python
+local,local,1000,1000,0,0,,1.0,36.694,39.075,Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz,Intel(R) Xeon(R) CPU @ 2.20GHz,3.12.16,3.12.3
+local,docker,1000,1000,0,0,,1.0,41.731,41.913,Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz,Intel(R) Xeon(R) CPU @ 2.20GHz,3.12.16,3.12.3
+local,kaggle,1000,1000,0,0,,1.0,46.766,44.49,Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz,Intel(R) Xeon(R) CPU @ 2.20GHz,3.12.16,3.12.3
+kaggle,kaggle,1000,1000,0,0,1000,1.0,43.597,43.513,Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz,Intel(R) Xeon(R) CPU @ 2.20GHz,3.12.16,3.12.3
+kaggle,local,1000,1000,0,0,1000,1.0,60.007,77.742,Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz,Intel(R) Xeon(R) CPU @ 2.20GHz,3.12.16,3.12.3

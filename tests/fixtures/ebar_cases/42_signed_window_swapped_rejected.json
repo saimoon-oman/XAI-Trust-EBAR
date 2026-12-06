@@ -1,0 +1,70 @@
+{
+ "expected": "BAD_SIG",
+ "name": "signed_window_swapped_rejected",
+ "op": {
+  "arg": {
+   "aggId": "krum",
+   "casPtr": "495608f5a2399a53a8b2d9fc6787ef6fe1e5640e55493ce0a8840227e96c2c18",
+   "cfgId": "ebf85d67ff677634c4424e56f91a25108b1f1051a998270762f4a1f447074d80",
+   "ctr": 1,
+   "hBg": "4045eb048b813307a86f99c2b5b0f7ef0a0b25cf6dc5588212d063069e97883b",
+   "hCtx": "940ff3ee5a4c791ee88756099ac9be8c41963380a322f56df9c1603ab9aad271",
+   "hPhi": "1439c9d91245472cc64ca468511d013280195ca54e8562739ebdd8ac8ca96813",
+   "hWin": "66024fe2c9b60b77f2f821da36fd766c3820f66f8a20eaadaaf7d4df8ec6b9be",
+   "modelId": "2b8aa3c651870bafc22841f5b43a12f18b81659adaa145275718ded59d689b3e",
+   "p_q": 508414,
+   "round": 2,
+   "sigDev": "139b990804a3514bb42bc2e1e1ef08c974fa780d7b2be02cd23b4a914c8d3a301b7abf084be9fc5e7cae553adeb3e76ab6b7bdfa2dd162e52cc69a52a20f7d03",
+   "tsClient": 1780000001000,
+   "uavId": "uav-7",
+   "v": 2
+  },
+  "creator": "Org1MSP",
+  "fn": "RecordDecision",
+  "tx_ts_ms": 1780000001200
+ },
+ "setup": [
+  {
+   "arg": {
+    "M": 3,
+    "hBg": "4045eb048b813307a86f99c2b5b0f7ef0a0b25cf6dc5588212d063069e97883b",
+    "libHash": "1111111111111111111111111111111111111111111111111111111111111111",
+    "method": "shap_lite_permutation_det_v1",
+    "quant": 6,
+    "seedRule": "sha256(seed|cfgId|uavId|ctr)[:8]",
+    "validFrom": 1779999000000,
+    "validTo": 1780100000000
+   },
+   "creator": "Org2MSP",
+   "fn": "RegisterExplainerConfig",
+   "tx_ts_ms": 1780000000000
+  },
+  {
+   "arg": {
+    "aggId": "krum",
+    "anomalyScores_q": [
+     250000
+    ],
+    "hTheta": "2b8aa3c651870bafc22841f5b43a12f18b81659adaa145275718ded59d689b3e",
+    "modelId": "2b8aa3c651870bafc22841f5b43a12f18b81659adaa145275718ded59d689b3e",
+    "prevModelId": null,
+    "round": 2,
+    "updRoot": "dbd7bf1d2344eee82a210180ef8ee90abea5ecbb6da4290f6c04169ca9be343f"
+   },
+   "creator": "Org1MSP",
+   "fn": "RegisterModel",
+   "tx_ts_ms": 1780000000000
+  },
+  {
+   "arg": [
+    {
+     "pubKey": "2dbfbbd41b1338d099d0059d05cc811544212bfc1c0fa693d61e311273bb8f02",
+     "uavId": "uav-7"
+    }
+   ],
+   "creator": "Org2MSP",
+   "fn": "RegisterDevices",
+   "tx_ts_ms": 1780000000000
+  }
+ ]
+}

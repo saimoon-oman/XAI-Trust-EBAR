@@ -1,0 +1,18 @@
+# E4 robustness, main grid (RQ5). D2, K = 15, static Byzantine set. Pre-registered at prereg-v1.
+experiment: e4_main
+expected_runs_plan: 1040         # A §5.5: 8x10 + 8x6x2x10
+seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+base: {dataset: px4sih, model: mlp, mode: fl, K: 15, rounds: 25, local_epochs: 2, lr: 0.005, batch: 32,
+       max_rows: 1000, threshold: 0.5, set: static, poison_scale: -8.0}
+aggregators: &aggs [fedavg, krum, multikrum, trimmed_mean, median, bulyan, cclip, repgate]
+blocks:
+  clean:           # no Byzantine client; server tolerance f_hat = 3 (robust aggregators still trim/select)
+    grid: {aggregator: *aggs, attack: [none], f: [0], f_hat: [3]}
+  attacked:        # Bulyan needs K >= 4f+3: its f = 4 cells are invalid (hatched, not run)
+    grid: {aggregator: *aggs, attack: [label_flip, scale, alie, ipm_0.1, minmax, minsum], f: [3, 4]}
+smoke:
+  seeds: [0]
+  blocks:
+    clean: {}
+    attacked: {aggregator: [trimmed_mean], f: [3]}
+    agg_timing: {grid: {aggregator: *aggs, attack: [alie], f: [4]}}

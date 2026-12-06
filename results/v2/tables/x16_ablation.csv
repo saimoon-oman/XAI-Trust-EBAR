@@ -1,0 +1,47 @@
+dataset,binding_removed,source,budget,ASR_mean,ASR_min,ASR_max,seeds
+D2,"none (honest, first seed rule)",E1,1.0,0.08800000000000001,0.044,0.138,10
+D2,background not pinned,E1,200.0,0.376,0.262,0.502,10
+D2,seed and M not pinned,E1,200.0,0.9112,0.844,0.966,10
+D2,model not registered,E1,,0.5914,0.31,0.728,10
+D2,explainer method not pinned,E1,,0.9914000000000002,0.984,1.0,10
+D5,"none (honest, first seed rule)",E1,1.0,0.0,0.0,0.0,10
+D5,background not pinned,E1,200.0,0.0,0.0,0.0,10
+D5,seed and M not pinned,E1,200.0,0.0268,0.006,0.064,10
+D5,model not registered,E1,,0.0026,0.0,0.008,10
+D5,explainer method not pinned,E1,,0.3204,0.026,0.618,10
+D1,"none (honest, first seed rule)",E1,1.0,0.08280000000000001,0.006,0.288,10
+D1,background not pinned,E1,200.0,0.135,0.012,0.424,10
+D1,seed and M not pinned,E1,200.0,0.7188,0.216,0.986,10
+D1,model not registered,E1,,0.42780000000000007,0.07,0.63,10
+D1,explainer method not pinned,E1,,0.7928,0.274,1.0,10
+D2,"none (full EBAR, 1 configuration)",X9b,,0.11979999999999999,0.01,0.29,10
+D2,2 configurations valid at once,X9b,,0.1806,0.016,0.342,10
+D2,4 configurations valid at once,X9b,,0.2958,0.054,0.596,10
+D5,"none (full EBAR, 1 configuration)",X9b,,0.0,0.0,0.0,10
+D5,2 configurations valid at once,X9b,,0.0,0.0,0.0,10
+D5,4 configurations valid at once,X9b,,0.0004,0.0,0.002,10
+D1,"none (full EBAR, 1 configuration)",X9b,,0.08560000000000001,0.0,0.258,10
+D1,2 configurations valid at once,X9b,,0.12360000000000002,0.0,0.384,10
+D1,4 configurations valid at once,X9b,,0.19140000000000001,0.004,0.788,10
+D2,seed and M not pinned,X9,1000.0,0.96,0.94,0.98,3
+D2,seed bound to the record counter,X9,1000.0,0.8933333333333332,0.84,0.94,3
+D2,"none (seed per configuration, counter grinding)",X9b,1000.0,0.08,0.04,0.12,3
+D2,input changed by one quantum (no device signature),X9b,100.0,0.08,0.04,0.12,3
+D9,"none (honest, first seed rule)",X15,1.0,0.14479999999999998,0.108,0.19,5
+D9,background not pinned,X15,200.0,0.6256,0.6,0.66,5
+D9,seed and M not pinned,X15,200.0,0.9128000000000001,0.878,0.944,5
+D9,model not registered,X15,,0.5928,0.54,0.632,5
+D9,explainer method not pinned,X15,,0.9540000000000001,0.876,0.996,5
+D9,"none (full EBAR, 1 configuration)",X15,,0.19519999999999998,0.114,0.36,5
+D9,2 configurations valid at once,X15,,0.3292,0.226,0.452,5
+D9,4 configurations valid at once,X15,,0.5004,0.424,0.56,5
+D10,"none (honest, first seed rule)",X15,1.0,0.1776,0.06,0.326,5
+D10,background not pinned,X15,200.0,0.7376,0.648,0.802,5
+D10,seed and M not pinned,X15,200.0,0.9048,0.868,0.928,5
+D10,model not registered,X15,,0.28680000000000005,0.13,0.436,5
+D10,explainer method not pinned,X15,,0.38360000000000005,0.142,0.796,5
+D10,"none (full EBAR, 1 configuration)",X15,,0.1508,0.008,0.428,5
+D10,2 configurations valid at once,X15,,0.2712,0.062,0.506,5
+D10,4 configurations valid at once,X15,,0.38720000000000004,0.11,0.552,5
+D9,seed and M not pinned,X15b,1000.0,0.9766666666666667,0.93,1.0,3
+D10,seed and M not pinned,X15b,1000.0,0.6999999999999998,0.61,0.76,3

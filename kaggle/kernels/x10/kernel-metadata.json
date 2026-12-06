@@ -1,0 +1,15 @@
+{
+  "id": "YOUR_KAGGLE_USERNAME/xai-trust-x10",
+  "title": "xai-trust-x10",
+  "code_file": "runner.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "YOUR_KAGGLE_USERNAME/xai-trust-code-b3"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}

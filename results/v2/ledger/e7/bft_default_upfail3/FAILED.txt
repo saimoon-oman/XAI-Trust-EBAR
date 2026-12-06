@@ -1,0 +1,1 @@
+Bring-up failed 2026-12-02: Org3 fetched block 0 before the BFT config update adding Org3 committed (FORBIDDEN). Fixed with a join retry.

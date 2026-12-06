@@ -1,0 +1,24 @@
+{
+ "val_ap": 0.7113498452263575,
+ "n_iter": 375,
+ "test_f1_05": 0.5834710743801653,
+ "n_train": 54211,
+ "n_features": 210,
+ "n_all_nan_train_columns": 48,
+ "hp": {
+  "learning_rate": 0.033181946414940135,
+  "max_leaf_nodes": 31,
+  "min_samples_leaf": 20,
+  "l2_regularization": 1.0,
+  "class_weight": "balanced"
+ },
+ "train_digest": "ec1f19a3b56cf3eae2964382b489b055292e182acd28c8c92a6c7772fbc914b3",
+ "model_id": "720f503377f047ef21487586667f676d6a5bc4bbcc8d3feb3e8d0f40e7e8aa6e",
+ "cfg_id": "adfec3981309904e8b3a85e16820953eee90cfaa38cbf8d93b5255d2dad5f56b",
+ "n_records": 1000,
+ "n_trees": 375,
+ "n_nodes": 22875,
+ "python": "3.12.16",
+ "seconds": 1849.0,
+ "mean_p": 0.336275152
+}

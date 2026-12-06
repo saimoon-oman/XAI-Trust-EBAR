@@ -1,0 +1,35 @@
+{
+ "job": "e6",
+ "grids": {
+  "e6_validity": {
+   "grid_hash": "cbf258136bba45128e8d5f9dc7627498d41cf6560c77bb1a1dc13d47fb70c2f4",
+   "expected_runs": 1080,
+   "final_runs": 1080,
+   "missing": 0,
+   "missing_with_errors": {},
+   "statuses": {
+    "ok": 900,
+    "diverged": 0,
+    "invalid": 180
+   },
+   "problems": [],
+   "n_problems": 0
+  }
+ },
+ "shards": [
+  {
+   "source": "results/kaggle/e6/run1/results/e6/shard0",
+   "status": [
+    {
+     "grid": "e6_validity",
+     "rc": 0
+    }
+   ],
+   "hours": 0.9895360348622004,
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "python": "3.12.3",
+   "bundle_sha": "326bf2cdfba2",
+   "pip_differences": []
+  }
+ ]
+}

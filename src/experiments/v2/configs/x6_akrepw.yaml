@@ -1,0 +1,25 @@
+# X6 (exploratory, added after CP5; NOT pre-registered). AK-RepW = our fixed reading of Ajakwe & Kim (ICTC 2025)
+# reputation-weighted aggregation (docs/preregistration.md, X6), on the same cells as E4, E5 and X2 so it can be
+# compared seed-by-seed with the frozen results. Settings copied from those configs.
+experiment: x6_akrepw
+expected_runs_plan: 670
+seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+base: {model: mlp, mode: fl, K: 15, rounds: 25, local_epochs: 2, lr: 0.005, batch: 32, max_rows: 1000,
+       threshold: 0.5, set: static, poison_scale: -8.0, aggregator: akrepw}
+blocks:
+  e4_clean:     # as e4_main clean
+    grid: {dataset: [px4sih], attack: [none], f: [0], f_hat: [3]}
+  e4_attacked:  # as e4_main attacked
+    grid: {dataset: [px4sih], attack: [label_flip, scale, alie, ipm_0.1, minmax, minsum], f: [3, 4]}
+  e5_clean:     # as e5_secondary clean
+    grid: {dataset: [uav_sead, synthetic], attack: [none], f: [0], f_hat: [4]}
+  e5_attacked:  # as e5_secondary attacked
+    grid: {dataset: [uav_sead, synthetic], attack: [label_flip, scale, alie, minmax], f: [4]}
+  x2_clean:     # as x2_dose clean (f_hat = f = 0)
+    grid: {dataset: [px4sih, synthetic], attack: [none], f: [0]}
+  x2_attacked:  # as x2_dose attacked
+    grid: {dataset: [px4sih, synthetic], attack: [alie, minmax, scale], f: [1, 2, 3, 4, 5, 6, 7]}
+smoke:
+  seeds: [0]
+  blocks:
+    e4_attacked: {attack: [scale], f: [4]}

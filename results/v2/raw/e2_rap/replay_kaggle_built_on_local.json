@@ -1,0 +1,1 @@
+{"env": "local", "n": 1000, "bit_exact": 1000, "nondet": 0, "tamper": 0, "mean_ms": 60.007, "p95_ms": 77.742, "identical_records": 1000}

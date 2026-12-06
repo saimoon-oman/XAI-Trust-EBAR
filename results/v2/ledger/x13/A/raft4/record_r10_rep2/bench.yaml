@@ -1,0 +1,33 @@
+test:
+  name: e7-record
+  workers:
+    number: 1
+  rounds:
+    - label: warm_record_r10_rep2
+      txDuration: 10
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 10
+      workload:
+        module: /home/azureuser/XAI-Trust/src/chain/fabric_v2/caliper/workload/recordDecision.js
+        arguments:
+          label: warm_record_r10_rep2
+          tps: 10
+          batch: 32
+          outDir: /home/azureuser/XAI-Trust/results/v2/ledger/x13/A/raft4/record_r10_rep2/lat
+          setup: /home/azureuser/XAI-Trust/results/v2/ledger/x13/A/raft4/setup.json
+    - label: record_r10_rep2
+      txDuration: 60
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 10
+      workload:
+        module: /home/azureuser/XAI-Trust/src/chain/fabric_v2/caliper/workload/recordDecision.js
+        arguments:
+          label: record_r10_rep2
+          tps: 10
+          batch: 32
+          outDir: /home/azureuser/XAI-Trust/results/v2/ledger/x13/A/raft4/record_r10_rep2/lat
+          setup: /home/azureuser/XAI-Trust/results/v2/ledger/x13/A/raft4/setup.json

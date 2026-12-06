@@ -1,0 +1,1 @@
+{"orderer":"bft","scenario":"N2b","rep":2,"targets":"all peers (netem)","t_round_seen":1796241465.193356743,"t_fault":1796241525.214609739,"t_fault_done":1796241528.960588371,"t_heal":1796241589.001370016,"t_heal_done":1796241593.360777554,"caliper_rc":0}

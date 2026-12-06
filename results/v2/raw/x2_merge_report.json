@@ -1,0 +1,63 @@
+{
+ "job": "x2",
+ "grids": {
+  "x2_dose": {
+   "grid_hash": "a211e20aac7e5f1df79407f52527d38b6f0989e9b1d511944d82f104e56ec73f",
+   "expected_runs": 2200,
+   "final_runs": 2200,
+   "missing": 0,
+   "missing_with_errors": {},
+   "statuses": {
+    "ok": 2140,
+    "diverged": 0,
+    "invalid": 60
+   },
+   "problems": [],
+   "n_problems": 0
+  }
+ },
+ "shards": [
+  {
+   "source": "results/kaggle/x2/run1/x2_s0/results/x2/shard0",
+   "status": [
+    {
+     "grid": "x2_dose",
+     "rc": 0
+    }
+   ],
+   "hours": 0.9116053915023804,
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "python": "3.12.3",
+   "bundle_sha": "d8c06418949d",
+   "pip_differences": []
+  },
+  {
+   "source": "results/kaggle/x2/run1/x2_s1/results/x2/shard1",
+   "status": [
+    {
+     "grid": "x2_dose",
+     "rc": 0
+    }
+   ],
+   "hours": 0.6609705181254281,
+   "cpu": "AMD EPYC 7B12",
+   "python": "3.12.3",
+   "bundle_sha": "d8c06418949d",
+   "pip_differences": []
+  },
+  {
+   "source": "results/kaggle/x2/run1/x2_s2/results/x2/shard2",
+   "status": [
+    {
+     "grid": "x2_dose",
+     "rc": 0
+    }
+   ],
+   "hours": 0.8823400348424911,
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "python": "3.12.3",
+   "bundle_sha": "d8c06418949d",
+   "pip_differences": []
+  }
+ ]
+}

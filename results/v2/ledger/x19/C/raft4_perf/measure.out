@@ -1,0 +1,26 @@
+2026-12-05T17:20:32.145Z registry setup ok (try 1)
+2026-12-05T17:20:35.240Z caliper record r10 rep1 start
+2026-12-05T17:22:07.660Z caliper record r10 rep1 exit 0
+2026-12-05T17:22:15.799Z caliper record r50 rep1 start
+2026-12-05T17:23:48.115Z caliper record r50 rep1 exit 0
+2026-12-05T17:23:56.255Z caliper record r100 rep1 start
+2026-12-05T17:25:28.689Z caliper record r100 rep1 exit 0
+2026-12-05T17:25:36.825Z caliper record r200 rep1 start
+2026-12-05T17:27:07.244Z caliper record r200 rep1 exit 0
+2026-12-05T17:27:15.385Z caliper record r10 rep2 start
+2026-12-05T17:28:47.798Z caliper record r10 rep2 exit 0
+2026-12-05T17:28:55.936Z caliper record r50 rep2 start
+2026-12-05T17:30:28.352Z caliper record r50 rep2 exit 0
+2026-12-05T17:30:36.492Z caliper record r100 rep2 start
+2026-12-05T17:32:08.907Z caliper record r100 rep2 exit 0
+2026-12-05T17:32:17.046Z caliper record r200 rep2 start
+2026-12-05T17:33:47.473Z caliper record r200 rep2 exit 0
+2026-12-05T17:33:55.608Z caliper record r10 rep3 start
+2026-12-05T17:35:27.931Z caliper record r10 rep3 exit 0
+2026-12-05T17:35:36.069Z caliper record r50 rep3 start
+2026-12-05T17:37:08.477Z caliper record r50 rep3 exit 0
+2026-12-05T17:37:16.620Z caliper record r100 rep3 start
+2026-12-05T17:38:49.049Z caliper record r100 rep3 exit 0
+2026-12-05T17:38:57.188Z caliper record r200 rep3 start
+2026-12-05T17:40:29.720Z caliper record r200 rep3 exit 0
+2026-12-05T17:40:34.802Z measure done

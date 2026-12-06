@@ -1,0 +1,451 @@
+Process 0 (that is, the initial process):
+{1}out(c, pk(sk2));
+{2}out(c, pk(sk3));
+{3}out(c, pk(skr));
+(
+    {4}let skp: skey = sk2 in
+    (
+        {5}!
+        {6}in(c, (=tRec,uav: bitstring,ctr: bitstring,hw: bitstring,mid: bitstring,cid: bitstring,hp: bitstring,sd: bitstring));
+        {13}get models(=mid) in
+        {12}get cfgs(=cid,hbg: bitstring) in
+        {11}get devices(=uav,pkd: pkey) in
+        (
+            {7}if (checksign(sd,pkd) = (uav,ctr,hw)) then
+            {8}out(c, sign((tRec,uav,ctr,hw,mid,cid,hp,sd,pkd),skp))
+        )
+        else
+            {9}if (sd = nosig) then
+            {10}out(c, sign((tRec,uav,ctr,hw,mid,cid,hp,sd,nodev),skp))
+    ) | (
+        {14}!
+        {15}in(c, (=tCfg,cid_1: bitstring,hbg_1: bitstring,cs: bitstring));
+        {16}if (checksign(cs,pk(skr)) = (tCfg,cid_1,hbg_1)) then
+        {17}out(c, sign((tCfg,cid_1,hbg_1),skp))
+    ) | (
+        {18}!
+        {19}in(c, (=tDev,uav_1: bitstring,pkd_1: pkey,cs_1: bitstring));
+        {20}if (checksign(cs_1,pk(skr)) = (tDev,uav_1,pkd_1)) then
+        {23}get devices(=uav_1,x: pkey) in
+            0
+        else
+            {22}get ledger(=uav_1,a: bitstring,b: bitstring,d: bitstring,e: bitstring,f: bitstring) in
+                0
+            else
+                {21}out(c, sign((tDev,uav_1,pkd_1),skp))
+    ) | (
+        {24}!
+        {25}in(c, (=tModel,mid_1: bitstring));
+        {26}out(c, sign((tModel,mid_1),skp))
+    ) | (
+        {27}!
+        {28}in(c, (=tDisp,ms: bitstring,uav_2: bitstring,s1: bitstring,s2: bitstring));
+        {30}get dispatches(=ms,u: bitstring,x1: bitstring,x2: bitstring) in
+            0
+        else
+            {29}out(c, sign((tDisp,ms,uav_2,s1,s2),skp))
+    )
+) | (
+    {31}let skp_1: skey = sk3 in
+    (
+        {32}!
+        {33}in(c, (=tRec,uav_3: bitstring,ctr_1: bitstring,hw_1: bitstring,mid_2: bitstring,cid_2: bitstring,hp_1: bitstring,sd_1: bitstring));
+        {40}get models(=mid_2) in
+        {39}get cfgs(=cid_2,hbg_2: bitstring) in
+        {38}get devices(=uav_3,pkd_2: pkey) in
+        (
+            {34}if (checksign(sd_1,pkd_2) = (uav_3,ctr_1,hw_1)) then
+            {35}out(c, sign((tRec,uav_3,ctr_1,hw_1,mid_2,cid_2,hp_1,sd_1,pkd_2),skp_1))
+        )
+        else
+            {36}if (sd_1 = nosig) then
+            {37}out(c, sign((tRec,uav_3,ctr_1,hw_1,mid_2,cid_2,hp_1,sd_1,nodev),skp_1))
+    ) | (
+        {41}!
+        {42}in(c, (=tCfg,cid_3: bitstring,hbg_3: bitstring,cs_2: bitstring));
+        {43}if (checksign(cs_2,pk(skr)) = (tCfg,cid_3,hbg_3)) then
+        {44}out(c, sign((tCfg,cid_3,hbg_3),skp_1))
+    ) | (
+        {45}!
+        {46}in(c, (=tDev,uav_4: bitstring,pkd_3: pkey,cs_3: bitstring));
+        {47}if (checksign(cs_3,pk(skr)) = (tDev,uav_4,pkd_3)) then
+        {50}get devices(=uav_4,x_1: pkey) in
+            0
+        else
+            {49}get ledger(=uav_4,a_1: bitstring,b_1: bitstring,d_1: bitstring,e_1: bitstring,f_1: bitstring) in
+                0
+            else
+                {48}out(c, sign((tDev,uav_4,pkd_3),skp_1))
+    ) | (
+        {51}!
+        {52}in(c, (=tModel,mid_3: bitstring));
+        {53}out(c, sign((tModel,mid_3),skp_1))
+    ) | (
+        {54}!
+        {55}in(c, (=tDisp,ms_1: bitstring,uav_5: bitstring,s1_1: bitstring,s2_1: bitstring));
+        {57}get dispatches(=ms_1,u_1: bitstring,x1_1: bitstring,x2_1: bitstring) in
+            0
+        else
+            {56}out(c, sign((tDisp,ms_1,uav_5,s1_1,s2_1),skp_1))
+    )
+) | (
+    {58}!
+    {59}in(c, (uav_6: bitstring,ctr_2: bitstring,hw_2: bitstring,mid_4: bitstring,cid_4: bitstring,hp_2: bitstring,sd_2: bitstring,rd: pkey,e_2: bitstring));
+    {60}let m: bitstring = (tRec,uav_6,ctr_2,hw_2,mid_4,cid_4,hp_2,sd_2,rd) in
+    {61}if (okby(e_2,pk(sk2),m) || okby(e_2,pk(sk3),m)) then
+    {70}get ledger(=uav_6,=ctr_2,a_2: bitstring,b_2: bitstring,d_2: bitstring,f_2: bitstring) in
+        0
+    else
+        {69}get devices(=uav_6,pkcur: pkey) in
+        (
+            {62}if (rd = pkcur) then
+            {63}event CommittedRec(uav_6,ctr_2,hw_2,mid_4,cid_4,hp_2);
+            {64}insert ledger(uav_6,ctr_2,hw_2,mid_4,cid_4,hp_2);
+            {65}event CommittedEnrolled(uav_6,ctr_2,hw_2)
+        )
+        else
+            {66}if (rd = nodev) then
+            {67}event CommittedRec(uav_6,ctr_2,hw_2,mid_4,cid_4,hp_2);
+            {68}insert ledger(uav_6,ctr_2,hw_2,mid_4,cid_4,hp_2)
+) | (
+    {71}!
+    {72}in(c, (cid_5: bitstring,hbg_4: bitstring,e_3: bitstring));
+    {73}let m_1: bitstring = (tCfg,cid_5,hbg_4) in
+    {74}if (okby(e_3,pk(sk2),m_1) || okby(e_3,pk(sk3),m_1)) then
+    {75}insert cfgs(cid_5,hbg_4)
+) | (
+    {76}!
+    {77}in(c, (uav_7: bitstring,pkd_4: pkey,e_4: bitstring));
+    {78}let m_2: bitstring = (tDev,uav_7,pkd_4) in
+    {79}if (okby(e_4,pk(sk2),m_2) || okby(e_4,pk(sk3),m_2)) then
+    {82}get devices(=uav_7,x_2: pkey) in
+        0
+    else
+        {81}get ledger(=uav_7,a_3: bitstring,b_3: bitstring,d_3: bitstring,f_3: bitstring,g: bitstring) in
+            0
+        else
+            {80}insert devices(uav_7,pkd_4)
+) | (
+    {83}!
+    {84}in(c, (mid_5: bitstring,e_5: bitstring));
+    {85}let m_3: bitstring = (tModel,mid_5) in
+    {86}if (okby(e_5,pk(sk2),m_3) || okby(e_5,pk(sk3),m_3)) then
+    {87}event ModelRegistered(mid_5);
+    {88}insert models(mid_5)
+) | (
+    {89}!
+    {90}in(c, (ms_2: bitstring,uav_8: bitstring,s1_2: bitstring,s2_2: bitstring,e_6: bitstring));
+    {91}let m_4: bitstring = (tDisp,ms_2,uav_8,s1_2,s2_2) in
+    {92}if (okby(e_6,pk(sk2),m_4) || okby(e_6,pk(sk3),m_4)) then
+    {95}get dispatches(=ms_2,u_2: bitstring,x1_2: bitstring,x2_2: bitstring) in
+        0
+    else
+        {93}event DispatchCommitted(ms_2,uav_8,s1_2,s2_2);
+        {94}insert dispatches(ms_2,uav_8,s1_2,s2_2)
+) | (
+    {96}!
+    {97}new bgv: bitstring;
+    {98}new cfgbody: bitstring;
+    {99}let cid_6: bitstring = h((cfgbody,h(bgv))) in
+    {100}event CfgApproved(cid_6);
+    {101}out(c, (bgv,cfgbody,sign((tCfg,cid_6,h(bgv)),skr)))
+) | (
+    {102}!
+    {103}new uav_9: bitstring;
+    {104}new skd: skey;
+    {105}event Enrolled(uav_9,pk(skd));
+    {106}out(c, (uav_9,pk(skd),sign((tDev,uav_9,pk(skd)),skr)));
+    {107}!
+    {108}new w: bitstring;
+    {109}new ctr_3: bitstring;
+    {110}event UAVSigned(uav_9,ctr_3,h(w));
+    {111}out(c, (w,ctr_3,sign((uav_9,ctr_3,h(w)),skd)))
+) | (
+    {112}!
+    {113}in(c, (uav_10: bitstring,ctr_4: bitstring,w_1: bitstring,th: bitstring,bgv_1: bitstring,ph: bitstring));
+    {118}get ledger(=uav_10,=ctr_4,hw_3: bitstring,mid_6: bitstring,cid_7: bitstring,hp_3: bitstring) in
+    {117}get cfgs(=cid_7,hbg_5: bitstring) in
+    {114}if ((h(w_1) = hw_3) && ((h(th) = mid_6) && ((h(bgv_1) = hbg_5) && ((h(ph) = hp_3) && (ph = explain(th,w_1,bgv_1,seedv2(cid_7))))))) then
+    {115}event RapAccept(uav_10,ctr_4,hw_3,mid_6,cid_7,hp_3);
+    {116}event RapAcceptU(hw_3,mid_6,cid_7,hp_3)
+) | (
+    {119}!
+    {120}in(c, ms_3: bitstring);
+    {124}get dispatches(=ms_3,uav_11: bitstring,s1_3: bitstring,s2_3: bitstring) in
+    {123}get ledger(=uav_11,=s1_3,a1: bitstring,b1: bitstring,c1: bitstring,d1: bitstring) in
+    {122}get ledger(=uav_11,=s2_3,a2: bitstring,b2: bitstring,c2: bitstring,d2: bitstring) in
+    {121}event MissionComplete(ms_3,uav_11,s1_3,s2_3)
+)
+
+--  Process 1 (that is, process 0, with let moved downwards):
+{1}out(c, pk(sk2));
+{2}out(c, pk(sk3));
+{3}out(c, pk(skr));
+(
+    {4}let skp: skey = sk2 in
+    (
+        {5}!
+        {6}in(c, (=tRec,uav: bitstring,ctr: bitstring,hw: bitstring,mid: bitstring,cid: bitstring,hp: bitstring,sd: bitstring));
+        {13}get models(=mid) in
+        {12}get cfgs(=cid,hbg: bitstring) in
+        {11}get devices(=uav,pkd: pkey) in
+        (
+            {7}if (checksign(sd,pkd) = (uav,ctr,hw)) then
+            {8}out(c, sign((tRec,uav,ctr,hw,mid,cid,hp,sd,pkd),skp))
+        )
+        else
+            {9}if (sd = nosig) then
+            {10}out(c, sign((tRec,uav,ctr,hw,mid,cid,hp,sd,nodev),skp))
+    ) | (
+        {14}!
+        {15}in(c, (=tCfg,cid_1: bitstring,hbg_1: bitstring,cs: bitstring));
+        {16}if (checksign(cs,pk(skr)) = (tCfg,cid_1,hbg_1)) then
+        {17}out(c, sign((tCfg,cid_1,hbg_1),skp))
+    ) | (
+        {18}!
+        {19}in(c, (=tDev,uav_1: bitstring,pkd_1: pkey,cs_1: bitstring));
+        {20}if (checksign(cs_1,pk(skr)) = (tDev,uav_1,pkd_1)) then
+        {23}get devices(=uav_1,x: pkey) in
+            0
+        else
+            {22}get ledger(=uav_1,a: bitstring,b: bitstring,d: bitstring,e: bitstring,f: bitstring) in
+                0
+            else
+                {21}out(c, sign((tDev,uav_1,pkd_1),skp))
+    ) | (
+        {24}!
+        {25}in(c, (=tModel,mid_1: bitstring));
+        {26}out(c, sign((tModel,mid_1),skp))
+    ) | (
+        {27}!
+        {28}in(c, (=tDisp,ms: bitstring,uav_2: bitstring,s1: bitstring,s2: bitstring));
+        {30}get dispatches(=ms,u: bitstring,x1: bitstring,x2: bitstring) in
+            0
+        else
+            {29}out(c, sign((tDisp,ms,uav_2,s1,s2),skp))
+    )
+) | (
+    {31}let skp_1: skey = sk3 in
+    (
+        {32}!
+        {33}in(c, (=tRec,uav_3: bitstring,ctr_1: bitstring,hw_1: bitstring,mid_2: bitstring,cid_2: bitstring,hp_1: bitstring,sd_1: bitstring));
+        {40}get models(=mid_2) in
+        {39}get cfgs(=cid_2,hbg_2: bitstring) in
+        {38}get devices(=uav_3,pkd_2: pkey) in
+        (
+            {34}if (checksign(sd_1,pkd_2) = (uav_3,ctr_1,hw_1)) then
+            {35}out(c, sign((tRec,uav_3,ctr_1,hw_1,mid_2,cid_2,hp_1,sd_1,pkd_2),skp_1))
+        )
+        else
+            {36}if (sd_1 = nosig) then
+            {37}out(c, sign((tRec,uav_3,ctr_1,hw_1,mid_2,cid_2,hp_1,sd_1,nodev),skp_1))
+    ) | (
+        {41}!
+        {42}in(c, (=tCfg,cid_3: bitstring,hbg_3: bitstring,cs_2: bitstring));
+        {43}if (checksign(cs_2,pk(skr)) = (tCfg,cid_3,hbg_3)) then
+        {44}out(c, sign((tCfg,cid_3,hbg_3),skp_1))
+    ) | (
+        {45}!
+        {46}in(c, (=tDev,uav_4: bitstring,pkd_3: pkey,cs_3: bitstring));
+        {47}if (checksign(cs_3,pk(skr)) = (tDev,uav_4,pkd_3)) then
+        {50}get devices(=uav_4,x_1: pkey) in
+            0
+        else
+            {49}get ledger(=uav_4,a_1: bitstring,b_1: bitstring,d_1: bitstring,e_1: bitstring,f_1: bitstring) in
+                0
+            else
+                {48}out(c, sign((tDev,uav_4,pkd_3),skp_1))
+    ) | (
+        {51}!
+        {52}in(c, (=tModel,mid_3: bitstring));
+        {53}out(c, sign((tModel,mid_3),skp_1))
+    ) | (
+        {54}!
+        {55}in(c, (=tDisp,ms_1: bitstring,uav_5: bitstring,s1_1: bitstring,s2_1: bitstring));
+        {57}get dispatches(=ms_1,u_1: bitstring,x1_1: bitstring,x2_1: bitstring) in
+            0
+        else
+            {56}out(c, sign((tDisp,ms_1,uav_5,s1_1,s2_1),skp_1))
+    )
+) | (
+    {58}!
+    {59}in(c, (uav_6: bitstring,ctr_2: bitstring,hw_2: bitstring,mid_4: bitstring,cid_4: bitstring,hp_2: bitstring,sd_2: bitstring,rd: pkey,e_2: bitstring));
+    {60}let m: bitstring = (tRec,uav_6,ctr_2,hw_2,mid_4,cid_4,hp_2,sd_2,rd) in
+    {61}if (okby(e_2,pk(sk2),m) || okby(e_2,pk(sk3),m)) then
+    {70}get ledger(=uav_6,=ctr_2,a_2: bitstring,b_2: bitstring,d_2: bitstring,f_2: bitstring) in
+        0
+    else
+        {69}get devices(=uav_6,pkcur: pkey) in
+        (
+            {62}if (rd = pkcur) then
+            {63}event CommittedRec(uav_6,ctr_2,hw_2,mid_4,cid_4,hp_2);
+            {64}insert ledger(uav_6,ctr_2,hw_2,mid_4,cid_4,hp_2);
+            {65}event CommittedEnrolled(uav_6,ctr_2,hw_2)
+        )
+        else
+            {66}if (rd = nodev) then
+            {67}event CommittedRec(uav_6,ctr_2,hw_2,mid_4,cid_4,hp_2);
+            {68}insert ledger(uav_6,ctr_2,hw_2,mid_4,cid_4,hp_2)
+) | (
+    {71}!
+    {72}in(c, (cid_5: bitstring,hbg_4: bitstring,e_3: bitstring));
+    {73}let m_1: bitstring = (tCfg,cid_5,hbg_4) in
+    {74}if (okby(e_3,pk(sk2),m_1) || okby(e_3,pk(sk3),m_1)) then
+    {75}insert cfgs(cid_5,hbg_4)
+) | (
+    {76}!
+    {77}in(c, (uav_7: bitstring,pkd_4: pkey,e_4: bitstring));
+    {78}let m_2: bitstring = (tDev,uav_7,pkd_4) in
+    {79}if (okby(e_4,pk(sk2),m_2) || okby(e_4,pk(sk3),m_2)) then
+    {82}get devices(=uav_7,x_2: pkey) in
+        0
+    else
+        {81}get ledger(=uav_7,a_3: bitstring,b_3: bitstring,d_3: bitstring,f_3: bitstring,g: bitstring) in
+            0
+        else
+            {80}insert devices(uav_7,pkd_4)
+) | (
+    {83}!
+    {84}in(c, (mid_5: bitstring,e_5: bitstring));
+    {85}let m_3: bitstring = (tModel,mid_5) in
+    {86}if (okby(e_5,pk(sk2),m_3) || okby(e_5,pk(sk3),m_3)) then
+    {87}event ModelRegistered(mid_5);
+    {88}insert models(mid_5)
+) | (
+    {89}!
+    {90}in(c, (ms_2: bitstring,uav_8: bitstring,s1_2: bitstring,s2_2: bitstring,e_6: bitstring));
+    {91}let m_4: bitstring = (tDisp,ms_2,uav_8,s1_2,s2_2) in
+    {92}if (okby(e_6,pk(sk2),m_4) || okby(e_6,pk(sk3),m_4)) then
+    {95}get dispatches(=ms_2,u_2: bitstring,x1_2: bitstring,x2_2: bitstring) in
+        0
+    else
+        {93}event DispatchCommitted(ms_2,uav_8,s1_2,s2_2);
+        {94}insert dispatches(ms_2,uav_8,s1_2,s2_2)
+) | (
+    {96}!
+    {97}new bgv: bitstring;
+    {98}new cfgbody: bitstring;
+    {99}let cid_6: bitstring = h((cfgbody,h(bgv))) in
+    {100}event CfgApproved(cid_6);
+    {101}out(c, (bgv,cfgbody,sign((tCfg,cid_6,h(bgv)),skr)))
+) | (
+    {102}!
+    {103}new uav_9: bitstring;
+    {104}new skd: skey;
+    {105}event Enrolled(uav_9,pk(skd));
+    {106}out(c, (uav_9,pk(skd),sign((tDev,uav_9,pk(skd)),skr)));
+    {107}!
+    {108}new w: bitstring;
+    {109}new ctr_3: bitstring;
+    {110}event UAVSigned(uav_9,ctr_3,h(w));
+    {111}out(c, (w,ctr_3,sign((uav_9,ctr_3,h(w)),skd)))
+) | (
+    {112}!
+    {113}in(c, (uav_10: bitstring,ctr_4: bitstring,w_1: bitstring,th: bitstring,bgv_1: bitstring,ph: bitstring));
+    {118}get ledger(=uav_10,=ctr_4,hw_3: bitstring,mid_6: bitstring,cid_7: bitstring,hp_3: bitstring) in
+    {117}get cfgs(=cid_7,hbg_5: bitstring) in
+    {114}if ((h(w_1) = hw_3) && ((h(th) = mid_6) && ((h(bgv_1) = hbg_5) && ((h(ph) = hp_3) && (ph = explain(th,w_1,bgv_1,seedv2(cid_7))))))) then
+    {115}event RapAccept(uav_10,ctr_4,hw_3,mid_6,cid_7,hp_3);
+    {116}event RapAcceptU(hw_3,mid_6,cid_7,hp_3)
+) | (
+    {119}!
+    {120}in(c, ms_3: bitstring);
+    {124}get dispatches(=ms_3,uav_11: bitstring,s1_3: bitstring,s2_3: bitstring) in
+    {123}get ledger(=uav_11,=s1_3,a1: bitstring,b1: bitstring,c1: bitstring,d1: bitstring) in
+    {122}get ledger(=uav_11,=s2_3,a2: bitstring,b2: bitstring,c2: bitstring,d2: bitstring) in
+    {121}event MissionComplete(ms_3,uav_11,s1_3,s2_3)
+)
+
+-- Query event(CommittedRec(uav_12,ctr_5,hw_4,mid_7,cid_8,hp_4)) ==> event(ModelRegistered(mid_7)) && event(CfgApproved(cid_8)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 157 rules (57 with conclusion selected). Queue: 6 rules.
+Starting query event(CommittedRec(uav_12,ctr_5,hw_4,mid_7,cid_8,hp_4)) ==> event(ModelRegistered(mid_7)) && event(CfgApproved(cid_8))
+goal reachable: b-event(ModelRegistered(mid_7)) && attacker(uav_12) && attacker(ctr_5) && attacker(hw_4) && attacker(mid_7) && b-event(CfgApproved(h((cfgbody_1,h(bgv_2))))) && attacker(hp_4) -> event(CommittedRec(uav_12,ctr_5,hw_4,mid_7,h((cfgbody_1,h(bgv_2))),hp_4))
+Abbreviations:
+cfgbody_1 = cfgbody[!1 = @sid]
+bgv_2 = bgv[!1 = @sid]
+RESULT event(CommittedRec(uav_12,ctr_5,hw_4,mid_7,cid_8,hp_4)) ==> event(ModelRegistered(mid_7)) && event(CfgApproved(cid_8)) is true.
+-- Query event(CommittedEnrolled(uav_12,ctr_5,hw_4)) ==> event(UAVSigned(uav_12,ctr_5,hw_4)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 141 rules (56 with conclusion selected). Queue: 8 rules.
+Starting query event(CommittedEnrolled(uav_12,ctr_5,hw_4)) ==> event(UAVSigned(uav_12,ctr_5,hw_4))
+goal reachable: b-event(UAVSigned(uav_12,ctr_5,h(w_2))) -> event(CommittedEnrolled(uav_12,ctr_5,h(w_2)))
+Abbreviations:
+uav_12 = uav_9[!1 = @sid]
+ctr_5 = ctr_3[!2 = @sid_1,!1 = @sid]
+w_2 = w[!2 = @sid_1,!1 = @sid]
+RESULT event(CommittedEnrolled(uav_12,ctr_5,hw_4)) ==> event(UAVSigned(uav_12,ctr_5,hw_4)) is true.
+-- Query event(RapAccept(uav_12,ctr_5,hw_4,mid_7,cid_8,hp_4)) ==> event(CommittedRec(uav_12,ctr_5,hw_4,mid_7,cid_8,hp_4)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 136 rules (57 with conclusion selected). Queue: 3 rules.
+Starting query event(RapAccept(uav_12,ctr_5,hw_4,mid_7,cid_8,hp_4)) ==> event(CommittedRec(uav_12,ctr_5,hw_4,mid_7,cid_8,hp_4))
+goal reachable: b-event(CommittedRec(uav_12,ctr_5,h(w_2),h(th_1),h((cfgbody_1,h(bgv_2))),h(explain(th_1,w_2,bgv_2,seedv2(h((cfgbody_1,h(bgv_2)))))))) && attacker(uav_12) && attacker(ctr_5) && attacker(th_1) && attacker(w_2) -> event(RapAccept(uav_12,ctr_5,h(w_2),h(th_1),h((cfgbody_1,h(bgv_2))),h(explain(th_1,w_2,bgv_2,seedv2(h((cfgbody_1,h(bgv_2))))))))
+Abbreviations:
+cfgbody_1 = cfgbody[!1 = @sid]
+bgv_2 = bgv[!1 = @sid]
+RESULT event(RapAccept(uav_12,ctr_5,hw_4,mid_7,cid_8,hp_4)) ==> event(CommittedRec(uav_12,ctr_5,hw_4,mid_7,cid_8,hp_4)) is true.
+-- Query event(RapAcceptU(hw_4,mid_7,cid_8,hp1)) && event(RapAcceptU(hw_4,mid_7,cid_8,hp2)) ==> hp1 = hp2 in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 136 rules (57 with conclusion selected). Queue: 3 rules.
+Starting query event(RapAcceptU(hw_4,mid_7,cid_8,hp1)) && event(RapAcceptU(hw_4,mid_7,cid_8,hp2)) ==> hp1 = hp2
+goal reachable: attacker(th_1) && attacker(w_2) -> event(RapAcceptU(h(w_2),h(th_1),h((cfgbody_1,h(bgv_2))),h(explain(th_1,w_2,bgv_2,seedv2(h((cfgbody_1,h(bgv_2)))))))) && event(RapAcceptU(h(w_2),h(th_1),h((cfgbody_1,h(bgv_2))),h(explain(th_1,w_2,bgv_2,seedv2(h((cfgbody_1,h(bgv_2))))))))
+Abbreviations:
+cfgbody_1 = cfgbody[!1 = @sid]
+bgv_2 = bgv[!1 = @sid]
+RESULT event(RapAcceptU(hw_4,mid_7,cid_8,hp1)) && event(RapAcceptU(hw_4,mid_7,cid_8,hp2)) ==> hp1 = hp2 is true.
+-- Query event(MissionComplete(ms_4,uav_12,s1_4,s2_4)) ==> event(DispatchCommitted(ms_4,uav_12,s1_4,s2_4)) && event(CommittedRec(uav_12,s1_4,hw1,m1,c1_1,p1)) && event(CommittedRec(uav_12,s2_4,hw2,m2,c2_1,p2)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 136 rules (57 with conclusion selected). Queue: 3 rules.
+Starting query event(MissionComplete(ms_4,uav_12,s1_4,s2_4)) ==> event(DispatchCommitted(ms_4,uav_12,s1_4,s2_4)) && event(CommittedRec(uav_12,s1_4,hw1,m1,c1_1,p1)) && event(CommittedRec(uav_12,s2_4,hw2,m2,c2_1,p2))
+goal reachable: b-event(CommittedRec(uav_12,s2_4,a2_1,b2_1,h((cfgbody_1,h(bgv_2))),d2_1)) && attacker(a2_1) && attacker(b2_1) && attacker(d2_1) && b-event(CommittedRec(uav_12,s1_4,a1_1,b1_1,h((cfgbody_2,h(bgv_3))),d1_1)) && attacker(a1_1) && attacker(b1_1) && attacker(d1_1) && b-event(DispatchCommitted(ms_4,uav_12,s1_4,s2_4)) && attacker(uav_12) && attacker(s1_4) && attacker(s2_4) && attacker(ms_4) -> event(MissionComplete(ms_4,uav_12,s1_4,s2_4))
+Abbreviations:
+cfgbody_1 = cfgbody[!1 = @sid]
+bgv_2 = bgv[!1 = @sid]
+cfgbody_2 = cfgbody[!1 = @sid_1]
+bgv_3 = bgv[!1 = @sid_1]
+RESULT event(MissionComplete(ms_4,uav_12,s1_4,s2_4)) ==> event(DispatchCommitted(ms_4,uav_12,s1_4,s2_4)) && event(CommittedRec(uav_12,s1_4,hw1,m1,c1_1,p1)) && event(CommittedRec(uav_12,s2_4,hw2,m2,c2_1,p2)) is true.
+-- Query not attacker(sk2[]) in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 136 rules (57 with conclusion selected). Queue: 3 rules.
+Starting query not attacker(sk2[])
+RESULT not attacker(sk2[]) is true.
+-- Query not attacker(sk3[]) in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 136 rules (57 with conclusion selected). Queue: 3 rules.
+Starting query not attacker(sk3[])
+RESULT not attacker(sk3[]) is true.
+-- Query not attacker(skr[]) in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 136 rules (57 with conclusion selected). Queue: 3 rules.
+Starting query not attacker(skr[])
+RESULT not attacker(skr[]) is true.
+
+--------------------------------------------------------------
+Verification summary:
+
+Query event(CommittedRec(uav_12,ctr_5,hw_4,mid_7,cid_8,hp_4)) ==> event(ModelRegistered(mid_7)) && event(CfgApproved(cid_8)) is true.
+
+Query event(CommittedEnrolled(uav_12,ctr_5,hw_4)) ==> event(UAVSigned(uav_12,ctr_5,hw_4)) is true.
+
+Query event(RapAccept(uav_12,ctr_5,hw_4,mid_7,cid_8,hp_4)) ==> event(CommittedRec(uav_12,ctr_5,hw_4,mid_7,cid_8,hp_4)) is true.
+
+Query event(RapAcceptU(hw_4,mid_7,cid_8,hp1)) && event(RapAcceptU(hw_4,mid_7,cid_8,hp2)) ==> hp1 = hp2 is true.
+
+Query event(MissionComplete(ms_4,uav_12,s1_4,s2_4)) ==> event(DispatchCommitted(ms_4,uav_12,s1_4,s2_4)) && event(CommittedRec(uav_12,s1_4,hw1,m1,c1_1,p1)) && event(CommittedRec(uav_12,s2_4,hw2,m2,c2_1,p2)) is true.
+
+Query not attacker(sk2[]) is true.
+
+Query not attacker(sk3[]) is true.
+
+Query not attacker(skr[]) is true.
+
+--------------------------------------------------------------
+

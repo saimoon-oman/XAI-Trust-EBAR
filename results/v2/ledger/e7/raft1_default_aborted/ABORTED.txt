@@ -1,0 +1,1 @@
+Aborted 2026-12-02 by Claude Code: E7 switched to a 4-orderer Raft network (same orderer count as SmartBFT); this 1-orderer Raft block was stopped part-way. Not used in any table.

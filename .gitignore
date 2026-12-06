@@ -1,0 +1,51 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+data/raw/*
+!data/raw/.gitkeep
+results/raw_logs/*.json
+node_modules/
+fabric-samples/
+*.log
+paper/
+Base Paper/
+email/
+IEEE CSDE 26/
+
+# --- Journal extension (v2), P00.2 ---
+kaggle.json
+.kaggle/
+.env
+*.pem
+**/organizations/
+*_sk
+priv_sk
+kaggle/bundle/*.zip
+results/v2/raw/**/*.tmp
+data/raw/**
+!data/raw/.gitkeep
+
+# processed windows are large and regenerable; pinned by data/MANIFEST.sha256 (CP2)
+data/processed/**/windows.csv.gz
+data/interim/
+# E2 CAS objects (thousands of small files; regenerable via e2_rap_local --build)
+results/v2/raw/e2_rap/cas/
+src/chain/fabric_v2/network/.current
+results/v2/ledger/demo/*/cas/
+# raw Kaggle downloads (merged results go to results/v2 via tools)
+results/kaggle/
+results/v2/raw/e2_rap_kaggle_built/kaggle_built/cas/
+# E7/E8 per-transaction raw files: committed as raw.tar.gz per block (P09), kept loose on disk
+results/v2/ledger/e7/*/record/lat/
+results/v2/ledger/e7/*/batch/lat/
+results/v2/ledger/e7/*/*/caliper.log
+results/v2/ledger/e7/*/docker_stats.log
+results/v2/ledger/e7/*/docker_inspect.json
+results/v2/ledger/e7/*/up.log
+!results/v2/ledger/e7/raft4_default_oom700/**
+results/v2/ledger/e8/*/*/lat/
+results/v2/ledger/e8/*/*/caliper.log
+results/v2/ledger/e8/*/*/docker_inspect.json
+results/v2/ledger/e8/*/up.log
+dist/

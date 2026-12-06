@@ -1,0 +1,3 @@
+peer0.org1.example.com 5687360
+peer0.org2.example.com 5687370
+peer0.org3.example.com 5685190

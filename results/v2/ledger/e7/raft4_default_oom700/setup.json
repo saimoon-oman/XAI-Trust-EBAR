@@ -1,0 +1,18 @@
+{
+ "modelId": "da8baf6596059b8fcb8b720654dccaf673e79279bf6b722aa9cd404f68808b03",
+ "round": 20,
+ "aggId": "fedavg",
+ "cfgId": "e358bd720dbb469009be497ddc3a7f65a1c0b9716bc13cdd5709d8e199ac5629",
+ "hBg": "87fd9226b004dc0b36b7d28811b27dc7e8756b80690528d7e608a71854cd37b7",
+ "cfg": {
+  "method": "shap_lite_permutation_det_v1",
+  "M": 32,
+  "quant": 6,
+  "seedRule": "sha256(seed|cfgId|uavId|ctr)[:8]",
+  "libHash": "e59342b10106ff3d37002c716c42f2676aea5fbeb18a1e597bd56862523e8f91",
+  "hBg": "87fd9226b004dc0b36b7d28811b27dc7e8756b80690528d7e608a71854cd37b7",
+  "validFrom": 1796105447510,
+  "validTo": 1798783847510
+ },
+ "registered_ms": 1796191847510
+}

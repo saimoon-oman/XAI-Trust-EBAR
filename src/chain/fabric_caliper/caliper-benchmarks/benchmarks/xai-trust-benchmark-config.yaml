@@ -1,0 +1,49 @@
+test:
+  name: xai-trust-benchmark
+  description: >-
+    Caliper benchmark for the XAI-Trust chaincode's updateTrustScore
+    transaction (guideline Section 6.1 step 4/5) — records success rate,
+    TPS, and read/write latency for the System Cost table.
+  workers:
+    number: 2
+  rounds:
+    - label: updateTrustScore-warmup
+      txNumber: 100
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 20
+      workload:
+        module: workload/updateTrustScore.js
+        arguments:
+          numUavs: 50
+    - label: updateTrustScore-20tps
+      txNumber: 500
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 20
+      workload:
+        module: workload/updateTrustScore.js
+        arguments:
+          numUavs: 50
+    - label: updateTrustScore-50tps
+      txNumber: 1000
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 50
+      workload:
+        module: workload/updateTrustScore.js
+        arguments:
+          numUavs: 50
+    - label: updateTrustScore-100tps
+      txNumber: 1000
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 100
+      workload:
+        module: workload/updateTrustScore.js
+        arguments:
+          numUavs: 50

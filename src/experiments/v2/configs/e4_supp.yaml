@@ -1,0 +1,17 @@
+# E4-supplement (RQ5): IPM eps = 10 and rotating Byzantine sets (A §5.3 lists both; not in the 1,040 main runs).
+experiment: e4_supp
+expected_runs_plan: 0            # not in A §5.5; added so every A §5.3 attack variant is evaluated
+seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+base: {dataset: px4sih, model: mlp, mode: fl, K: 15, rounds: 25, local_epochs: 2, lr: 0.005, batch: 32,
+       max_rows: 1000, threshold: 0.5, poison_scale: -8.0, f: 3}
+aggregators: &aggs [fedavg, krum, multikrum, trimmed_mean, median, bulyan, cclip, repgate]
+blocks:
+  ipm10_static:
+    grid: {aggregator: *aggs, attack: [ipm_10], set: [static]}
+  rotating:
+    grid: {aggregator: *aggs, attack: [label_flip, alie, minmax], set: [rotating]}
+smoke:
+  seeds: [0]
+  blocks:
+    ipm10_static: {aggregator: [fedavg]}
+    rotating: {aggregator: [repgate], attack: [alie]}

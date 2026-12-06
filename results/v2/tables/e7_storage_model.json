@@ -1,0 +1,4 @@
+{
+ "analytic_payload_bytes_per_record": 625,
+ "note": "canonical-JSON EBAR payload only; measured bytes_per_record includes block, envelope, endorsements and certificates"
+}

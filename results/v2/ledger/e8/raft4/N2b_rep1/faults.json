@@ -1,0 +1,1 @@
+{"orderer":"raft4","scenario":"N2b","rep":1,"targets":"all peers (netem)","t_round_seen":1796227043.450518279,"t_fault":1796227103.464505701,"t_fault_done":1796227106.570929583,"t_heal":1796227166.584014453,"t_heal_done":1796227170.773505376,"caliper_rc":0}

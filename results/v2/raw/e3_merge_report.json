@@ -1,0 +1,161 @@
+{
+ "job": "e3",
+ "grids": {
+  "e3_detection": {
+   "grid_hash": "24d2601b384879f73b5036b4fb0125a6d401a5ff66b112f8f51f9c72dc2751a6",
+   "expected_runs": 390,
+   "final_runs": 390,
+   "missing": 0,
+   "missing_with_errors": {},
+   "statuses": {
+    "ok": 390,
+    "diverged": 0,
+    "invalid": 0
+   },
+   "problems": [],
+   "n_problems": 0
+  }
+ },
+ "shards": [
+  {
+   "source": "results/kaggle/e3/run1/s0/results/e3/shard0",
+   "status": [
+    {
+     "grid": "e3_detection",
+     "rc": 0
+    }
+   ],
+   "hours": 8.10280168844594,
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "python": "3.12.3",
+   "bundle_sha": "326bf2cdfba2",
+   "pip_differences": []
+  },
+  {
+   "source": "results/kaggle/e3/run1/s1/results/e3/shard1",
+   "status": [
+    {
+     "grid": "e3_detection",
+     "rc": 0
+    }
+   ],
+   "hours": 9.258628142409854,
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "python": "3.12.3",
+   "bundle_sha": "326bf2cdfba2",
+   "pip_differences": []
+  },
+  {
+   "source": "results/kaggle/e3/run1/s2/results/e3/shard2",
+   "status": [
+    {
+     "grid": "e3_detection",
+     "rc": 0
+    }
+   ],
+   "hours": 7.728724125491248,
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "python": "3.12.3",
+   "bundle_sha": "326bf2cdfba2",
+   "pip_differences": []
+  },
+  {
+   "source": "results/kaggle/e3/run1/s3/results/e3/shard3",
+   "status": [
+    {
+     "grid": "e3_detection",
+     "rc": 0
+    }
+   ],
+   "hours": 7.943853884935379,
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "python": "3.12.3",
+   "bundle_sha": "326bf2cdfba2",
+   "pip_differences": []
+  },
+  {
+   "source": "results/kaggle/e3/run1/s4/results/e3/shard4",
+   "status": [
+    {
+     "grid": "e3_detection",
+     "rc": 0
+    }
+   ],
+   "hours": 9.407862513661385,
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "python": "3.12.3",
+   "bundle_sha": "326bf2cdfba2",
+   "pip_differences": []
+  },
+  {
+   "source": "results/kaggle/e3/run1/s5/results/e3/shard5",
+   "status": [
+    {
+     "grid": "e3_detection",
+     "rc": 0
+    }
+   ],
+   "hours": 9.265296208659807,
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "python": "3.12.3",
+   "bundle_sha": "326bf2cdfba2",
+   "pip_differences": []
+  },
+  {
+   "source": "results/kaggle/e3/run1/s6/results/e3/shard6",
+   "status": [
+    {
+     "grid": "e3_detection",
+     "rc": 0
+    }
+   ],
+   "hours": 9.433016302320691,
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "python": "3.12.3",
+   "bundle_sha": "326bf2cdfba2",
+   "pip_differences": []
+  },
+  {
+   "source": "results/kaggle/e3/run1/s7/results/e3/shard7",
+   "status": [
+    {
+     "grid": "e3_detection",
+     "rc": 0
+    }
+   ],
+   "hours": 9.578434370226331,
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "python": "3.12.3",
+   "bundle_sha": "326bf2cdfba2",
+   "pip_differences": []
+  },
+  {
+   "source": "results/kaggle/e3/run1/s8/results/e3/shard8",
+   "status": [
+    {
+     "grid": "e3_detection",
+     "rc": 0
+    }
+   ],
+   "hours": 8.111599891914262,
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "python": "3.12.3",
+   "bundle_sha": "326bf2cdfba2",
+   "pip_differences": []
+  },
+  {
+   "source": "results/kaggle/e3/run1/s9/results/e3/shard9",
+   "status": [
+    {
+     "grid": "e3_detection",
+     "rc": 0
+    }
+   ],
+   "hours": 9.546817996369468,
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "python": "3.12.3",
+   "bundle_sha": "326bf2cdfba2",
+   "pip_differences": []
+  }
+ ]
+}

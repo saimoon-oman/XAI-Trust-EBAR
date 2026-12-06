@@ -1,0 +1,18 @@
+# E6 Krum/Bulyan validity map (RQ5). D2; a seeded cohort of K of the 15 clients; f = 0 .. floor((K-3)/2)+1.
+# Cells outside the validity regime (Krum K < 2f+3, Bulyan K < 4f+3) ARE run when executable
+# (Krum: K-f-2 >= 1; Bulyan: K-4f >= 1) and flagged valid_regime = false; non-executable cells are not run.
+experiment: e6_validity
+expected_runs_plan: 500          # A §5.5 "≈ 500"
+seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+base: {dataset: px4sih, model: mlp, mode: fl, rounds: 25, local_epochs: 2, lr: 0.005, batch: 32, max_rows: 1000,
+       threshold: 0.5, set: static, allow_invalid: true}
+blocks:
+  clean:
+    grid: {K: [5, 8, 10, 15], aggregator: [krum, multikrum, bulyan], attack: [none], f: [0]}
+  attacked:
+    grid: {K: [5, 8, 10, 15], aggregator: [krum, multikrum, bulyan], attack: [alie, minmax], f: [1, 2, 3, 4, 5, 6, 7]}
+    keep_if: "f <= (K - 3) // 2 + 1"
+smoke:
+  seeds: [0]
+  blocks:
+    attacked: {K: [5, 15], aggregator: [krum, bulyan], attack: [alie], f: [1]}

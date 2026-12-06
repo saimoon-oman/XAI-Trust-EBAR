@@ -1,0 +1,12 @@
+{
+ "env": "venv_v2rule",
+ "n": 1000,
+ "bit_exact": 1000,
+ "nondet": 0,
+ "tamper": 0,
+ "mean_ms": 54.321,
+ "p95_ms": 80.029,
+ "cfg_id": "adfec3981309904e8b3a85e16820953eee90cfaa38cbf8d93b5255d2dad5f56b",
+ "seed_rule": "sha256(seed|cfgId)[:8]",
+ "distinct_seeds": 1
+}

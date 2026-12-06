@@ -1,0 +1,5 @@
+attack_type,median,mean,std,count,detect_rate
+gps_spoofing,5.0,4.575,1.5172089760224454,40,1.0
+replay,0.0,0.0,0.0,55,1.0
+seal_tamper,0.0,0.0,0.0,75,1.0
+sensor_dropout,6.0,7.2727272727272725,3.3358576300475002,55,1.0

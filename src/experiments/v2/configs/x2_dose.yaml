@@ -1,0 +1,18 @@
+# X2 (exploratory, added after CP5; NOT pre-registered). Attack dose-response: F1 vs number of Byzantine clients
+# f = 0..7 of K = 15 (f_hat = f), on D2 (px4sih, weak detector) and D5 (synthetic, strong detector).
+# Answers "are the adaptive attacks implemented and effective?" (E4 showed little FedAvg damage at f = 3, 4).
+experiment: x2_dose
+expected_runs_plan: 2200
+seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+base: {model: mlp, mode: fl, K: 15, rounds: 25, local_epochs: 2, lr: 0.005, batch: 32, max_rows: 1000,
+       threshold: 0.5, poison_scale: -8.0, set: static}
+aggregators: &aggs [fedavg, trimmed_mean, median, multikrum, repgate]
+blocks:
+  clean:
+    grid: {dataset: [px4sih, synthetic], aggregator: *aggs, attack: [none], f: [0]}
+  attacked:
+    grid: {dataset: [px4sih, synthetic], aggregator: *aggs, attack: [alie, minmax, scale], f: [1, 2, 3, 4, 5, 6, 7]}
+smoke:
+  seeds: [0]
+  blocks:
+    attacked: {dataset: [synthetic], aggregator: [fedavg], attack: [alie], f: [7]}

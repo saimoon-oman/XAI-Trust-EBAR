@@ -1,0 +1,54 @@
+{
+ "rounds": 25,
+ "delta": 0.006666666666666667,
+ "K": 15,
+ "f_hat": 3,
+ "clip": 3.59,
+ "sensitivity": {
+  "fedavg": 0.47866666666666663,
+  "trimmed_mean": 0.7977777777777777,
+  "krum": 7.18
+ },
+ "rows": [
+  {
+   "eps_target": 8.0,
+   "sigma": 2.583363253040014,
+   "eps_achieved": 8.0,
+   "noise_std": {
+    "fedavg": 1.23656987712182,
+    "trimmed_mean": 2.060949795203033,
+    "krum": 18.5485481568273
+   }
+  },
+  {
+   "eps_target": 4.0,
+   "sigma": 4.6317423403054025,
+   "eps_achieved": 4.0,
+   "noise_std": {
+    "fedavg": 2.2170606668928525,
+    "trimmed_mean": 3.6951011114880874,
+    "krum": 33.25591000339279
+   }
+  },
+  {
+   "eps_target": 2.0,
+   "sigma": 8.63767238904092,
+   "eps_achieved": 2.0,
+   "noise_std": {
+    "fedavg": 4.134565850220921,
+    "trimmed_mean": 6.890943083701534,
+    "krum": 62.018487753313806
+   }
+  },
+  {
+   "eps_target": 1.0,
+   "sigma": 16.582034213896378,
+   "eps_achieved": 1.0,
+   "noise_std": {
+    "fedavg": 7.937267043718399,
+    "trimmed_mean": 13.228778406197332,
+    "krum": 119.05900565577599
+   }
+  }
+ ]
+}

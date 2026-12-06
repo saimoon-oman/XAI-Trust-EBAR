@@ -1,0 +1,53 @@
+{
+ "job": "e4",
+ "grids": {
+  "e4_main": {
+   "grid_hash": "74b47f1769c6017a9bbb1a10accb2fcffcfed3c9ab362510cfb94ef2481b1a41",
+   "expected_runs": 1040,
+   "final_runs": 1040,
+   "missing": 0,
+   "missing_with_errors": {},
+   "statuses": {
+    "ok": 980,
+    "diverged": 0,
+    "invalid": 60
+   },
+   "problems": [],
+   "n_problems": 0
+  },
+  "e4_supp": {
+   "grid_hash": "714f7762734b65a8b8b62c77607e786865d6b1e0794e77fc214da732c5ea8fe3",
+   "expected_runs": 320,
+   "final_runs": 320,
+   "missing": 0,
+   "missing_with_errors": {},
+   "statuses": {
+    "ok": 320,
+    "diverged": 0,
+    "invalid": 0
+   },
+   "problems": [],
+   "n_problems": 0
+  }
+ },
+ "shards": [
+  {
+   "source": "results/kaggle/e4/run1/results/e4/shard0",
+   "status": [
+    {
+     "grid": "e4_main",
+     "rc": 0
+    },
+    {
+     "grid": "e4_supp",
+     "rc": 0
+    }
+   ],
+   "hours": 2.2797173963652715,
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "python": "3.12.3",
+   "bundle_sha": "326bf2cdfba2",
+   "pip_differences": []
+  }
+ ]
+}

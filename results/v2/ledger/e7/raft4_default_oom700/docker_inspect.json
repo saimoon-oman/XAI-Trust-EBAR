@@ -1,0 +1,3516 @@
+[
+    {
+        "Id": "baf8eaceab1ae6052075779cdceb5b7e898ee9fa6a156323d2abe1367c71ca42",
+        "Created": "2026-12-02T06:10:39.569885774Z",
+        "Path": "docker-entrypoint.sh",
+        "Args": [
+            "/bin/sh",
+            "-c",
+            "\nset -e\nif [ -x /chaincode/start.sh ]; then\n\t/chaincode/start.sh --peer.address peer0.org2.example.com:9052\nelse\n\tcd /usr/local/src\n\tnpm start -- --peer.address peer0.org2.example.com:9052\nfi\n"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 183687,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-02T06:10:39.799974053Z",
+            "FinishedAt": "0001-01-01T00:00:00Z"
+        },
+        "Image": "sha256:6650c1beaf8600a39afb1cf3dc5ff10844a819e5d4b5b60e0b617a49b2b4beb6",
+        "ResolvConfPath": "/var/lib/docker/containers/baf8eaceab1ae6052075779cdceb5b7e898ee9fa6a156323d2abe1367c71ca42/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/baf8eaceab1ae6052075779cdceb5b7e898ee9fa6a156323d2abe1367c71ca42/hostname",
+        "HostsPath": "/var/lib/docker/containers/baf8eaceab1ae6052075779cdceb5b7e898ee9fa6a156323d2abe1367c71ca42/hosts",
+        "LogPath": "/var/lib/docker/containers/baf8eaceab1ae6052075779cdceb5b7e898ee9fa6a156323d2abe1367c71ca42/baf8eaceab1ae6052075779cdceb5b7e898ee9fa6a156323d2abe1367c71ca42-json.log",
+        "Name": "/dev-peer0.org2.example.com-xaitrust-v1_1.0-8e293b12aeb3d4274c9a7f6ca435566c89e9c961f9577c2a3083082f7c213890",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": null,
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {
+                    "max-file": "5",
+                    "max-size": "50m"
+                }
+            },
+            "NetworkMode": "fabric_test",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": [],
+            "DnsOptions": null,
+            "DnsSearch": null,
+            "ExtraHosts": null,
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 2147483648,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 4294967296,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [],
+        "Config": {
+            "Hostname": "baf8eaceab1a",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": false,
+            "AttachStderr": false,
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "CORE_CHAINCODE_ID_NAME=xaitrust-v1_1.0:8e293b12aeb3d4274c9a7f6ca435566c89e9c961f9577c2a3083082f7c213890",
+                "CORE_CHAINCODE_LOGGING_LEVEL=info",
+                "CORE_CHAINCODE_LOGGING_SHIM=warn",
+                "CORE_CHAINCODE_LOGGING_FORMAT=%{color}%{time:2006-01-02 15:04:05.000 MST} [%{module}] %{shortfunc} -> %{level:.4s} %{id:03x}%{color:reset} %{message}",
+                "CORE_PEER_TLS_ENABLED=true",
+                "CORE_TLS_CLIENT_KEY_PATH=/etc/hyperledger/fabric/client.key",
+                "CORE_TLS_CLIENT_CERT_PATH=/etc/hyperledger/fabric/client.crt",
+                "CORE_TLS_CLIENT_KEY_FILE=/etc/hyperledger/fabric/client_pem.key",
+                "CORE_TLS_CLIENT_CERT_FILE=/etc/hyperledger/fabric/client_pem.crt",
+                "CORE_PEER_TLS_ROOTCERT_FILE=/etc/hyperledger/fabric/peer.crt",
+                "CORE_PEER_LOCALMSPID=Org2MSP",
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "NODE_VERSION=22.12.0",
+                "YARN_VERSION=1.22.22",
+                "CORE_CHAINCODE_BUILDLEVEL=v3.1.5"
+            ],
+            "Cmd": [
+                "/bin/sh",
+                "-c",
+                "\nset -e\nif [ -x /chaincode/start.sh ]; then\n\t/chaincode/start.sh --peer.address peer0.org2.example.com:9052\nelse\n\tcd /usr/local/src\n\tnpm start -- --peer.address peer0.org2.example.com:9052\nfi\n"
+            ],
+            "Image": "dev-peer0.org2.example.com-xaitrust-v1_1.0-8e293b12aeb3d4274c9a7f6ca435566c89e9c961f9577c2a3083082f7c213890-e130a4aea33580e87f447302329b1a18688a1115fc99695b3b3ba80d13c600f2",
+            "Volumes": null,
+            "WorkingDir": "/",
+            "Entrypoint": [
+                "docker-entrypoint.sh"
+            ],
+            "Labels": {
+                "org.hyperledger.fabric.chaincode.type": "NODE",
+                "org.hyperledger.fabric.version": "v3.1.5",
+                "org.opencontainers.image.created": "2024-12-04T09:38:52.504Z",
+                "org.opencontainers.image.description": "Hyperledger Fabric Node.js Smart Contracts",
+                "org.opencontainers.image.licenses": "Apache-2.0",
+                "org.opencontainers.image.revision": "b3720d0665328c8580a686b906012de3c8466c82",
+                "org.opencontainers.image.source": "https://github.com/hyperledger/fabric-chaincode-node",
+                "org.opencontainers.image.title": "fabric-chaincode-node",
+                "org.opencontainers.image.url": "https://github.com/hyperledger/fabric-chaincode-node",
+                "org.opencontainers.image.version": "2.5.8"
+            }
+        },
+        "NetworkSettings": {
+            "SandboxID": "5a79cd968d583737c4f8dfd44010a99fb1590f5f232e8075b7c7a280a08eb40d",
+            "SandboxKey": "/var/run/docker/netns/5a79cd968d58",
+            "Ports": {},
+            "Networks": {
+                "fabric_test": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": null,
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "6ea43fa2d3348f6fd107b7bf928826c631068004e71ece766b0394169043455e",
+                    "EndpointID": "873d75c013a76eae3675cf2511fe973ae9b72658948701ac2f67a709d7359c2e",
+                    "Gateway": "172.18.0.1",
+                    "IPAddress": "172.18.0.13",
+                    "MacAddress": "da:1b:35:8e:75:2a",
+                    "IPPrefixLen": 16,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "dev-peer0.org2.example.com-xaitrust-v1_1.0-8e293b12aeb3d4274c9a7f6ca435566c89e9c961f9577c2a3083082f7c213890",
+                        "baf8eaceab1a"
+                    ]
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:6650c1beaf8600a39afb1cf3dc5ff10844a819e5d4b5b60e0b617a49b2b4beb6",
+            "size": 2053,
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        }
+    },
+    {
+        "Id": "1f7f8236c195c4961952a383ca13cfa0969936bd66c4d6357a1604756c095359",
+        "Created": "2026-12-02T06:10:39.568845382Z",
+        "Path": "docker-entrypoint.sh",
+        "Args": [
+            "/bin/sh",
+            "-c",
+            "\nset -e\nif [ -x /chaincode/start.sh ]; then\n\t/chaincode/start.sh --peer.address peer0.org1.example.com:7052\nelse\n\tcd /usr/local/src\n\tnpm start -- --peer.address peer0.org1.example.com:7052\nfi\n"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 183684,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-02T06:10:39.769225269Z",
+            "FinishedAt": "0001-01-01T00:00:00Z"
+        },
+        "Image": "sha256:7062ab88508ec8544eb9293bf2f90c01ae7b9f4cb709061c954fa98445d8d1c5",
+        "ResolvConfPath": "/var/lib/docker/containers/1f7f8236c195c4961952a383ca13cfa0969936bd66c4d6357a1604756c095359/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/1f7f8236c195c4961952a383ca13cfa0969936bd66c4d6357a1604756c095359/hostname",
+        "HostsPath": "/var/lib/docker/containers/1f7f8236c195c4961952a383ca13cfa0969936bd66c4d6357a1604756c095359/hosts",
+        "LogPath": "/var/lib/docker/containers/1f7f8236c195c4961952a383ca13cfa0969936bd66c4d6357a1604756c095359/1f7f8236c195c4961952a383ca13cfa0969936bd66c4d6357a1604756c095359-json.log",
+        "Name": "/dev-peer0.org1.example.com-xaitrust-v1_1.0-8e293b12aeb3d4274c9a7f6ca435566c89e9c961f9577c2a3083082f7c213890",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": null,
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {
+                    "max-file": "5",
+                    "max-size": "50m"
+                }
+            },
+            "NetworkMode": "fabric_test",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": [],
+            "DnsOptions": null,
+            "DnsSearch": null,
+            "ExtraHosts": null,
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 2147483648,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 4294967296,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [],
+        "Config": {
+            "Hostname": "1f7f8236c195",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": false,
+            "AttachStderr": false,
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "CORE_CHAINCODE_ID_NAME=xaitrust-v1_1.0:8e293b12aeb3d4274c9a7f6ca435566c89e9c961f9577c2a3083082f7c213890",
+                "CORE_CHAINCODE_LOGGING_LEVEL=info",
+                "CORE_CHAINCODE_LOGGING_SHIM=warn",
+                "CORE_CHAINCODE_LOGGING_FORMAT=%{color}%{time:2006-01-02 15:04:05.000 MST} [%{module}] %{shortfunc} -> %{level:.4s} %{id:03x}%{color:reset} %{message}",
+                "CORE_PEER_TLS_ENABLED=true",
+                "CORE_TLS_CLIENT_KEY_PATH=/etc/hyperledger/fabric/client.key",
+                "CORE_TLS_CLIENT_CERT_PATH=/etc/hyperledger/fabric/client.crt",
+                "CORE_TLS_CLIENT_KEY_FILE=/etc/hyperledger/fabric/client_pem.key",
+                "CORE_TLS_CLIENT_CERT_FILE=/etc/hyperledger/fabric/client_pem.crt",
+                "CORE_PEER_TLS_ROOTCERT_FILE=/etc/hyperledger/fabric/peer.crt",
+                "CORE_PEER_LOCALMSPID=Org1MSP",
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "NODE_VERSION=22.12.0",
+                "YARN_VERSION=1.22.22",
+                "CORE_CHAINCODE_BUILDLEVEL=v3.1.5"
+            ],
+            "Cmd": [
+                "/bin/sh",
+                "-c",
+                "\nset -e\nif [ -x /chaincode/start.sh ]; then\n\t/chaincode/start.sh --peer.address peer0.org1.example.com:7052\nelse\n\tcd /usr/local/src\n\tnpm start -- --peer.address peer0.org1.example.com:7052\nfi\n"
+            ],
+            "Image": "dev-peer0.org1.example.com-xaitrust-v1_1.0-8e293b12aeb3d4274c9a7f6ca435566c89e9c961f9577c2a3083082f7c213890-c2cf81bba80b6bfeda01bb25de70fe07dfb1d53b1ebc570a5ea6e9ba69fcf45f",
+            "Volumes": null,
+            "WorkingDir": "/",
+            "Entrypoint": [
+                "docker-entrypoint.sh"
+            ],
+            "Labels": {
+                "org.hyperledger.fabric.chaincode.type": "NODE",
+                "org.hyperledger.fabric.version": "v3.1.5",
+                "org.opencontainers.image.created": "2024-12-04T09:38:52.504Z",
+                "org.opencontainers.image.description": "Hyperledger Fabric Node.js Smart Contracts",
+                "org.opencontainers.image.licenses": "Apache-2.0",
+                "org.opencontainers.image.revision": "b3720d0665328c8580a686b906012de3c8466c82",
+                "org.opencontainers.image.source": "https://github.com/hyperledger/fabric-chaincode-node",
+                "org.opencontainers.image.title": "fabric-chaincode-node",
+                "org.opencontainers.image.url": "https://github.com/hyperledger/fabric-chaincode-node",
+                "org.opencontainers.image.version": "2.5.8"
+            }
+        },
+        "NetworkSettings": {
+            "SandboxID": "36f40081f12640c68a484175e14a8b263d3e9dbb21269a5de5871b5f2bee4530",
+            "SandboxKey": "/var/run/docker/netns/36f40081f126",
+            "Ports": {},
+            "Networks": {
+                "fabric_test": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": null,
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "6ea43fa2d3348f6fd107b7bf928826c631068004e71ece766b0394169043455e",
+                    "EndpointID": "16be320d0df316dc83cffc6bf073d2b6f05299e7346eae0a1b601a88b467d0bd",
+                    "Gateway": "172.18.0.1",
+                    "IPAddress": "172.18.0.12",
+                    "MacAddress": "4e:a0:08:70:56:96",
+                    "IPPrefixLen": 16,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "dev-peer0.org1.example.com-xaitrust-v1_1.0-8e293b12aeb3d4274c9a7f6ca435566c89e9c961f9577c2a3083082f7c213890",
+                        "1f7f8236c195"
+                    ]
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:7062ab88508ec8544eb9293bf2f90c01ae7b9f4cb709061c954fa98445d8d1c5",
+            "size": 2053,
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        }
+    },
+    {
+        "Id": "a932ed98ae3bb831dfb069552134a8beb11ea4b77175dd495b16aa1961b85b23",
+        "Created": "2026-12-02T06:09:41.001623959Z",
+        "Path": "docker-entrypoint.sh",
+        "Args": [
+            "/bin/sh",
+            "-c",
+            "\nset -e\nif [ -x /chaincode/start.sh ]; then\n\t/chaincode/start.sh --peer.address peer0.org3.example.com:11052\nelse\n\tcd /usr/local/src\n\tnpm start -- --peer.address peer0.org3.example.com:11052\nfi\n"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 183098,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-02T06:09:41.142898583Z",
+            "FinishedAt": "0001-01-01T00:00:00Z"
+        },
+        "Image": "sha256:ca655f5614d1d946c2e200f6288d78fa0e4303b42d95f7cde4140d867aaf4962",
+        "ResolvConfPath": "/var/lib/docker/containers/a932ed98ae3bb831dfb069552134a8beb11ea4b77175dd495b16aa1961b85b23/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/a932ed98ae3bb831dfb069552134a8beb11ea4b77175dd495b16aa1961b85b23/hostname",
+        "HostsPath": "/var/lib/docker/containers/a932ed98ae3bb831dfb069552134a8beb11ea4b77175dd495b16aa1961b85b23/hosts",
+        "LogPath": "/var/lib/docker/containers/a932ed98ae3bb831dfb069552134a8beb11ea4b77175dd495b16aa1961b85b23/a932ed98ae3bb831dfb069552134a8beb11ea4b77175dd495b16aa1961b85b23-json.log",
+        "Name": "/dev-peer0.org3.example.com-ebar_1.0-fad01f63a75e8c92afdf674bf5a81797f9f103516ce39eda4f8d44272eb4cd4f",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": null,
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {
+                    "max-file": "5",
+                    "max-size": "50m"
+                }
+            },
+            "NetworkMode": "fabric_test",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": [],
+            "DnsOptions": null,
+            "DnsSearch": null,
+            "ExtraHosts": null,
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 2147483648,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 4294967296,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [],
+        "Config": {
+            "Hostname": "a932ed98ae3b",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": false,
+            "AttachStderr": false,
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "CORE_CHAINCODE_ID_NAME=ebar_1.0:fad01f63a75e8c92afdf674bf5a81797f9f103516ce39eda4f8d44272eb4cd4f",
+                "CORE_CHAINCODE_LOGGING_LEVEL=info",
+                "CORE_CHAINCODE_LOGGING_SHIM=warn",
+                "CORE_CHAINCODE_LOGGING_FORMAT=%{color}%{time:2006-01-02 15:04:05.000 MST} [%{module}] %{shortfunc} -> %{level:.4s} %{id:03x}%{color:reset} %{message}",
+                "CORE_PEER_TLS_ENABLED=true",
+                "CORE_TLS_CLIENT_KEY_PATH=/etc/hyperledger/fabric/client.key",
+                "CORE_TLS_CLIENT_CERT_PATH=/etc/hyperledger/fabric/client.crt",
+                "CORE_TLS_CLIENT_KEY_FILE=/etc/hyperledger/fabric/client_pem.key",
+                "CORE_TLS_CLIENT_CERT_FILE=/etc/hyperledger/fabric/client_pem.crt",
+                "CORE_PEER_TLS_ROOTCERT_FILE=/etc/hyperledger/fabric/peer.crt",
+                "CORE_PEER_LOCALMSPID=Org3MSP",
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "NODE_VERSION=22.12.0",
+                "YARN_VERSION=1.22.22",
+                "CORE_CHAINCODE_BUILDLEVEL=v3.1.5"
+            ],
+            "Cmd": [
+                "/bin/sh",
+                "-c",
+                "\nset -e\nif [ -x /chaincode/start.sh ]; then\n\t/chaincode/start.sh --peer.address peer0.org3.example.com:11052\nelse\n\tcd /usr/local/src\n\tnpm start -- --peer.address peer0.org3.example.com:11052\nfi\n"
+            ],
+            "Image": "dev-peer0.org3.example.com-ebar_1.0-fad01f63a75e8c92afdf674bf5a81797f9f103516ce39eda4f8d44272eb4cd4f-5531a8a4641f041761d4a8d71ecee52c6e40f74efeb8056e4bc62cf9ed2847b1",
+            "Volumes": null,
+            "WorkingDir": "/",
+            "Entrypoint": [
+                "docker-entrypoint.sh"
+            ],
+            "Labels": {
+                "org.hyperledger.fabric.chaincode.type": "NODE",
+                "org.hyperledger.fabric.version": "v3.1.5",
+                "org.opencontainers.image.created": "2024-12-04T09:38:52.504Z",
+                "org.opencontainers.image.description": "Hyperledger Fabric Node.js Smart Contracts",
+                "org.opencontainers.image.licenses": "Apache-2.0",
+                "org.opencontainers.image.revision": "b3720d0665328c8580a686b906012de3c8466c82",
+                "org.opencontainers.image.source": "https://github.com/hyperledger/fabric-chaincode-node",
+                "org.opencontainers.image.title": "fabric-chaincode-node",
+                "org.opencontainers.image.url": "https://github.com/hyperledger/fabric-chaincode-node",
+                "org.opencontainers.image.version": "2.5.8"
+            }
+        },
+        "NetworkSettings": {
+            "SandboxID": "f30e7e67c6a341fc599497a0c2a89c21f56291794a63bd8fc75cfc6d8516d880",
+            "SandboxKey": "/var/run/docker/netns/f30e7e67c6a3",
+            "Ports": {},
+            "Networks": {
+                "fabric_test": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": null,
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "6ea43fa2d3348f6fd107b7bf928826c631068004e71ece766b0394169043455e",
+                    "EndpointID": "d11a21707c1e42780e307bdc049471c9517c0372db59a055b33fa2beb98811a9",
+                    "Gateway": "172.18.0.1",
+                    "IPAddress": "172.18.0.11",
+                    "MacAddress": "82:89:ba:c0:a5:aa",
+                    "IPPrefixLen": 16,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "dev-peer0.org3.example.com-ebar_1.0-fad01f63a75e8c92afdf674bf5a81797f9f103516ce39eda4f8d44272eb4cd4f",
+                        "a932ed98ae3b"
+                    ]
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:ca655f5614d1d946c2e200f6288d78fa0e4303b42d95f7cde4140d867aaf4962",
+            "size": 2053,
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        }
+    },
+    {
+        "Id": "245d880056a6c104fa549d943ae450dc4d952cca89ec89cc839210448e3924e5",
+        "Created": "2026-12-02T06:09:18.612475822Z",
+        "Path": "docker-entrypoint.sh",
+        "Args": [
+            "/bin/sh",
+            "-c",
+            "\nset -e\nif [ -x /chaincode/start.sh ]; then\n\t/chaincode/start.sh --peer.address peer0.org1.example.com:7052\nelse\n\tcd /usr/local/src\n\tnpm start -- --peer.address peer0.org1.example.com:7052\nfi\n"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 182680,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-02T06:09:18.788218729Z",
+            "FinishedAt": "0001-01-01T00:00:00Z"
+        },
+        "Image": "sha256:9ef31175bda84279128aca554a5677431d574f45f8daccbf70b5c1be8d76f428",
+        "ResolvConfPath": "/var/lib/docker/containers/245d880056a6c104fa549d943ae450dc4d952cca89ec89cc839210448e3924e5/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/245d880056a6c104fa549d943ae450dc4d952cca89ec89cc839210448e3924e5/hostname",
+        "HostsPath": "/var/lib/docker/containers/245d880056a6c104fa549d943ae450dc4d952cca89ec89cc839210448e3924e5/hosts",
+        "LogPath": "/var/lib/docker/containers/245d880056a6c104fa549d943ae450dc4d952cca89ec89cc839210448e3924e5/245d880056a6c104fa549d943ae450dc4d952cca89ec89cc839210448e3924e5-json.log",
+        "Name": "/dev-peer0.org1.example.com-ebar_1.0-fad01f63a75e8c92afdf674bf5a81797f9f103516ce39eda4f8d44272eb4cd4f",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": null,
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {
+                    "max-file": "5",
+                    "max-size": "50m"
+                }
+            },
+            "NetworkMode": "fabric_test",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": [],
+            "DnsOptions": null,
+            "DnsSearch": null,
+            "ExtraHosts": null,
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 2147483648,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 4294967296,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [],
+        "Config": {
+            "Hostname": "245d880056a6",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": false,
+            "AttachStderr": false,
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "CORE_CHAINCODE_ID_NAME=ebar_1.0:fad01f63a75e8c92afdf674bf5a81797f9f103516ce39eda4f8d44272eb4cd4f",
+                "CORE_CHAINCODE_LOGGING_LEVEL=info",
+                "CORE_CHAINCODE_LOGGING_SHIM=warn",
+                "CORE_CHAINCODE_LOGGING_FORMAT=%{color}%{time:2006-01-02 15:04:05.000 MST} [%{module}] %{shortfunc} -> %{level:.4s} %{id:03x}%{color:reset} %{message}",
+                "CORE_PEER_TLS_ENABLED=true",
+                "CORE_TLS_CLIENT_KEY_PATH=/etc/hyperledger/fabric/client.key",
+                "CORE_TLS_CLIENT_CERT_PATH=/etc/hyperledger/fabric/client.crt",
+                "CORE_TLS_CLIENT_KEY_FILE=/etc/hyperledger/fabric/client_pem.key",
+                "CORE_TLS_CLIENT_CERT_FILE=/etc/hyperledger/fabric/client_pem.crt",
+                "CORE_PEER_TLS_ROOTCERT_FILE=/etc/hyperledger/fabric/peer.crt",
+                "CORE_PEER_LOCALMSPID=Org1MSP",
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "NODE_VERSION=22.12.0",
+                "YARN_VERSION=1.22.22",
+                "CORE_CHAINCODE_BUILDLEVEL=v3.1.5"
+            ],
+            "Cmd": [
+                "/bin/sh",
+                "-c",
+                "\nset -e\nif [ -x /chaincode/start.sh ]; then\n\t/chaincode/start.sh --peer.address peer0.org1.example.com:7052\nelse\n\tcd /usr/local/src\n\tnpm start -- --peer.address peer0.org1.example.com:7052\nfi\n"
+            ],
+            "Image": "dev-peer0.org1.example.com-ebar_1.0-fad01f63a75e8c92afdf674bf5a81797f9f103516ce39eda4f8d44272eb4cd4f-33dc7461fc804a6776c3a4bdd0604c21381b2ce753425a5756df08f5a51f71b6",
+            "Volumes": null,
+            "WorkingDir": "/",
+            "Entrypoint": [
+                "docker-entrypoint.sh"
+            ],
+            "Labels": {
+                "org.hyperledger.fabric.chaincode.type": "NODE",
+                "org.hyperledger.fabric.version": "v3.1.5",
+                "org.opencontainers.image.created": "2024-12-04T09:38:52.504Z",
+                "org.opencontainers.image.description": "Hyperledger Fabric Node.js Smart Contracts",
+                "org.opencontainers.image.licenses": "Apache-2.0",
+                "org.opencontainers.image.revision": "b3720d0665328c8580a686b906012de3c8466c82",
+                "org.opencontainers.image.source": "https://github.com/hyperledger/fabric-chaincode-node",
+                "org.opencontainers.image.title": "fabric-chaincode-node",
+                "org.opencontainers.image.url": "https://github.com/hyperledger/fabric-chaincode-node",
+                "org.opencontainers.image.version": "2.5.8"
+            }
+        },
+        "NetworkSettings": {
+            "SandboxID": "340a7d70aaadc11e81f6b5b90145072760617d2563900b33e18f448b693171ad",
+            "SandboxKey": "/var/run/docker/netns/340a7d70aaad",
+            "Ports": {},
+            "Networks": {
+                "fabric_test": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": null,
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "6ea43fa2d3348f6fd107b7bf928826c631068004e71ece766b0394169043455e",
+                    "EndpointID": "efacca5bc786a29eb28affb0c37a758b507bc2eff1a087dd5019b75de78236f0",
+                    "Gateway": "172.18.0.1",
+                    "IPAddress": "172.18.0.9",
+                    "MacAddress": "5a:2b:87:56:d5:2c",
+                    "IPPrefixLen": 16,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "dev-peer0.org1.example.com-ebar_1.0-fad01f63a75e8c92afdf674bf5a81797f9f103516ce39eda4f8d44272eb4cd4f",
+                        "245d880056a6"
+                    ]
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:9ef31175bda84279128aca554a5677431d574f45f8daccbf70b5c1be8d76f428",
+            "size": 2053,
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        }
+    },
+    {
+        "Id": "ad398a4ef7e46789b9ff1e18460dac9a433814752e4a92a7a1c2e57d952c7954",
+        "Created": "2026-12-02T06:09:18.604445022Z",
+        "Path": "docker-entrypoint.sh",
+        "Args": [
+            "/bin/sh",
+            "-c",
+            "\nset -e\nif [ -x /chaincode/start.sh ]; then\n\t/chaincode/start.sh --peer.address peer0.org2.example.com:9052\nelse\n\tcd /usr/local/src\n\tnpm start -- --peer.address peer0.org2.example.com:9052\nfi\n"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 182687,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-02T06:09:18.791567829Z",
+            "FinishedAt": "0001-01-01T00:00:00Z"
+        },
+        "Image": "sha256:704635b198a71d376b8f7e2bd66de69a61906b26386b80b7d854734d71d82fb6",
+        "ResolvConfPath": "/var/lib/docker/containers/ad398a4ef7e46789b9ff1e18460dac9a433814752e4a92a7a1c2e57d952c7954/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/ad398a4ef7e46789b9ff1e18460dac9a433814752e4a92a7a1c2e57d952c7954/hostname",
+        "HostsPath": "/var/lib/docker/containers/ad398a4ef7e46789b9ff1e18460dac9a433814752e4a92a7a1c2e57d952c7954/hosts",
+        "LogPath": "/var/lib/docker/containers/ad398a4ef7e46789b9ff1e18460dac9a433814752e4a92a7a1c2e57d952c7954/ad398a4ef7e46789b9ff1e18460dac9a433814752e4a92a7a1c2e57d952c7954-json.log",
+        "Name": "/dev-peer0.org2.example.com-ebar_1.0-fad01f63a75e8c92afdf674bf5a81797f9f103516ce39eda4f8d44272eb4cd4f",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": null,
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {
+                    "max-file": "5",
+                    "max-size": "50m"
+                }
+            },
+            "NetworkMode": "fabric_test",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": [],
+            "DnsOptions": null,
+            "DnsSearch": null,
+            "ExtraHosts": null,
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 2147483648,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 4294967296,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [],
+        "Config": {
+            "Hostname": "ad398a4ef7e4",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": false,
+            "AttachStderr": false,
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "CORE_CHAINCODE_ID_NAME=ebar_1.0:fad01f63a75e8c92afdf674bf5a81797f9f103516ce39eda4f8d44272eb4cd4f",
+                "CORE_CHAINCODE_LOGGING_LEVEL=info",
+                "CORE_CHAINCODE_LOGGING_SHIM=warn",
+                "CORE_CHAINCODE_LOGGING_FORMAT=%{color}%{time:2006-01-02 15:04:05.000 MST} [%{module}] %{shortfunc} -> %{level:.4s} %{id:03x}%{color:reset} %{message}",
+                "CORE_PEER_TLS_ENABLED=true",
+                "CORE_TLS_CLIENT_KEY_PATH=/etc/hyperledger/fabric/client.key",
+                "CORE_TLS_CLIENT_CERT_PATH=/etc/hyperledger/fabric/client.crt",
+                "CORE_TLS_CLIENT_KEY_FILE=/etc/hyperledger/fabric/client_pem.key",
+                "CORE_TLS_CLIENT_CERT_FILE=/etc/hyperledger/fabric/client_pem.crt",
+                "CORE_PEER_TLS_ROOTCERT_FILE=/etc/hyperledger/fabric/peer.crt",
+                "CORE_PEER_LOCALMSPID=Org2MSP",
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "NODE_VERSION=22.12.0",
+                "YARN_VERSION=1.22.22",
+                "CORE_CHAINCODE_BUILDLEVEL=v3.1.5"
+            ],
+            "Cmd": [
+                "/bin/sh",
+                "-c",
+                "\nset -e\nif [ -x /chaincode/start.sh ]; then\n\t/chaincode/start.sh --peer.address peer0.org2.example.com:9052\nelse\n\tcd /usr/local/src\n\tnpm start -- --peer.address peer0.org2.example.com:9052\nfi\n"
+            ],
+            "Image": "dev-peer0.org2.example.com-ebar_1.0-fad01f63a75e8c92afdf674bf5a81797f9f103516ce39eda4f8d44272eb4cd4f-5b4c7ecc190efb423412a96fd584a4c4984fd5f2de37ce6a8ec0d9db5ba6018a",
+            "Volumes": null,
+            "WorkingDir": "/",
+            "Entrypoint": [
+                "docker-entrypoint.sh"
+            ],
+            "Labels": {
+                "org.hyperledger.fabric.chaincode.type": "NODE",
+                "org.hyperledger.fabric.version": "v3.1.5",
+                "org.opencontainers.image.created": "2024-12-04T09:38:52.504Z",
+                "org.opencontainers.image.description": "Hyperledger Fabric Node.js Smart Contracts",
+                "org.opencontainers.image.licenses": "Apache-2.0",
+                "org.opencontainers.image.revision": "b3720d0665328c8580a686b906012de3c8466c82",
+                "org.opencontainers.image.source": "https://github.com/hyperledger/fabric-chaincode-node",
+                "org.opencontainers.image.title": "fabric-chaincode-node",
+                "org.opencontainers.image.url": "https://github.com/hyperledger/fabric-chaincode-node",
+                "org.opencontainers.image.version": "2.5.8"
+            }
+        },
+        "NetworkSettings": {
+            "SandboxID": "4542ab6a9f309a40aa85ac4a1877cfa44fc314a593a0d81df0bc450a90e7b09a",
+            "SandboxKey": "/var/run/docker/netns/4542ab6a9f30",
+            "Ports": {},
+            "Networks": {
+                "fabric_test": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": null,
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "6ea43fa2d3348f6fd107b7bf928826c631068004e71ece766b0394169043455e",
+                    "EndpointID": "eff5dea10b786eb6151bd1a75f3ee99755ed8696149668ed256f766a1c169666",
+                    "Gateway": "172.18.0.1",
+                    "IPAddress": "172.18.0.10",
+                    "MacAddress": "d2:8d:4f:35:1e:8e",
+                    "IPPrefixLen": 16,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "dev-peer0.org2.example.com-ebar_1.0-fad01f63a75e8c92afdf674bf5a81797f9f103516ce39eda4f8d44272eb4cd4f",
+                        "ad398a4ef7e4"
+                    ]
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:704635b198a71d376b8f7e2bd66de69a61906b26386b80b7d854734d71d82fb6",
+            "size": 2053,
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        }
+    },
+    {
+        "Id": "06b7920084b7d1230bac1b684a2f5657b14c9ef09ac7116314591ce84233ed9b",
+        "Created": "2026-12-02T06:08:27.495349557Z",
+        "Path": "peer",
+        "Args": [
+            "node",
+            "start"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 181903,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-02T06:08:27.618976599Z",
+            "FinishedAt": "0001-01-01T00:00:00Z"
+        },
+        "Image": "sha256:db65e6f6698e251c92041935598f539cbab35d7624e433c9637c073e68cdd2e3",
+        "ResolvConfPath": "/var/lib/docker/containers/06b7920084b7d1230bac1b684a2f5657b14c9ef09ac7116314591ce84233ed9b/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/06b7920084b7d1230bac1b684a2f5657b14c9ef09ac7116314591ce84233ed9b/hostname",
+        "HostsPath": "/var/lib/docker/containers/06b7920084b7d1230bac1b684a2f5657b14c9ef09ac7116314591ce84233ed9b/hosts",
+        "LogPath": "/var/lib/docker/containers/06b7920084b7d1230bac1b684a2f5657b14c9ef09ac7116314591ce84233ed9b/06b7920084b7d1230bac1b684a2f5657b14c9ef09ac7116314591ce84233ed9b-json.log",
+        "Name": "/peer0.org3.example.com",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": [
+                "/home/saimoon/fabric3/fabric-samples/test-network/organizations/peerOrganizations/org3.example.com/peers/peer0.org3.example.com:/etc/hyperledger/fabric:rw",
+                "/home/saimoon/fabric3/fabric-samples/test-network/addOrg3/compose/docker/peercfg:/etc/hyperledger/peercfg:rw",
+                "/var/run/docker.sock:/host/var/run/docker.sock:rw",
+                "compose_peer0.org3.example.com:/var/hyperledger/production:rw"
+            ],
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "fabric_test",
+            "PortBindings": {
+                "11051/tcp": [
+                    {
+                        "HostIp": "",
+                        "HostPort": "11051"
+                    }
+                ]
+            },
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": null,
+            "DnsOptions": null,
+            "DnsSearch": null,
+            "ExtraHosts": [],
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 734003200,
+            "NanoCpus": 1000000000,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 734003200,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [
+            {
+                "Type": "volume",
+                "Name": "c7c53012d2b8ddd970e0e20bad53c98dd7bd26565f1386bdfe6c5321eabf7c84",
+                "Source": "/var/lib/docker/volumes/c7c53012d2b8ddd970e0e20bad53c98dd7bd26565f1386bdfe6c5321eabf7c84/_data",
+                "Destination": "/var/hyperledger",
+                "Driver": "local",
+                "Mode": "",
+                "RW": true,
+                "Propagation": ""
+            },
+            {
+                "Type": "bind",
+                "Source": "/home/saimoon/fabric3/fabric-samples/test-network/organizations/peerOrganizations/org3.example.com/peers/peer0.org3.example.com",
+                "Destination": "/etc/hyperledger/fabric",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/home/saimoon/fabric3/fabric-samples/test-network/addOrg3/compose/docker/peercfg",
+                "Destination": "/etc/hyperledger/peercfg",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "volume",
+                "Name": "compose_peer0.org3.example.com",
+                "Source": "/var/lib/docker/volumes/compose_peer0.org3.example.com/_data",
+                "Destination": "/var/hyperledger/production",
+                "Driver": "local",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": ""
+            },
+            {
+                "Type": "bind",
+                "Source": "/var/run/docker.sock",
+                "Destination": "/host/var/run/docker.sock",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": "rprivate"
+            }
+        ],
+        "Config": {
+            "Hostname": "06b7920084b7",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "ExposedPorts": {
+                "11051/tcp": {},
+                "7051/tcp": {}
+            },
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "CHAINCODE_AS_A_SERVICE_BUILDER_CONFIG={\"peername\":\"peer0org1\"}",
+                "CORE_CHAINCODE_EXECUTETIMEOUT=300s",
+                "CORE_METRICS_PROVIDER=prometheus",
+                "CORE_PEER_ADDRESS=peer0.org3.example.com:11051",
+                "CORE_PEER_CHAINCODEADDRESS=peer0.org3.example.com:11052",
+                "CORE_PEER_CHAINCODELISTENADDRESS=0.0.0.0:11052",
+                "CORE_PEER_GOSSIP_BOOTSTRAP=peer0.org3.example.com:11051",
+                "CORE_PEER_GOSSIP_EXTERNALENDPOINT=peer0.org3.example.com:11051",
+                "CORE_PEER_ID=peer0.org3.example.com",
+                "CORE_PEER_LISTENADDRESS=0.0.0.0:11051",
+                "CORE_PEER_LOCALMSPID=Org3MSP",
+                "CORE_PEER_MSPCONFIGPATH=/etc/hyperledger/fabric/msp",
+                "CORE_PEER_PROFILE_ENABLED=true",
+                "CORE_PEER_TLS_CERT_FILE=/etc/hyperledger/fabric/tls/server.crt",
+                "CORE_PEER_TLS_ENABLED=true",
+                "CORE_PEER_TLS_KEY_FILE=/etc/hyperledger/fabric/tls/server.key",
+                "CORE_PEER_TLS_ROOTCERT_FILE=/etc/hyperledger/fabric/tls/ca.crt",
+                "CORE_VM_DOCKER_HOSTCONFIG_NETWORKMODE=fabric_test",
+                "CORE_VM_ENDPOINT=unix:///host/var/run/docker.sock",
+                "FABRIC_CFG_PATH=/etc/hyperledger/peercfg",
+                "FABRIC_LOGGING_SPEC=INFO",
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "FABRIC_VER=v3.1.5"
+            ],
+            "Cmd": [
+                "peer",
+                "node",
+                "start"
+            ],
+            "Image": "hyperledger/fabric-peer:latest",
+            "Volumes": {
+                "/etc/hyperledger/fabric": {},
+                "/var/hyperledger": {}
+            },
+            "WorkingDir": "/opt/gopath/src/github.com/hyperledger/fabric/peer",
+            "Entrypoint": null,
+            "Labels": {
+                "com.docker.compose.config-hash": "be8b6ba630c1a2735c2491fdef1b21dd895808e7a26e1fb3d39ccb7d95e66e1e",
+                "com.docker.compose.container-number": "1",
+                "com.docker.compose.depends_on": "",
+                "com.docker.compose.image": "sha256:5ea97e4b81158ce5ff7ad540b9f71e231ca6c0584e2a63354a66bba406168690",
+                "com.docker.compose.oneoff": "False",
+                "com.docker.compose.project": "compose",
+                "com.docker.compose.project.config_files": "/home/saimoon/fabric3/fabric-samples/test-network/addOrg3/compose/compose-org3.yaml,/home/saimoon/fabric3/fabric-samples/test-network/addOrg3/compose/docker/docker-compose-org3.yaml",
+                "com.docker.compose.project.working_dir": "/home/saimoon/fabric3/fabric-samples/test-network/addOrg3/compose",
+                "com.docker.compose.service": "peer0.org3.example.com",
+                "com.docker.compose.version": "5.8.1",
+                "org.opencontainers.image.created": "2026-06-18T08:15:55.083Z",
+                "org.opencontainers.image.description": "Hyperledger Fabric is an enterprise-grade permissioned distributed ledger framework for developing solutions and applications. Its modular and versatile design satisfies a broad range of industry use cases. It offers a unique approach to consensus that enables performance at scale while preserving privacy.",
+                "org.opencontainers.image.licenses": "Apache-2.0",
+                "org.opencontainers.image.revision": "86c1172bec37e6590c6b1ae6f847833df48d65fc",
+                "org.opencontainers.image.source": "https://github.com/hyperledger/fabric",
+                "org.opencontainers.image.title": "fabric",
+                "org.opencontainers.image.url": "https://github.com/hyperledger/fabric",
+                "org.opencontainers.image.version": "v3.1.5",
+                "service": "hyperledger-fabric"
+            }
+        },
+        "NetworkSettings": {
+            "SandboxID": "dca6d63f3e8253be8ca0aeba722db3b697103506bd8b9ea84b34707b50bc8af1",
+            "SandboxKey": "/var/run/docker/netns/dca6d63f3e82",
+            "Ports": {
+                "11051/tcp": [
+                    {
+                        "HostIp": "0.0.0.0",
+                        "HostPort": "11051"
+                    },
+                    {
+                        "HostIp": "::",
+                        "HostPort": "11051"
+                    }
+                ],
+                "7051/tcp": null
+            },
+            "Networks": {
+                "fabric_test": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": [
+                        "peer0.org3.example.com",
+                        "peer0.org3.example.com"
+                    ],
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "6ea43fa2d3348f6fd107b7bf928826c631068004e71ece766b0394169043455e",
+                    "EndpointID": "941157a06bb5128b4e2770f4f0d538a5faa5c1597852a9f85515e18cab9544ff",
+                    "Gateway": "172.18.0.1",
+                    "IPAddress": "172.18.0.8",
+                    "MacAddress": "72:f8:ed:60:8e:a9",
+                    "IPPrefixLen": 16,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "peer0.org3.example.com",
+                        "06b7920084b7"
+                    ]
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:5ea97e4b81158ce5ff7ad540b9f71e231ca6c0584e2a63354a66bba406168690",
+            "size": 1245,
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        }
+    },
+    {
+        "Id": "2ba9ee458abc8c41982a532fbea452a7e2a3e9e66cf9a0edbf16958dcbc480b6",
+        "Created": "2026-12-02T06:08:14.238974813Z",
+        "Path": "peer",
+        "Args": [
+            "node",
+            "start"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 181142,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-02T06:08:15.229356332Z",
+            "FinishedAt": "0001-01-01T00:00:00Z"
+        },
+        "Image": "sha256:db65e6f6698e251c92041935598f539cbab35d7624e433c9637c073e68cdd2e3",
+        "ResolvConfPath": "/var/lib/docker/containers/2ba9ee458abc8c41982a532fbea452a7e2a3e9e66cf9a0edbf16958dcbc480b6/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/2ba9ee458abc8c41982a532fbea452a7e2a3e9e66cf9a0edbf16958dcbc480b6/hostname",
+        "HostsPath": "/var/lib/docker/containers/2ba9ee458abc8c41982a532fbea452a7e2a3e9e66cf9a0edbf16958dcbc480b6/hosts",
+        "LogPath": "/var/lib/docker/containers/2ba9ee458abc8c41982a532fbea452a7e2a3e9e66cf9a0edbf16958dcbc480b6/2ba9ee458abc8c41982a532fbea452a7e2a3e9e66cf9a0edbf16958dcbc480b6-json.log",
+        "Name": "/peer0.org1.example.com",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": [
+                "/home/saimoon/fabric3/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/peers/peer0.org1.example.com:/etc/hyperledger/fabric:rw",
+                "/home/saimoon/fabric3/fabric-samples/test-network/compose/docker/peercfg:/etc/hyperledger/peercfg:rw",
+                "/var/run/docker.sock:/host/var/run/docker.sock:rw",
+                "compose_peer0.org1.example.com:/var/hyperledger/production:rw"
+            ],
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "fabric_test",
+            "PortBindings": {
+                "7051/tcp": [
+                    {
+                        "HostIp": "",
+                        "HostPort": "7051"
+                    }
+                ],
+                "9444/tcp": [
+                    {
+                        "HostIp": "",
+                        "HostPort": "9444"
+                    }
+                ]
+            },
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": null,
+            "DnsOptions": null,
+            "DnsSearch": null,
+            "ExtraHosts": [],
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 734003200,
+            "NanoCpus": 1000000000,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 734003200,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [
+            {
+                "Type": "volume",
+                "Name": "83799dd1dd7bf800190bec1a8057f6efc955c8c8726c7231ef692d7272fba3e4",
+                "Source": "/var/lib/docker/volumes/83799dd1dd7bf800190bec1a8057f6efc955c8c8726c7231ef692d7272fba3e4/_data",
+                "Destination": "/var/hyperledger",
+                "Driver": "local",
+                "Mode": "",
+                "RW": true,
+                "Propagation": ""
+            },
+            {
+                "Type": "bind",
+                "Source": "/home/saimoon/fabric3/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/peers/peer0.org1.example.com",
+                "Destination": "/etc/hyperledger/fabric",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/home/saimoon/fabric3/fabric-samples/test-network/compose/docker/peercfg",
+                "Destination": "/etc/hyperledger/peercfg",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "volume",
+                "Name": "compose_peer0.org1.example.com",
+                "Source": "/var/lib/docker/volumes/compose_peer0.org1.example.com/_data",
+                "Destination": "/var/hyperledger/production",
+                "Driver": "local",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": ""
+            },
+            {
+                "Type": "bind",
+                "Source": "/var/run/docker.sock",
+                "Destination": "/host/var/run/docker.sock",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": "rprivate"
+            }
+        ],
+        "Config": {
+            "Hostname": "2ba9ee458abc",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "ExposedPorts": {
+                "7051/tcp": {},
+                "9444/tcp": {}
+            },
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "CHAINCODE_AS_A_SERVICE_BUILDER_CONFIG={\"peername\":\"peer0org1\"}",
+                "CORE_CHAINCODE_EXECUTETIMEOUT=300s",
+                "CORE_METRICS_PROVIDER=prometheus",
+                "CORE_OPERATIONS_LISTENADDRESS=peer0.org1.example.com:9444",
+                "CORE_PEER_ADDRESS=peer0.org1.example.com:7051",
+                "CORE_PEER_CHAINCODEADDRESS=peer0.org1.example.com:7052",
+                "CORE_PEER_CHAINCODELISTENADDRESS=0.0.0.0:7052",
+                "CORE_PEER_GOSSIP_BOOTSTRAP=peer0.org1.example.com:7051",
+                "CORE_PEER_GOSSIP_EXTERNALENDPOINT=peer0.org1.example.com:7051",
+                "CORE_PEER_ID=peer0.org1.example.com",
+                "CORE_PEER_LISTENADDRESS=0.0.0.0:7051",
+                "CORE_PEER_LOCALMSPID=Org1MSP",
+                "CORE_PEER_MSPCONFIGPATH=/etc/hyperledger/fabric/msp",
+                "CORE_PEER_PROFILE_ENABLED=false",
+                "CORE_PEER_TLS_CERT_FILE=/etc/hyperledger/fabric/tls/server.crt",
+                "CORE_PEER_TLS_ENABLED=true",
+                "CORE_PEER_TLS_KEY_FILE=/etc/hyperledger/fabric/tls/server.key",
+                "CORE_PEER_TLS_ROOTCERT_FILE=/etc/hyperledger/fabric/tls/ca.crt",
+                "CORE_VM_DOCKER_HOSTCONFIG_NETWORKMODE=fabric_test",
+                "CORE_VM_ENDPOINT=unix:///host/var/run/docker.sock",
+                "FABRIC_CFG_PATH=/etc/hyperledger/peercfg",
+                "FABRIC_LOGGING_SPEC=INFO",
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "FABRIC_VER=v3.1.5"
+            ],
+            "Cmd": [
+                "peer",
+                "node",
+                "start"
+            ],
+            "Image": "hyperledger/fabric-peer:latest",
+            "Volumes": {
+                "/etc/hyperledger/fabric": {},
+                "/var/hyperledger": {}
+            },
+            "WorkingDir": "/root",
+            "Entrypoint": null,
+            "Labels": {
+                "com.docker.compose.config-hash": "87a89ea516266974df9557e291814d6d4b945798ef840c56484ea0d4c54465d3",
+                "com.docker.compose.container-number": "1",
+                "com.docker.compose.depends_on": "",
+                "com.docker.compose.image": "sha256:5ea97e4b81158ce5ff7ad540b9f71e231ca6c0584e2a63354a66bba406168690",
+                "com.docker.compose.oneoff": "False",
+                "com.docker.compose.project": "compose",
+                "com.docker.compose.project.config_files": "/home/saimoon/fabric3/fabric-samples/test-network/compose/compose-bft-test-net.yaml,/home/saimoon/fabric3/fabric-samples/test-network/compose/docker/docker-compose-bft-test-net.yaml",
+                "com.docker.compose.project.working_dir": "/home/saimoon/fabric3/fabric-samples/test-network/compose",
+                "com.docker.compose.service": "peer0.org1.example.com",
+                "com.docker.compose.version": "5.8.1",
+                "org.opencontainers.image.created": "2026-06-18T08:15:55.083Z",
+                "org.opencontainers.image.description": "Hyperledger Fabric is an enterprise-grade permissioned distributed ledger framework for developing solutions and applications. Its modular and versatile design satisfies a broad range of industry use cases. It offers a unique approach to consensus that enables performance at scale while preserving privacy.",
+                "org.opencontainers.image.licenses": "Apache-2.0",
+                "org.opencontainers.image.revision": "86c1172bec37e6590c6b1ae6f847833df48d65fc",
+                "org.opencontainers.image.source": "https://github.com/hyperledger/fabric",
+                "org.opencontainers.image.title": "fabric",
+                "org.opencontainers.image.url": "https://github.com/hyperledger/fabric",
+                "org.opencontainers.image.version": "v3.1.5",
+                "service": "hyperledger-fabric"
+            }
+        },
+        "NetworkSettings": {
+            "SandboxID": "cc7ac09963f8686881ebd80eafb7a0447c355938487ff88f7cfd545a8d62c44b",
+            "SandboxKey": "/var/run/docker/netns/cc7ac09963f8",
+            "Ports": {
+                "7051/tcp": [
+                    {
+                        "HostIp": "0.0.0.0",
+                        "HostPort": "7051"
+                    },
+                    {
+                        "HostIp": "::",
+                        "HostPort": "7051"
+                    }
+                ],
+                "9444/tcp": [
+                    {
+                        "HostIp": "0.0.0.0",
+                        "HostPort": "9444"
+                    },
+                    {
+                        "HostIp": "::",
+                        "HostPort": "9444"
+                    }
+                ]
+            },
+            "Networks": {
+                "fabric_test": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": [
+                        "peer0.org1.example.com",
+                        "peer0.org1.example.com"
+                    ],
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "6ea43fa2d3348f6fd107b7bf928826c631068004e71ece766b0394169043455e",
+                    "EndpointID": "5715f2274b83b5ab7ae59dc9899d3b53d66cfb16d30bc065c0b706d5b4607c46",
+                    "Gateway": "172.18.0.1",
+                    "IPAddress": "172.18.0.4",
+                    "MacAddress": "82:25:73:02:a4:77",
+                    "IPPrefixLen": 16,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "peer0.org1.example.com",
+                        "2ba9ee458abc"
+                    ]
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:5ea97e4b81158ce5ff7ad540b9f71e231ca6c0584e2a63354a66bba406168690",
+            "size": 1245,
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        }
+    },
+    {
+        "Id": "6a5fea5beee88c5c46f2a9162787bf301323c59294d0ec76c097ba5d67747455",
+        "Created": "2026-12-02T06:08:14.238884413Z",
+        "Path": "peer",
+        "Args": [
+            "node",
+            "start"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 180892,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-02T06:08:14.599822256Z",
+            "FinishedAt": "0001-01-01T00:00:00Z"
+        },
+        "Image": "sha256:db65e6f6698e251c92041935598f539cbab35d7624e433c9637c073e68cdd2e3",
+        "ResolvConfPath": "/var/lib/docker/containers/6a5fea5beee88c5c46f2a9162787bf301323c59294d0ec76c097ba5d67747455/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/6a5fea5beee88c5c46f2a9162787bf301323c59294d0ec76c097ba5d67747455/hostname",
+        "HostsPath": "/var/lib/docker/containers/6a5fea5beee88c5c46f2a9162787bf301323c59294d0ec76c097ba5d67747455/hosts",
+        "LogPath": "/var/lib/docker/containers/6a5fea5beee88c5c46f2a9162787bf301323c59294d0ec76c097ba5d67747455/6a5fea5beee88c5c46f2a9162787bf301323c59294d0ec76c097ba5d67747455-json.log",
+        "Name": "/peer0.org2.example.com",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": [
+                "/home/saimoon/fabric3/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/peers/peer0.org2.example.com:/etc/hyperledger/fabric:rw",
+                "/home/saimoon/fabric3/fabric-samples/test-network/compose/docker/peercfg:/etc/hyperledger/peercfg:rw",
+                "/var/run/docker.sock:/host/var/run/docker.sock:rw",
+                "compose_peer0.org2.example.com:/var/hyperledger/production:rw"
+            ],
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "fabric_test",
+            "PortBindings": {
+                "9051/tcp": [
+                    {
+                        "HostIp": "",
+                        "HostPort": "9051"
+                    }
+                ],
+                "9445/tcp": [
+                    {
+                        "HostIp": "",
+                        "HostPort": "9445"
+                    }
+                ]
+            },
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": null,
+            "DnsOptions": null,
+            "DnsSearch": null,
+            "ExtraHosts": [],
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 734003200,
+            "NanoCpus": 1000000000,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 734003200,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [
+            {
+                "Type": "volume",
+                "Name": "0ac234f9dd8aea475b563f9d95bd504b385ef9cd3cb2080b19bdbdd145ad7122",
+                "Source": "/var/lib/docker/volumes/0ac234f9dd8aea475b563f9d95bd504b385ef9cd3cb2080b19bdbdd145ad7122/_data",
+                "Destination": "/var/hyperledger",
+                "Driver": "local",
+                "Mode": "",
+                "RW": true,
+                "Propagation": ""
+            },
+            {
+                "Type": "bind",
+                "Source": "/home/saimoon/fabric3/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/peers/peer0.org2.example.com",
+                "Destination": "/etc/hyperledger/fabric",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/home/saimoon/fabric3/fabric-samples/test-network/compose/docker/peercfg",
+                "Destination": "/etc/hyperledger/peercfg",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "volume",
+                "Name": "compose_peer0.org2.example.com",
+                "Source": "/var/lib/docker/volumes/compose_peer0.org2.example.com/_data",
+                "Destination": "/var/hyperledger/production",
+                "Driver": "local",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": ""
+            },
+            {
+                "Type": "bind",
+                "Source": "/var/run/docker.sock",
+                "Destination": "/host/var/run/docker.sock",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": "rprivate"
+            }
+        ],
+        "Config": {
+            "Hostname": "6a5fea5beee8",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "ExposedPorts": {
+                "7051/tcp": {},
+                "9051/tcp": {},
+                "9445/tcp": {}
+            },
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "CHAINCODE_AS_A_SERVICE_BUILDER_CONFIG={\"peername\":\"peer0org2\"}",
+                "CORE_CHAINCODE_EXECUTETIMEOUT=300s",
+                "CORE_METRICS_PROVIDER=prometheus",
+                "CORE_OPERATIONS_LISTENADDRESS=peer0.org2.example.com:9445",
+                "CORE_PEER_ADDRESS=peer0.org2.example.com:9051",
+                "CORE_PEER_CHAINCODEADDRESS=peer0.org2.example.com:9052",
+                "CORE_PEER_CHAINCODELISTENADDRESS=0.0.0.0:9052",
+                "CORE_PEER_GOSSIP_BOOTSTRAP=peer0.org2.example.com:9051",
+                "CORE_PEER_GOSSIP_EXTERNALENDPOINT=peer0.org2.example.com:9051",
+                "CORE_PEER_ID=peer0.org2.example.com",
+                "CORE_PEER_LISTENADDRESS=0.0.0.0:9051",
+                "CORE_PEER_LOCALMSPID=Org2MSP",
+                "CORE_PEER_MSPCONFIGPATH=/etc/hyperledger/fabric/msp",
+                "CORE_PEER_PROFILE_ENABLED=false",
+                "CORE_PEER_TLS_CERT_FILE=/etc/hyperledger/fabric/tls/server.crt",
+                "CORE_PEER_TLS_ENABLED=true",
+                "CORE_PEER_TLS_KEY_FILE=/etc/hyperledger/fabric/tls/server.key",
+                "CORE_PEER_TLS_ROOTCERT_FILE=/etc/hyperledger/fabric/tls/ca.crt",
+                "CORE_VM_DOCKER_HOSTCONFIG_NETWORKMODE=fabric_test",
+                "CORE_VM_ENDPOINT=unix:///host/var/run/docker.sock",
+                "FABRIC_CFG_PATH=/etc/hyperledger/peercfg",
+                "FABRIC_LOGGING_SPEC=INFO",
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "FABRIC_VER=v3.1.5"
+            ],
+            "Cmd": [
+                "peer",
+                "node",
+                "start"
+            ],
+            "Image": "hyperledger/fabric-peer:latest",
+            "Volumes": {
+                "/etc/hyperledger/fabric": {},
+                "/var/hyperledger": {}
+            },
+            "WorkingDir": "/root",
+            "Entrypoint": null,
+            "Labels": {
+                "com.docker.compose.config-hash": "60332dd2d2dfe0429d3c226543a4a2587552299cfe7a596548ac0dce37ab86b2",
+                "com.docker.compose.container-number": "1",
+                "com.docker.compose.depends_on": "",
+                "com.docker.compose.image": "sha256:5ea97e4b81158ce5ff7ad540b9f71e231ca6c0584e2a63354a66bba406168690",
+                "com.docker.compose.oneoff": "False",
+                "com.docker.compose.project": "compose",
+                "com.docker.compose.project.config_files": "/home/saimoon/fabric3/fabric-samples/test-network/compose/compose-bft-test-net.yaml,/home/saimoon/fabric3/fabric-samples/test-network/compose/docker/docker-compose-bft-test-net.yaml",
+                "com.docker.compose.project.working_dir": "/home/saimoon/fabric3/fabric-samples/test-network/compose",
+                "com.docker.compose.service": "peer0.org2.example.com",
+                "com.docker.compose.version": "5.8.1",
+                "org.opencontainers.image.created": "2026-06-18T08:15:55.083Z",
+                "org.opencontainers.image.description": "Hyperledger Fabric is an enterprise-grade permissioned distributed ledger framework for developing solutions and applications. Its modular and versatile design satisfies a broad range of industry use cases. It offers a unique approach to consensus that enables performance at scale while preserving privacy.",
+                "org.opencontainers.image.licenses": "Apache-2.0",
+                "org.opencontainers.image.revision": "86c1172bec37e6590c6b1ae6f847833df48d65fc",
+                "org.opencontainers.image.source": "https://github.com/hyperledger/fabric",
+                "org.opencontainers.image.title": "fabric",
+                "org.opencontainers.image.url": "https://github.com/hyperledger/fabric",
+                "org.opencontainers.image.version": "v3.1.5",
+                "service": "hyperledger-fabric"
+            }
+        },
+        "NetworkSettings": {
+            "SandboxID": "472562644abfc17ce1f2e123380998d8644989da949529a5335f4ec64f9cefa7",
+            "SandboxKey": "/var/run/docker/netns/472562644abf",
+            "Ports": {
+                "7051/tcp": null,
+                "9051/tcp": [
+                    {
+                        "HostIp": "0.0.0.0",
+                        "HostPort": "9051"
+                    },
+                    {
+                        "HostIp": "::",
+                        "HostPort": "9051"
+                    }
+                ],
+                "9445/tcp": [
+                    {
+                        "HostIp": "0.0.0.0",
+                        "HostPort": "9445"
+                    },
+                    {
+                        "HostIp": "::",
+                        "HostPort": "9445"
+                    }
+                ]
+            },
+            "Networks": {
+                "fabric_test": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": [
+                        "peer0.org2.example.com",
+                        "peer0.org2.example.com"
+                    ],
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "6ea43fa2d3348f6fd107b7bf928826c631068004e71ece766b0394169043455e",
+                    "EndpointID": "1ab916df0c9ac0505f8afe8d97532fd94d19bafc77de657e89ac4cb679b178dc",
+                    "Gateway": "172.18.0.1",
+                    "IPAddress": "172.18.0.2",
+                    "MacAddress": "a6:a0:bb:33:d4:e2",
+                    "IPPrefixLen": 16,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "peer0.org2.example.com",
+                        "6a5fea5beee8"
+                    ]
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:5ea97e4b81158ce5ff7ad540b9f71e231ca6c0584e2a63354a66bba406168690",
+            "size": 1245,
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        }
+    },
+    {
+        "Id": "55b7aaf2edd1ea757d11a1a0cde069652e2381c2ae35d9ace7895f11fc3a4458",
+        "Created": "2026-12-02T06:08:14.238792613Z",
+        "Path": "orderer",
+        "Args": [],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 181003,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-02T06:08:14.87743539Z",
+            "FinishedAt": "0001-01-01T00:00:00Z"
+        },
+        "Image": "sha256:9d15017ba215b186a1401079e9aa68723e2d993fd366c4f2b0c8381b008fe2f7",
+        "ResolvConfPath": "/var/lib/docker/containers/55b7aaf2edd1ea757d11a1a0cde069652e2381c2ae35d9ace7895f11fc3a4458/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/55b7aaf2edd1ea757d11a1a0cde069652e2381c2ae35d9ace7895f11fc3a4458/hostname",
+        "HostsPath": "/var/lib/docker/containers/55b7aaf2edd1ea757d11a1a0cde069652e2381c2ae35d9ace7895f11fc3a4458/hosts",
+        "LogPath": "/var/lib/docker/containers/55b7aaf2edd1ea757d11a1a0cde069652e2381c2ae35d9ace7895f11fc3a4458/55b7aaf2edd1ea757d11a1a0cde069652e2381c2ae35d9ace7895f11fc3a4458-json.log",
+        "Name": "/orderer3.example.com",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": [
+                "/home/saimoon/fabric3/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer3.example.com/msp:/var/hyperledger/orderer/msp:rw",
+                "/home/saimoon/fabric3/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer3.example.com/tls:/var/hyperledger/orderer/tls:rw",
+                "compose_orderer3.example.com:/var/hyperledger/production/orderer:rw"
+            ],
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "fabric_test",
+            "PortBindings": {
+                "7056/tcp": [
+                    {
+                        "HostIp": "",
+                        "HostPort": "7056"
+                    }
+                ],
+                "7057/tcp": [
+                    {
+                        "HostIp": "",
+                        "HostPort": "7057"
+                    }
+                ],
+                "9447/tcp": [
+                    {
+                        "HostIp": "",
+                        "HostPort": "9447"
+                    }
+                ]
+            },
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": null,
+            "DnsOptions": null,
+            "DnsSearch": null,
+            "ExtraHosts": [],
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 734003200,
+            "NanoCpus": 1000000000,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 734003200,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [
+            {
+                "Type": "volume",
+                "Name": "2abc5c9d7acdd97c823564d06ec69f956c1a2bd690fb06e8a64f09a5771b6180",
+                "Source": "/var/lib/docker/volumes/2abc5c9d7acdd97c823564d06ec69f956c1a2bd690fb06e8a64f09a5771b6180/_data",
+                "Destination": "/var/hyperledger",
+                "Driver": "local",
+                "Mode": "",
+                "RW": true,
+                "Propagation": ""
+            },
+            {
+                "Type": "volume",
+                "Name": "4a44da004c02560bfafa9f18c842ac6d7ff58bd94493b935e1fb0962b7ef5f7a",
+                "Source": "/var/lib/docker/volumes/4a44da004c02560bfafa9f18c842ac6d7ff58bd94493b935e1fb0962b7ef5f7a/_data",
+                "Destination": "/etc/hyperledger/fabric",
+                "Driver": "local",
+                "Mode": "",
+                "RW": true,
+                "Propagation": ""
+            },
+            {
+                "Type": "bind",
+                "Source": "/home/saimoon/fabric3/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer3.example.com/msp",
+                "Destination": "/var/hyperledger/orderer/msp",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/home/saimoon/fabric3/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer3.example.com/tls",
+                "Destination": "/var/hyperledger/orderer/tls",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "volume",
+                "Name": "compose_orderer3.example.com",
+                "Source": "/var/lib/docker/volumes/compose_orderer3.example.com/_data",
+                "Destination": "/var/hyperledger/production/orderer",
+                "Driver": "local",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": ""
+            }
+        ],
+        "Config": {
+            "Hostname": "55b7aaf2edd1",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "ExposedPorts": {
+                "7050/tcp": {},
+                "7056/tcp": {},
+                "7057/tcp": {},
+                "9447/tcp": {}
+            },
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "FABRIC_LOGGING_SPEC=INFO",
+                "ORDERER_ADMIN_LISTENADDRESS=0.0.0.0:7057",
+                "ORDERER_ADMIN_TLS_CERTIFICATE=/var/hyperledger/orderer/tls/server.crt",
+                "ORDERER_ADMIN_TLS_CLIENTROOTCAS=[/var/hyperledger/orderer/tls/ca.crt]",
+                "ORDERER_ADMIN_TLS_ENABLED=true",
+                "ORDERER_ADMIN_TLS_PRIVATEKEY=/var/hyperledger/orderer/tls/server.key",
+                "ORDERER_ADMIN_TLS_ROOTCAS=[/var/hyperledger/orderer/tls/ca.crt]",
+                "ORDERER_CHANNELPARTICIPATION_ENABLED=true",
+                "ORDERER_GENERAL_BOOTSTRAPMETHOD=none",
+                "ORDERER_GENERAL_CLUSTER_CLIENTCERTIFICATE=/var/hyperledger/orderer/tls/server.crt",
+                "ORDERER_GENERAL_CLUSTER_CLIENTPRIVATEKEY=/var/hyperledger/orderer/tls/server.key",
+                "ORDERER_GENERAL_CLUSTER_ROOTCAS=[/var/hyperledger/orderer/tls/ca.crt]",
+                "ORDERER_GENERAL_LISTENADDRESS=0.0.0.0",
+                "ORDERER_GENERAL_LISTENPORT=7056",
+                "ORDERER_GENERAL_LOCALMSPDIR=/var/hyperledger/orderer/msp",
+                "ORDERER_GENERAL_LOCALMSPID=OrdererMSP",
+                "ORDERER_GENERAL_TLS_CERTIFICATE=/var/hyperledger/orderer/tls/server.crt",
+                "ORDERER_GENERAL_TLS_ENABLED=true",
+                "ORDERER_GENERAL_TLS_PRIVATEKEY=/var/hyperledger/orderer/tls/server.key",
+                "ORDERER_GENERAL_TLS_ROOTCAS=[/var/hyperledger/orderer/tls/ca.crt]",
+                "ORDERER_METRICS_PROVIDER=prometheus",
+                "ORDERER_OPERATIONS_LISTENADDRESS=orderer3.example.com:9447",
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "FABRIC_CFG_PATH=/etc/hyperledger/fabric",
+                "FABRIC_VER=v3.1.5"
+            ],
+            "Cmd": [
+                "orderer"
+            ],
+            "Image": "hyperledger/fabric-orderer:latest",
+            "Volumes": {
+                "/etc/hyperledger/fabric": {},
+                "/var/hyperledger": {}
+            },
+            "WorkingDir": "/root",
+            "Entrypoint": null,
+            "Labels": {
+                "com.docker.compose.config-hash": "ce37138fcf7ee1a286eed5e27896d6e4c6813074822acf25348d6514d716bee9",
+                "com.docker.compose.container-number": "1",
+                "com.docker.compose.depends_on": "",
+                "com.docker.compose.image": "sha256:9f966565c67a40cbe30e5d926bdd975c73c2458e8ffdf36885d078b8bf4c2665",
+                "com.docker.compose.oneoff": "False",
+                "com.docker.compose.project": "compose",
+                "com.docker.compose.project.config_files": "/home/saimoon/fabric3/fabric-samples/test-network/compose/compose-bft-test-net.yaml,/home/saimoon/fabric3/fabric-samples/test-network/compose/docker/docker-compose-bft-test-net.yaml",
+                "com.docker.compose.project.working_dir": "/home/saimoon/fabric3/fabric-samples/test-network/compose",
+                "com.docker.compose.service": "orderer3.example.com",
+                "com.docker.compose.version": "5.8.1",
+                "org.opencontainers.image.created": "2026-06-18T08:16:00.989Z",
+                "org.opencontainers.image.description": "Hyperledger Fabric is an enterprise-grade permissioned distributed ledger framework for developing solutions and applications. Its modular and versatile design satisfies a broad range of industry use cases. It offers a unique approach to consensus that enables performance at scale while preserving privacy.",
+                "org.opencontainers.image.licenses": "Apache-2.0",
+                "org.opencontainers.image.revision": "86c1172bec37e6590c6b1ae6f847833df48d65fc",
+                "org.opencontainers.image.source": "https://github.com/hyperledger/fabric",
+                "org.opencontainers.image.title": "fabric",
+                "org.opencontainers.image.url": "https://github.com/hyperledger/fabric",
+                "org.opencontainers.image.version": "v3.1.5",
+                "service": "hyperledger-fabric"
+            }
+        },
+        "NetworkSettings": {
+            "SandboxID": "1119ca9d3227a13c2c74bea3dff07eedd58a3d6d6ce5c89d7e82868c9dd8cde4",
+            "SandboxKey": "/var/run/docker/netns/1119ca9d3227",
+            "Ports": {
+                "7050/tcp": null,
+                "7056/tcp": [
+                    {
+                        "HostIp": "0.0.0.0",
+                        "HostPort": "7056"
+                    },
+                    {
+                        "HostIp": "::",
+                        "HostPort": "7056"
+                    }
+                ],
+                "7057/tcp": [
+                    {
+                        "HostIp": "0.0.0.0",
+                        "HostPort": "7057"
+                    },
+                    {
+                        "HostIp": "::",
+                        "HostPort": "7057"
+                    }
+                ],
+                "9447/tcp": [
+                    {
+                        "HostIp": "0.0.0.0",
+                        "HostPort": "9447"
+                    },
+                    {
+                        "HostIp": "::",
+                        "HostPort": "9447"
+                    }
+                ]
+            },
+            "Networks": {
+                "fabric_test": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": [
+                        "orderer3.example.com",
+                        "orderer3.example.com"
+                    ],
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "6ea43fa2d3348f6fd107b7bf928826c631068004e71ece766b0394169043455e",
+                    "EndpointID": "285819168eb2e924862e50cd9553f7b763a6afe36368e0029ee7d37f120194c6",
+                    "Gateway": "172.18.0.1",
+                    "IPAddress": "172.18.0.3",
+                    "MacAddress": "9e:3b:f8:47:c6:ee",
+                    "IPPrefixLen": 16,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "orderer3.example.com",
+                        "55b7aaf2edd1"
+                    ]
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:9f966565c67a40cbe30e5d926bdd975c73c2458e8ffdf36885d078b8bf4c2665",
+            "size": 1241,
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        }
+    },
+    {
+        "Id": "1e4770b84ae4e625bc34dcf4f57f04547d5ae3199ee95c656657a6b41995d772",
+        "Created": "2026-12-02T06:08:14.237526812Z",
+        "Path": "orderer",
+        "Args": [],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 181517,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-02T06:08:16.258001457Z",
+            "FinishedAt": "0001-01-01T00:00:00Z"
+        },
+        "Image": "sha256:9d15017ba215b186a1401079e9aa68723e2d993fd366c4f2b0c8381b008fe2f7",
+        "ResolvConfPath": "/var/lib/docker/containers/1e4770b84ae4e625bc34dcf4f57f04547d5ae3199ee95c656657a6b41995d772/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/1e4770b84ae4e625bc34dcf4f57f04547d5ae3199ee95c656657a6b41995d772/hostname",
+        "HostsPath": "/var/lib/docker/containers/1e4770b84ae4e625bc34dcf4f57f04547d5ae3199ee95c656657a6b41995d772/hosts",
+        "LogPath": "/var/lib/docker/containers/1e4770b84ae4e625bc34dcf4f57f04547d5ae3199ee95c656657a6b41995d772/1e4770b84ae4e625bc34dcf4f57f04547d5ae3199ee95c656657a6b41995d772-json.log",
+        "Name": "/orderer2.example.com",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": [
+                "/home/saimoon/fabric3/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer2.example.com/msp:/var/hyperledger/orderer/msp:rw",
+                "/home/saimoon/fabric3/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer2.example.com/tls:/var/hyperledger/orderer/tls:rw",
+                "compose_orderer2.example.com:/var/hyperledger/production/orderer:rw"
+            ],
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "fabric_test",
+            "PortBindings": {
+                "7052/tcp": [
+                    {
+                        "HostIp": "",
+                        "HostPort": "7052"
+                    }
+                ],
+                "7055/tcp": [
+                    {
+                        "HostIp": "",
+                        "HostPort": "7055"
+                    }
+                ],
+                "9446/tcp": [
+                    {
+                        "HostIp": "",
+                        "HostPort": "9446"
+                    }
+                ]
+            },
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": null,
+            "DnsOptions": null,
+            "DnsSearch": null,
+            "ExtraHosts": [],
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 734003200,
+            "NanoCpus": 1000000000,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 734003200,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [
+            {
+                "Type": "volume",
+                "Name": "924140f5f961f65afd96e8d5d706ca1e08293a407132802b264aaf53c3e471c9",
+                "Source": "/var/lib/docker/volumes/924140f5f961f65afd96e8d5d706ca1e08293a407132802b264aaf53c3e471c9/_data",
+                "Destination": "/var/hyperledger",
+                "Driver": "local",
+                "Mode": "",
+                "RW": true,
+                "Propagation": ""
+            },
+            {
+                "Type": "volume",
+                "Name": "07afc9ea0336dfc2267b0698fd484b5bf88e07d9eddfb23311a0e29b6abbd239",
+                "Source": "/var/lib/docker/volumes/07afc9ea0336dfc2267b0698fd484b5bf88e07d9eddfb23311a0e29b6abbd239/_data",
+                "Destination": "/etc/hyperledger/fabric",
+                "Driver": "local",
+                "Mode": "",
+                "RW": true,
+                "Propagation": ""
+            },
+            {
+                "Type": "bind",
+                "Source": "/home/saimoon/fabric3/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer2.example.com/msp",
+                "Destination": "/var/hyperledger/orderer/msp",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/home/saimoon/fabric3/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer2.example.com/tls",
+                "Destination": "/var/hyperledger/orderer/tls",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "volume",
+                "Name": "compose_orderer2.example.com",
+                "Source": "/var/lib/docker/volumes/compose_orderer2.example.com/_data",
+                "Destination": "/var/hyperledger/production/orderer",
+                "Driver": "local",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": ""
+            }
+        ],
+        "Config": {
+            "Hostname": "1e4770b84ae4",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "ExposedPorts": {
+                "7050/tcp": {},
+                "7052/tcp": {},
+                "7055/tcp": {},
+                "9446/tcp": {}
+            },
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "FABRIC_LOGGING_SPEC=INFO",
+                "ORDERER_ADMIN_LISTENADDRESS=0.0.0.0:7055",
+                "ORDERER_ADMIN_TLS_CERTIFICATE=/var/hyperledger/orderer/tls/server.crt",
+                "ORDERER_ADMIN_TLS_CLIENTROOTCAS=[/var/hyperledger/orderer/tls/ca.crt]",
+                "ORDERER_ADMIN_TLS_ENABLED=true",
+                "ORDERER_ADMIN_TLS_PRIVATEKEY=/var/hyperledger/orderer/tls/server.key",
+                "ORDERER_ADMIN_TLS_ROOTCAS=[/var/hyperledger/orderer/tls/ca.crt]",
+                "ORDERER_CHANNELPARTICIPATION_ENABLED=true",
+                "ORDERER_GENERAL_BOOTSTRAPMETHOD=none",
+                "ORDERER_GENERAL_CLUSTER_CLIENTCERTIFICATE=/var/hyperledger/orderer/tls/server.crt",
+                "ORDERER_GENERAL_CLUSTER_CLIENTPRIVATEKEY=/var/hyperledger/orderer/tls/server.key",
+                "ORDERER_GENERAL_CLUSTER_ROOTCAS=[/var/hyperledger/orderer/tls/ca.crt]",
+                "ORDERER_GENERAL_LISTENADDRESS=0.0.0.0",
+                "ORDERER_GENERAL_LISTENPORT=7052",
+                "ORDERER_GENERAL_LOCALMSPDIR=/var/hyperledger/orderer/msp",
+                "ORDERER_GENERAL_LOCALMSPID=OrdererMSP",
+                "ORDERER_GENERAL_TLS_CERTIFICATE=/var/hyperledger/orderer/tls/server.crt",
+                "ORDERER_GENERAL_TLS_ENABLED=true",
+                "ORDERER_GENERAL_TLS_PRIVATEKEY=/var/hyperledger/orderer/tls/server.key",
+                "ORDERER_GENERAL_TLS_ROOTCAS=[/var/hyperledger/orderer/tls/ca.crt]",
+                "ORDERER_METRICS_PROVIDER=prometheus",
+                "ORDERER_OPERATIONS_LISTENADDRESS=orderer2.example.com:9446",
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "FABRIC_CFG_PATH=/etc/hyperledger/fabric",
+                "FABRIC_VER=v3.1.5"
+            ],
+            "Cmd": [
+                "orderer"
+            ],
+            "Image": "hyperledger/fabric-orderer:latest",
+            "Volumes": {
+                "/etc/hyperledger/fabric": {},
+                "/var/hyperledger": {}
+            },
+            "WorkingDir": "/root",
+            "Entrypoint": null,
+            "Labels": {
+                "com.docker.compose.config-hash": "0ae6fda82c9d4865e02eb4539c33654413a518e499720d9da4a431417758732f",
+                "com.docker.compose.container-number": "1",
+                "com.docker.compose.depends_on": "",
+                "com.docker.compose.image": "sha256:9f966565c67a40cbe30e5d926bdd975c73c2458e8ffdf36885d078b8bf4c2665",
+                "com.docker.compose.oneoff": "False",
+                "com.docker.compose.project": "compose",
+                "com.docker.compose.project.config_files": "/home/saimoon/fabric3/fabric-samples/test-network/compose/compose-bft-test-net.yaml,/home/saimoon/fabric3/fabric-samples/test-network/compose/docker/docker-compose-bft-test-net.yaml",
+                "com.docker.compose.project.working_dir": "/home/saimoon/fabric3/fabric-samples/test-network/compose",
+                "com.docker.compose.service": "orderer2.example.com",
+                "com.docker.compose.version": "5.8.1",
+                "org.opencontainers.image.created": "2026-06-18T08:16:00.989Z",
+                "org.opencontainers.image.description": "Hyperledger Fabric is an enterprise-grade permissioned distributed ledger framework for developing solutions and applications. Its modular and versatile design satisfies a broad range of industry use cases. It offers a unique approach to consensus that enables performance at scale while preserving privacy.",
+                "org.opencontainers.image.licenses": "Apache-2.0",
+                "org.opencontainers.image.revision": "86c1172bec37e6590c6b1ae6f847833df48d65fc",
+                "org.opencontainers.image.source": "https://github.com/hyperledger/fabric",
+                "org.opencontainers.image.title": "fabric",
+                "org.opencontainers.image.url": "https://github.com/hyperledger/fabric",
+                "org.opencontainers.image.version": "v3.1.5",
+                "service": "hyperledger-fabric"
+            }
+        },
+        "NetworkSettings": {
+            "SandboxID": "e0806879e18b76ffcd35b583b10bceb7d57ee345b1ba10dca32d3b2d2650f1b4",
+            "SandboxKey": "/var/run/docker/netns/e0806879e18b",
+            "Ports": {
+                "7050/tcp": null,
+                "7052/tcp": [
+                    {
+                        "HostIp": "0.0.0.0",
+                        "HostPort": "7052"
+                    },
+                    {
+                        "HostIp": "::",
+                        "HostPort": "7052"
+                    }
+                ],
+                "7055/tcp": [
+                    {
+                        "HostIp": "0.0.0.0",
+                        "HostPort": "7055"
+                    },
+                    {
+                        "HostIp": "::",
+                        "HostPort": "7055"
+                    }
+                ],
+                "9446/tcp": [
+                    {
+                        "HostIp": "0.0.0.0",
+                        "HostPort": "9446"
+                    },
+                    {
+                        "HostIp": "::",
+                        "HostPort": "9446"
+                    }
+                ]
+            },
+            "Networks": {
+                "fabric_test": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": [
+                        "orderer2.example.com",
+                        "orderer2.example.com"
+                    ],
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "6ea43fa2d3348f6fd107b7bf928826c631068004e71ece766b0394169043455e",
+                    "EndpointID": "b6ccd102e4331953e81a094a68ecac4ef944f62f97bce8f01a43635388964b56",
+                    "Gateway": "172.18.0.1",
+                    "IPAddress": "172.18.0.7",
+                    "MacAddress": "22:58:28:b1:c5:74",
+                    "IPPrefixLen": 16,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "orderer2.example.com",
+                        "1e4770b84ae4"
+                    ]
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:9f966565c67a40cbe30e5d926bdd975c73c2458e8ffdf36885d078b8bf4c2665",
+            "size": 1241,
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        }
+    },
+    {
+        "Id": "004ba22e8560fa4dccee3222828b77741237ebad05700acbe22c72d04b6f7a19",
+        "Created": "2026-12-02T06:08:14.237048912Z",
+        "Path": "orderer",
+        "Args": [],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 181384,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-02T06:08:15.921905716Z",
+            "FinishedAt": "0001-01-01T00:00:00Z"
+        },
+        "Image": "sha256:9d15017ba215b186a1401079e9aa68723e2d993fd366c4f2b0c8381b008fe2f7",
+        "ResolvConfPath": "/var/lib/docker/containers/004ba22e8560fa4dccee3222828b77741237ebad05700acbe22c72d04b6f7a19/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/004ba22e8560fa4dccee3222828b77741237ebad05700acbe22c72d04b6f7a19/hostname",
+        "HostsPath": "/var/lib/docker/containers/004ba22e8560fa4dccee3222828b77741237ebad05700acbe22c72d04b6f7a19/hosts",
+        "LogPath": "/var/lib/docker/containers/004ba22e8560fa4dccee3222828b77741237ebad05700acbe22c72d04b6f7a19/004ba22e8560fa4dccee3222828b77741237ebad05700acbe22c72d04b6f7a19-json.log",
+        "Name": "/orderer4.example.com",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": [
+                "/home/saimoon/fabric3/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer4.example.com/msp:/var/hyperledger/orderer/msp:rw",
+                "/home/saimoon/fabric3/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer4.example.com/tls:/var/hyperledger/orderer/tls:rw",
+                "compose_orderer4.example.com:/var/hyperledger/production/orderer:rw"
+            ],
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "fabric_test",
+            "PortBindings": {
+                "7058/tcp": [
+                    {
+                        "HostIp": "",
+                        "HostPort": "7058"
+                    }
+                ],
+                "7059/tcp": [
+                    {
+                        "HostIp": "",
+                        "HostPort": "7059"
+                    }
+                ],
+                "9448/tcp": [
+                    {
+                        "HostIp": "",
+                        "HostPort": "9448"
+                    }
+                ]
+            },
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": null,
+            "DnsOptions": null,
+            "DnsSearch": null,
+            "ExtraHosts": [],
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 734003200,
+            "NanoCpus": 1000000000,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 734003200,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [
+            {
+                "Type": "volume",
+                "Name": "532e233ecd1cf14df350ea24e323e69dc6c80e6283e1bf69c4a39c9719fb4cb4",
+                "Source": "/var/lib/docker/volumes/532e233ecd1cf14df350ea24e323e69dc6c80e6283e1bf69c4a39c9719fb4cb4/_data",
+                "Destination": "/var/hyperledger",
+                "Driver": "local",
+                "Mode": "",
+                "RW": true,
+                "Propagation": ""
+            },
+            {
+                "Type": "volume",
+                "Name": "ff0974d3cebcc92969cc78ad0e35843df0c2a82a8b7e1cb07e7a530ca3e4c922",
+                "Source": "/var/lib/docker/volumes/ff0974d3cebcc92969cc78ad0e35843df0c2a82a8b7e1cb07e7a530ca3e4c922/_data",
+                "Destination": "/etc/hyperledger/fabric",
+                "Driver": "local",
+                "Mode": "",
+                "RW": true,
+                "Propagation": ""
+            },
+            {
+                "Type": "bind",
+                "Source": "/home/saimoon/fabric3/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer4.example.com/msp",
+                "Destination": "/var/hyperledger/orderer/msp",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/home/saimoon/fabric3/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer4.example.com/tls",
+                "Destination": "/var/hyperledger/orderer/tls",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "volume",
+                "Name": "compose_orderer4.example.com",
+                "Source": "/var/lib/docker/volumes/compose_orderer4.example.com/_data",
+                "Destination": "/var/hyperledger/production/orderer",
+                "Driver": "local",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": ""
+            }
+        ],
+        "Config": {
+            "Hostname": "004ba22e8560",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "ExposedPorts": {
+                "7050/tcp": {},
+                "7058/tcp": {},
+                "7059/tcp": {},
+                "9448/tcp": {}
+            },
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "FABRIC_LOGGING_SPEC=INFO",
+                "ORDERER_ADMIN_LISTENADDRESS=0.0.0.0:7059",
+                "ORDERER_ADMIN_TLS_CERTIFICATE=/var/hyperledger/orderer/tls/server.crt",
+                "ORDERER_ADMIN_TLS_CLIENTROOTCAS=[/var/hyperledger/orderer/tls/ca.crt]",
+                "ORDERER_ADMIN_TLS_ENABLED=true",
+                "ORDERER_ADMIN_TLS_PRIVATEKEY=/var/hyperledger/orderer/tls/server.key",
+                "ORDERER_ADMIN_TLS_ROOTCAS=[/var/hyperledger/orderer/tls/ca.crt]",
+                "ORDERER_CHANNELPARTICIPATION_ENABLED=true",
+                "ORDERER_GENERAL_BOOTSTRAPMETHOD=none",
+                "ORDERER_GENERAL_CLUSTER_CLIENTCERTIFICATE=/var/hyperledger/orderer/tls/server.crt",
+                "ORDERER_GENERAL_CLUSTER_CLIENTPRIVATEKEY=/var/hyperledger/orderer/tls/server.key",
+                "ORDERER_GENERAL_CLUSTER_ROOTCAS=[/var/hyperledger/orderer/tls/ca.crt]",
+                "ORDERER_GENERAL_LISTENADDRESS=0.0.0.0",
+                "ORDERER_GENERAL_LISTENPORT=7058",
+                "ORDERER_GENERAL_LOCALMSPDIR=/var/hyperledger/orderer/msp",
+                "ORDERER_GENERAL_LOCALMSPID=OrdererMSP",
+                "ORDERER_GENERAL_TLS_CERTIFICATE=/var/hyperledger/orderer/tls/server.crt",
+                "ORDERER_GENERAL_TLS_ENABLED=true",
+                "ORDERER_GENERAL_TLS_PRIVATEKEY=/var/hyperledger/orderer/tls/server.key",
+                "ORDERER_GENERAL_TLS_ROOTCAS=[/var/hyperledger/orderer/tls/ca.crt]",
+                "ORDERER_METRICS_PROVIDER=prometheus",
+                "ORDERER_OPERATIONS_LISTENADDRESS=orderer4.example.com:9448",
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "FABRIC_CFG_PATH=/etc/hyperledger/fabric",
+                "FABRIC_VER=v3.1.5"
+            ],
+            "Cmd": [
+                "orderer"
+            ],
+            "Image": "hyperledger/fabric-orderer:latest",
+            "Volumes": {
+                "/etc/hyperledger/fabric": {},
+                "/var/hyperledger": {}
+            },
+            "WorkingDir": "/root",
+            "Entrypoint": null,
+            "Labels": {
+                "com.docker.compose.config-hash": "7e65620a063ff50bf10244fe64030d80d39dea8079be665160c73731e3f43f9a",
+                "com.docker.compose.container-number": "1",
+                "com.docker.compose.depends_on": "",
+                "com.docker.compose.image": "sha256:9f966565c67a40cbe30e5d926bdd975c73c2458e8ffdf36885d078b8bf4c2665",
+                "com.docker.compose.oneoff": "False",
+                "com.docker.compose.project": "compose",
+                "com.docker.compose.project.config_files": "/home/saimoon/fabric3/fabric-samples/test-network/compose/compose-bft-test-net.yaml,/home/saimoon/fabric3/fabric-samples/test-network/compose/docker/docker-compose-bft-test-net.yaml",
+                "com.docker.compose.project.working_dir": "/home/saimoon/fabric3/fabric-samples/test-network/compose",
+                "com.docker.compose.service": "orderer4.example.com",
+                "com.docker.compose.version": "5.8.1",
+                "org.opencontainers.image.created": "2026-06-18T08:16:00.989Z",
+                "org.opencontainers.image.description": "Hyperledger Fabric is an enterprise-grade permissioned distributed ledger framework for developing solutions and applications. Its modular and versatile design satisfies a broad range of industry use cases. It offers a unique approach to consensus that enables performance at scale while preserving privacy.",
+                "org.opencontainers.image.licenses": "Apache-2.0",
+                "org.opencontainers.image.revision": "86c1172bec37e6590c6b1ae6f847833df48d65fc",
+                "org.opencontainers.image.source": "https://github.com/hyperledger/fabric",
+                "org.opencontainers.image.title": "fabric",
+                "org.opencontainers.image.url": "https://github.com/hyperledger/fabric",
+                "org.opencontainers.image.version": "v3.1.5",
+                "service": "hyperledger-fabric"
+            }
+        },
+        "NetworkSettings": {
+            "SandboxID": "c94c810724ed41bb2d5cc5af255c3dfc470e6cbd2bf13d7d27cf7f4025f795a1",
+            "SandboxKey": "/var/run/docker/netns/c94c810724ed",
+            "Ports": {
+                "7050/tcp": null,
+                "7058/tcp": [
+                    {
+                        "HostIp": "0.0.0.0",
+                        "HostPort": "7058"
+                    },
+                    {
+                        "HostIp": "::",
+                        "HostPort": "7058"
+                    }
+                ],
+                "7059/tcp": [
+                    {
+                        "HostIp": "0.0.0.0",
+                        "HostPort": "7059"
+                    },
+                    {
+                        "HostIp": "::",
+                        "HostPort": "7059"
+                    }
+                ],
+                "9448/tcp": [
+                    {
+                        "HostIp": "0.0.0.0",
+                        "HostPort": "9448"
+                    },
+                    {
+                        "HostIp": "::",
+                        "HostPort": "9448"
+                    }
+                ]
+            },
+            "Networks": {
+                "fabric_test": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": [
+                        "orderer4.example.com",
+                        "orderer4.example.com"
+                    ],
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "6ea43fa2d3348f6fd107b7bf928826c631068004e71ece766b0394169043455e",
+                    "EndpointID": "5d4202703367d1f6b3140b01b82297867f0cfa103ae43981737eeaf2d51487fa",
+                    "Gateway": "172.18.0.1",
+                    "IPAddress": "172.18.0.6",
+                    "MacAddress": "e2:8e:19:97:aa:8d",
+                    "IPPrefixLen": 16,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "orderer4.example.com",
+                        "004ba22e8560"
+                    ]
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:9f966565c67a40cbe30e5d926bdd975c73c2458e8ffdf36885d078b8bf4c2665",
+            "size": 1241,
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        }
+    },
+    {
+        "Id": "9cf8f4bbb65bea0f14e98e36430ac3eb1e454d8be58da3e33267fd38ed587bea",
+        "Created": "2026-12-02T06:08:14.236817812Z",
+        "Path": "orderer",
+        "Args": [],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 181252,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-02T06:08:15.535616069Z",
+            "FinishedAt": "0001-01-01T00:00:00Z"
+        },
+        "Image": "sha256:9d15017ba215b186a1401079e9aa68723e2d993fd366c4f2b0c8381b008fe2f7",
+        "ResolvConfPath": "/var/lib/docker/containers/9cf8f4bbb65bea0f14e98e36430ac3eb1e454d8be58da3e33267fd38ed587bea/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/9cf8f4bbb65bea0f14e98e36430ac3eb1e454d8be58da3e33267fd38ed587bea/hostname",
+        "HostsPath": "/var/lib/docker/containers/9cf8f4bbb65bea0f14e98e36430ac3eb1e454d8be58da3e33267fd38ed587bea/hosts",
+        "LogPath": "/var/lib/docker/containers/9cf8f4bbb65bea0f14e98e36430ac3eb1e454d8be58da3e33267fd38ed587bea/9cf8f4bbb65bea0f14e98e36430ac3eb1e454d8be58da3e33267fd38ed587bea-json.log",
+        "Name": "/orderer.example.com",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": [
+                "/home/saimoon/fabric3/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer.example.com/msp:/var/hyperledger/orderer/msp:rw",
+                "/home/saimoon/fabric3/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer.example.com/tls:/var/hyperledger/orderer/tls:rw",
+                "compose_orderer.example.com:/var/hyperledger/production/orderer:rw"
+            ],
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "fabric_test",
+            "PortBindings": {
+                "7050/tcp": [
+                    {
+                        "HostIp": "",
+                        "HostPort": "7050"
+                    }
+                ],
+                "7053/tcp": [
+                    {
+                        "HostIp": "",
+                        "HostPort": "7053"
+                    }
+                ],
+                "9443/tcp": [
+                    {
+                        "HostIp": "",
+                        "HostPort": "9443"
+                    }
+                ]
+            },
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": null,
+            "DnsOptions": null,
+            "DnsSearch": null,
+            "ExtraHosts": [],
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 734003200,
+            "NanoCpus": 1000000000,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 734003200,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [
+            {
+                "Type": "volume",
+                "Name": "b893496d267c2f83fb96e64004f037b2ef086d6c365ddaa4016ee663a529e474",
+                "Source": "/var/lib/docker/volumes/b893496d267c2f83fb96e64004f037b2ef086d6c365ddaa4016ee663a529e474/_data",
+                "Destination": "/var/hyperledger",
+                "Driver": "local",
+                "Mode": "",
+                "RW": true,
+                "Propagation": ""
+            },
+            {
+                "Type": "volume",
+                "Name": "8dfffe67fed7c8fe97f0c79c764fba461ab0fbc118681491a579ea0d6cdce2f1",
+                "Source": "/var/lib/docker/volumes/8dfffe67fed7c8fe97f0c79c764fba461ab0fbc118681491a579ea0d6cdce2f1/_data",
+                "Destination": "/etc/hyperledger/fabric",
+                "Driver": "local",
+                "Mode": "",
+                "RW": true,
+                "Propagation": ""
+            },
+            {
+                "Type": "bind",
+                "Source": "/home/saimoon/fabric3/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer.example.com/msp",
+                "Destination": "/var/hyperledger/orderer/msp",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/home/saimoon/fabric3/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer.example.com/tls",
+                "Destination": "/var/hyperledger/orderer/tls",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "volume",
+                "Name": "compose_orderer.example.com",
+                "Source": "/var/lib/docker/volumes/compose_orderer.example.com/_data",
+                "Destination": "/var/hyperledger/production/orderer",
+                "Driver": "local",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": ""
+            }
+        ],
+        "Config": {
+            "Hostname": "9cf8f4bbb65b",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "ExposedPorts": {
+                "7050/tcp": {},
+                "7053/tcp": {},
+                "9443/tcp": {}
+            },
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "FABRIC_LOGGING_SPEC=INFO",
+                "ORDERER_ADMIN_LISTENADDRESS=0.0.0.0:7053",
+                "ORDERER_ADMIN_TLS_CERTIFICATE=/var/hyperledger/orderer/tls/server.crt",
+                "ORDERER_ADMIN_TLS_CLIENTROOTCAS=[/var/hyperledger/orderer/tls/ca.crt]",
+                "ORDERER_ADMIN_TLS_ENABLED=true",
+                "ORDERER_ADMIN_TLS_PRIVATEKEY=/var/hyperledger/orderer/tls/server.key",
+                "ORDERER_ADMIN_TLS_ROOTCAS=[/var/hyperledger/orderer/tls/ca.crt]",
+                "ORDERER_CHANNELPARTICIPATION_ENABLED=true",
+                "ORDERER_GENERAL_BOOTSTRAPMETHOD=none",
+                "ORDERER_GENERAL_CLUSTER_CLIENTCERTIFICATE=/var/hyperledger/orderer/tls/server.crt",
+                "ORDERER_GENERAL_CLUSTER_CLIENTPRIVATEKEY=/var/hyperledger/orderer/tls/server.key",
+                "ORDERER_GENERAL_CLUSTER_ROOTCAS=[/var/hyperledger/orderer/tls/ca.crt]",
+                "ORDERER_GENERAL_LISTENADDRESS=0.0.0.0",
+                "ORDERER_GENERAL_LISTENPORT=7050",
+                "ORDERER_GENERAL_LOCALMSPDIR=/var/hyperledger/orderer/msp",
+                "ORDERER_GENERAL_LOCALMSPID=OrdererMSP",
+                "ORDERER_GENERAL_TLS_CERTIFICATE=/var/hyperledger/orderer/tls/server.crt",
+                "ORDERER_GENERAL_TLS_ENABLED=true",
+                "ORDERER_GENERAL_TLS_PRIVATEKEY=/var/hyperledger/orderer/tls/server.key",
+                "ORDERER_GENERAL_TLS_ROOTCAS=[/var/hyperledger/orderer/tls/ca.crt]",
+                "ORDERER_METRICS_PROVIDER=prometheus",
+                "ORDERER_OPERATIONS_LISTENADDRESS=orderer.example.com:9443",
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "FABRIC_CFG_PATH=/etc/hyperledger/fabric",
+                "FABRIC_VER=v3.1.5"
+            ],
+            "Cmd": [
+                "orderer"
+            ],
+            "Image": "hyperledger/fabric-orderer:latest",
+            "Volumes": {
+                "/etc/hyperledger/fabric": {},
+                "/var/hyperledger": {}
+            },
+            "WorkingDir": "/root",
+            "Entrypoint": null,
+            "Labels": {
+                "com.docker.compose.config-hash": "04e15096803cd64a3a3fcdd070833053b3b0c299ff0c3e3cb4d159dd4fa01cfd",
+                "com.docker.compose.container-number": "1",
+                "com.docker.compose.depends_on": "",
+                "com.docker.compose.image": "sha256:9f966565c67a40cbe30e5d926bdd975c73c2458e8ffdf36885d078b8bf4c2665",
+                "com.docker.compose.oneoff": "False",
+                "com.docker.compose.project": "compose",
+                "com.docker.compose.project.config_files": "/home/saimoon/fabric3/fabric-samples/test-network/compose/compose-bft-test-net.yaml,/home/saimoon/fabric3/fabric-samples/test-network/compose/docker/docker-compose-bft-test-net.yaml",
+                "com.docker.compose.project.working_dir": "/home/saimoon/fabric3/fabric-samples/test-network/compose",
+                "com.docker.compose.service": "orderer.example.com",
+                "com.docker.compose.version": "5.8.1",
+                "org.opencontainers.image.created": "2026-06-18T08:16:00.989Z",
+                "org.opencontainers.image.description": "Hyperledger Fabric is an enterprise-grade permissioned distributed ledger framework for developing solutions and applications. Its modular and versatile design satisfies a broad range of industry use cases. It offers a unique approach to consensus that enables performance at scale while preserving privacy.",
+                "org.opencontainers.image.licenses": "Apache-2.0",
+                "org.opencontainers.image.revision": "86c1172bec37e6590c6b1ae6f847833df48d65fc",
+                "org.opencontainers.image.source": "https://github.com/hyperledger/fabric",
+                "org.opencontainers.image.title": "fabric",
+                "org.opencontainers.image.url": "https://github.com/hyperledger/fabric",
+                "org.opencontainers.image.version": "v3.1.5",
+                "service": "hyperledger-fabric"
+            }
+        },
+        "NetworkSettings": {
+            "SandboxID": "f5b8c34dfc1b3d5f76344dea16c5e6ea03f81fbd03a01d6d222e3e09188310cb",
+            "SandboxKey": "/var/run/docker/netns/f5b8c34dfc1b",
+            "Ports": {
+                "7050/tcp": [
+                    {
+                        "HostIp": "0.0.0.0",
+                        "HostPort": "7050"
+                    },
+                    {
+                        "HostIp": "::",
+                        "HostPort": "7050"
+                    }
+                ],
+                "7053/tcp": [
+                    {
+                        "HostIp": "0.0.0.0",
+                        "HostPort": "7053"
+                    },
+                    {
+                        "HostIp": "::",
+                        "HostPort": "7053"
+                    }
+                ],
+                "9443/tcp": [
+                    {
+                        "HostIp": "0.0.0.0",
+                        "HostPort": "9443"
+                    },
+                    {
+                        "HostIp": "::",
+                        "HostPort": "9443"
+                    }
+                ]
+            },
+            "Networks": {
+                "fabric_test": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": [
+                        "orderer.example.com",
+                        "orderer.example.com"
+                    ],
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "6ea43fa2d3348f6fd107b7bf928826c631068004e71ece766b0394169043455e",
+                    "EndpointID": "f0101749ab29c242c0f59feb396052e0c3e9b63b8f1c073491bd4ccaa18d0d16",
+                    "Gateway": "172.18.0.1",
+                    "IPAddress": "172.18.0.5",
+                    "MacAddress": "46:08:7d:a9:f5:07",
+                    "IPPrefixLen": 16,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "orderer.example.com",
+                        "9cf8f4bbb65b"
+                    ]
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:9f966565c67a40cbe30e5d926bdd975c73c2458e8ffdf36885d078b8bf4c2665",
+            "size": 1241,
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        }
+    }
+]

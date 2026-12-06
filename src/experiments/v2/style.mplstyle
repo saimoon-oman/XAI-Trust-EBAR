@@ -1,0 +1,33 @@
+# XAI-Trust v2 figure style (P11.3): print, single-column Elsevier width, vector PDF + 300 dpi PNG.
+figure.figsize: 6.3, 3.2
+figure.dpi: 100
+savefig.dpi: 300
+savefig.bbox: tight
+savefig.pad_inches: 0.03
+font.family: DejaVu Sans
+font.size: 8
+axes.titlesize: 8.5
+axes.titleweight: bold
+axes.labelsize: 8
+axes.labelcolor: 191919
+axes.edgecolor: 9c9c9c
+axes.linewidth: 0.6
+axes.spines.top: False
+axes.spines.right: False
+axes.grid: True
+axes.grid.axis: y
+axes.axisbelow: True
+grid.color: e6e6e6
+grid.linewidth: 0.5
+xtick.color: 666666
+ytick.color: 666666
+xtick.labelsize: 7
+ytick.labelsize: 7
+xtick.major.width: 0.5
+ytick.major.width: 0.5
+legend.fontsize: 7
+legend.frameon: False
+lines.linewidth: 1.5
+lines.markersize: 4
+pdf.fonttype: 42
+text.color: 191919

@@ -1,0 +1,12 @@
+dev-peer0.org2.example.com-xaitrust-v1_1.0-08d64356ef65542ee3a6fbfffe46e62722cda4a2812d784e1ebd537f19572be6 Up 39 minutes
+dev-peer0.org2.example.com-ebar_1.0-15e3218a5cea846d2db1e952b8504a59727be5349b747f08e708c8f70bbd5ed9 Up 39 minutes
+tender_cray Created
+sleepy_grothendieck Created
+nervous_turing Created
+zen_cerf Created
+peer0.org2.example.com Up 39 minutes
+orderer2.example.com Up 40 minutes
+distracted_blackwell Created
+keen_fermi Created
+tender_rosalind Created
+jolly_jang Created

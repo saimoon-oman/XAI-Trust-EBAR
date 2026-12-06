@@ -1,0 +1,35 @@
+{
+ "job": "e5",
+ "grids": {
+  "e5_secondary": {
+   "grid_hash": "aaf436e3ccf6d79732d779f2e84aa32c1ae776cadd386da10ee47c52fa07b1b4",
+   "expected_runs": 400,
+   "final_runs": 400,
+   "missing": 0,
+   "missing_with_errors": {},
+   "statuses": {
+    "ok": 400,
+    "diverged": 0,
+    "invalid": 0
+   },
+   "problems": [],
+   "n_problems": 0
+  }
+ },
+ "shards": [
+  {
+   "source": "results/kaggle/e5/run1/results/e5/shard0",
+   "status": [
+    {
+     "grid": "e5_secondary",
+     "rc": 0
+    }
+   ],
+   "hours": 0.5441470017698076,
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "python": "3.12.3",
+   "bundle_sha": "326bf2cdfba2",
+   "pip_differences": []
+  }
+ ]
+}

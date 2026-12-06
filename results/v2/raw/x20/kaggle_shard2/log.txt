@@ -1,0 +1,20 @@
+RUN /kaggle/tmp/venv/bin/python -m experiments.v2.x20_m_sweep --dataset uav_nidd --seed 0 --procs 4
+/kaggle/working/xai/results/v2/raw/x20/uav_nidd_s0.jsonl
+RUN /kaggle/tmp/venv/bin/python -m experiments.v2.x20_m_sweep --dataset uav_nidd --seed 1 --procs 4
+/kaggle/working/xai/results/v2/raw/x20/uav_nidd_s1.jsonl
+RUN /kaggle/tmp/venv/bin/python -m experiments.v2.x20_m_sweep --dataset uav_nidd --seed 2 --procs 4
+/kaggle/working/xai/results/v2/raw/x20/uav_nidd_s2.jsonl
+RUN /kaggle/tmp/venv/bin/python -m experiments.v2.x20_m_sweep --dataset uav_nidd --seed 3 --procs 4
+/kaggle/working/xai/results/v2/raw/x20/uav_nidd_s3.jsonl
+RUN /kaggle/tmp/venv/bin/python -m experiments.v2.x20_m_sweep --dataset uav_nidd --seed 4 --procs 4
+/kaggle/working/xai/results/v2/raw/x20/uav_nidd_s4.jsonl
+RUN /kaggle/tmp/venv/bin/python -m experiments.v2.x20_m_sweep --dataset uav_nidd --seed 5 --procs 4
+/kaggle/working/xai/results/v2/raw/x20/uav_nidd_s5.jsonl
+RUN /kaggle/tmp/venv/bin/python -m experiments.v2.x20_m_sweep --dataset uav_nidd --seed 6 --procs 4
+/kaggle/working/xai/results/v2/raw/x20/uav_nidd_s6.jsonl
+RUN /kaggle/tmp/venv/bin/python -m experiments.v2.x20_m_sweep --dataset uav_nidd --seed 7 --procs 4
+/kaggle/working/xai/results/v2/raw/x20/uav_nidd_s7.jsonl
+RUN /kaggle/tmp/venv/bin/python -m experiments.v2.x20_m_sweep --dataset uav_nidd --seed 8 --procs 4
+/kaggle/working/xai/results/v2/raw/x20/uav_nidd_s8.jsonl
+RUN /kaggle/tmp/venv/bin/python -m experiments.v2.x20_m_sweep --dataset uav_nidd --seed 9 --procs 4
+/kaggle/working/xai/results/v2/raw/x20/uav_nidd_s9.jsonl

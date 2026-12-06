@@ -1,0 +1,18 @@
+# X12 (exploratory, docs/preregistration.md "X9-X12"): the E4 main grid unchanged, seeds 10-29.
+experiment: x12_e4_seeds
+expected_runs_plan: 2080         # E4 main cells x 20 seeds
+seeds: [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]
+base: {dataset: px4sih, model: mlp, mode: fl, K: 15, rounds: 25, local_epochs: 2, lr: 0.005, batch: 32,
+       max_rows: 1000, threshold: 0.5, set: static, poison_scale: -8.0}
+aggregators: &aggs [fedavg, krum, multikrum, trimmed_mean, median, bulyan, cclip, repgate]
+blocks:
+  clean:           # no Byzantine client; server tolerance f_hat = 3 (robust aggregators still trim/select)
+    grid: {aggregator: *aggs, attack: [none], f: [0], f_hat: [3]}
+  attacked:        # Bulyan needs K >= 4f+3: its f = 4 cells are invalid (hatched, not run)
+    grid: {aggregator: *aggs, attack: [label_flip, scale, alie, ipm_0.1, minmax, minsum], f: [3, 4]}
+smoke:
+  seeds: [0]
+  blocks:
+    clean: {}
+    attacked: {aggregator: [trimmed_mean], f: [3]}
+    agg_timing: {grid: {aggregator: *aggs, attack: [alie], f: [4]}}

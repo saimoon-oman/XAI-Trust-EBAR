@@ -1,0 +1,1 @@
+{"env": "kaggle", "n": 1000, "bit_exact": 1000, "nondet": 0, "tamper": 0, "other": 0, "mean_ms": 1838.077, "p95_ms": 1922.239, "python": "3.12.3"}

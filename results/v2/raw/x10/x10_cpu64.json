@@ -1,0 +1,16 @@
+{
+ "setting": "cpu64",
+ "device": "cpu",
+ "dtype": "float64",
+ "deterministic": false,
+ "n": 1000,
+ "accept": 1000,
+ "p_match": 1000,
+ "phi_match": 1000,
+ "p_dev_max": 9.992007221626409e-16,
+ "phi_dev_max": 1.1102230246251565e-16,
+ "seconds": 54.9,
+ "torch": "2.11.0+cu130",
+ "gpu": null,
+ "cuda": null
+}

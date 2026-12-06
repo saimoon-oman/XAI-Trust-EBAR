@@ -1,0 +1,2 @@
+peer0.org2.example.com Up 53 seconds
+orderer2.example.com Up About a minute

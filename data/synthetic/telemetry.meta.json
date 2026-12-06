@@ -1,0 +1,105 @@
+{
+  "seed": 0,
+  "num_depots": 15,
+  "flights_per_depot": 40,
+  "samples_per_flight": 200,
+  "attack_flight_frac": 0.35,
+  "attack_types": [
+    "gps_spoofing",
+    "replay",
+    "seal_tamper",
+    "sensor_dropout"
+  ],
+  "depot_attack_prevalence": {
+    "0": {
+      "gps_spoofing": 0.24042444422940082,
+      "replay": 0.18613271680855709,
+      "seal_tamper": 0.4083211985004035,
+      "sensor_dropout": 2.154135066844683e-09
+    },
+    "1": {
+      "gps_spoofing": 0.09039647387979431,
+      "replay": 0.3492940381386538,
+      "seal_tamper": 9.57653812577325e-05,
+      "sensor_dropout": 0.33921716849265215
+    },
+    "2": {
+      "gps_spoofing": 0.5262053935990441,
+      "replay": 0.007831458086767117,
+      "seal_tamper": 0.3207260801283265,
+      "sensor_dropout": 0.0062841759406018684
+    },
+    "3": {
+      "gps_spoofing": 0.01205508006473236,
+      "replay": 0.004166241311337212,
+      "seal_tamper": 0.8874519121792832,
+      "sensor_dropout": 0.06985743535078463
+    },
+    "4": {
+      "gps_spoofing": 0.28852555191697327,
+      "replay": 0.040178017425646445,
+      "seal_tamper": 0.373845207424668,
+      "sensor_dropout": 0.17731685775594613
+    },
+    "5": {
+      "gps_spoofing": 0.10346368221153683,
+      "replay": 0.03608506903403926,
+      "seal_tamper": 0.7649399132186834,
+      "sensor_dropout": 0.010400330571373743
+    },
+    "6": {
+      "gps_spoofing": 0.13501760976485483,
+      "replay": 0.030230494631236633,
+      "seal_tamper": 0.008496519493932216,
+      "sensor_dropout": 0.5966515801615743
+    },
+    "7": {
+      "gps_spoofing": 0.03961378407594774,
+      "replay": 0.75597470308182,
+      "seal_tamper": 0.10459432257057162,
+      "sensor_dropout": 0.025918966062953255
+    },
+    "8": {
+      "gps_spoofing": 0.03603491200977405,
+      "replay": 0.3290791757817437,
+      "seal_tamper": 0.04988720042496037,
+      "sensor_dropout": 0.11830478894101999
+    },
+    "9": {
+      "gps_spoofing": 0.08177120613690678,
+      "replay": 0.037203462092359973,
+      "seal_tamper": 0.34915824547508145,
+      "sensor_dropout": 0.15672514249410846
+    },
+    "10": {
+      "gps_spoofing": 0.2776100365558014,
+      "replay": 0.27869396786347284,
+      "seal_tamper": 0.1292416910269614,
+      "sensor_dropout": 0.023065110977660147
+    },
+    "11": {
+      "gps_spoofing": 0.00487900087047452,
+      "replay": 0.16617909827652486,
+      "seal_tamper": 0.6210770629687761,
+      "sensor_dropout": 0.001170075696815277
+    },
+    "12": {
+      "gps_spoofing": 0.0827135200710388,
+      "replay": 0.20533514959390936,
+      "seal_tamper": 0.30196400617608277,
+      "sensor_dropout": 0.06848768510540046
+    },
+    "13": {
+      "gps_spoofing": 0.2665835789169906,
+      "replay": 0.18941436818156468,
+      "seal_tamper": 0.2998213615590079,
+      "sensor_dropout": 0.22157183503967337
+    },
+    "14": {
+      "gps_spoofing": 0.2572956815637677,
+      "replay": 0.08788194801119573,
+      "seal_tamper": 0.022871354620429246,
+      "sensor_dropout": 0.03273166947953461
+    }
+  }
+}

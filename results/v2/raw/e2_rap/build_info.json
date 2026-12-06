@@ -1,0 +1,15 @@
+{
+ "seed": 0,
+ "K": 15,
+ "rounds": 20,
+ "aggregator": "fedavg",
+ "n_records": 1000,
+ "M": 32,
+ "n_bg": 32,
+ "n_features": 210,
+ "model_id": "da8baf6596059b8fcb8b720654dccaf673e79279bf6b722aa9cd404f68808b03",
+ "cfg_id": "58cd31a811e2e4e234c8585b2c8b0abec99fe066a4947c3ca6d01cdaea68ddf6",
+ "lib_hash": "e59342b10106ff3d37002c716c42f2676aea5fbeb18a1e597bd56862523e8f91",
+ "d2_manifest_note": "data-freeze-v1",
+ "python": "3.12.16"
+}

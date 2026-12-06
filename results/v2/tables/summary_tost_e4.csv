@@ -1,0 +1,2 @@
+experiment,family,attack,f,a,b,n,mean_diff,p,p_lower,p_upper,equivalent
+e4,H4,none,0,repgate,trimmed_mean,10,0.00303755,1.14696e-05,9.27348e-07,1.14696e-05,True

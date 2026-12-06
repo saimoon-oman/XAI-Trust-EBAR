@@ -1,0 +1,20 @@
+RUN /kaggle/tmp/venv/bin/python -m experiments.v2.x20_m_sweep --dataset rflymad --seed 0 --procs 4
+/kaggle/working/xai/results/v2/raw/x20/rflymad_s0.jsonl
+RUN /kaggle/tmp/venv/bin/python -m experiments.v2.x20_m_sweep --dataset rflymad --seed 1 --procs 4
+/kaggle/working/xai/results/v2/raw/x20/rflymad_s1.jsonl
+RUN /kaggle/tmp/venv/bin/python -m experiments.v2.x20_m_sweep --dataset rflymad --seed 2 --procs 4
+/kaggle/working/xai/results/v2/raw/x20/rflymad_s2.jsonl
+RUN /kaggle/tmp/venv/bin/python -m experiments.v2.x20_m_sweep --dataset rflymad --seed 3 --procs 4
+/kaggle/working/xai/results/v2/raw/x20/rflymad_s3.jsonl
+RUN /kaggle/tmp/venv/bin/python -m experiments.v2.x20_m_sweep --dataset rflymad --seed 4 --procs 4
+/kaggle/working/xai/results/v2/raw/x20/rflymad_s4.jsonl
+RUN /kaggle/tmp/venv/bin/python -m experiments.v2.x20_m_sweep --dataset rflymad --seed 5 --procs 4
+/kaggle/working/xai/results/v2/raw/x20/rflymad_s5.jsonl
+RUN /kaggle/tmp/venv/bin/python -m experiments.v2.x20_m_sweep --dataset rflymad --seed 6 --procs 4
+/kaggle/working/xai/results/v2/raw/x20/rflymad_s6.jsonl
+RUN /kaggle/tmp/venv/bin/python -m experiments.v2.x20_m_sweep --dataset rflymad --seed 7 --procs 4
+/kaggle/working/xai/results/v2/raw/x20/rflymad_s7.jsonl
+RUN /kaggle/tmp/venv/bin/python -m experiments.v2.x20_m_sweep --dataset rflymad --seed 8 --procs 4
+/kaggle/working/xai/results/v2/raw/x20/rflymad_s8.jsonl
+RUN /kaggle/tmp/venv/bin/python -m experiments.v2.x20_m_sweep --dataset rflymad --seed 9 --procs 4
+/kaggle/working/xai/results/v2/raw/x20/rflymad_s9.jsonl

@@ -1,0 +1,45 @@
+{
+ "consensus": "consensus=raft orderers=1",
+ "n": 100,
+ "checks": {
+  "records_committed": "100/100",
+  "rap_accept_from_ledger": "100/100",
+  "tampered_cas_object": "TAMPER:hPhi",
+  "unregistered_cfg": "UNREGISTERED_CFG",
+  "skipped_counter": "BAD_COUNTER",
+  "cfg_from_org1": "MSP"
+ },
+ "expected": {
+  "records_committed": "100/100",
+  "rap_accept_from_ledger": "100/100",
+  "tampered_cas_object": "TAMPER:hPhi",
+  "unregistered_cfg": "UNREGISTERED_CFG",
+  "skipped_counter": "BAD_COUNTER",
+  "cfg_from_org1": "MSP"
+ },
+ "pass": true,
+ "latency_ms": {
+  "submit_p50": 22.5,
+  "commit_p50": 2063.0,
+  "total_p50": 2087.4,
+  "total_p95": 2102.1,
+  "total_max": 2122.2
+ },
+ "memory": {
+  "total_peak_mib": 477.6,
+  "per_container_peak_mib": {
+   "dev-peer0.org2.example.com-xaitrust-v1_1.0-8e293b12aeb3d4274c9a7f6ca435566c89e9c961f9577c2a3083082f7c213890": 49.1,
+   "dev-peer0.org1.example.com-xaitrust-v1_1.0-8e293b12aeb3d4274c9a7f6ca435566c89e9c961f9577c2a3083082f7c213890": 49.0,
+   "dev-peer0.org3.example.com-ebar_1.0-fad01f63a75e8c92afdf674bf5a81797f9f103516ce39eda4f8d44272eb4cd4f": 53.1,
+   "dev-peer0.org2.example.com-ebar_1.0-fad01f63a75e8c92afdf674bf5a81797f9f103516ce39eda4f8d44272eb4cd4f": 52.3,
+   "dev-peer0.org1.example.com-ebar_1.0-fad01f63a75e8c92afdf674bf5a81797f9f103516ce39eda4f8d44272eb4cd4f": 53.3,
+   "peer0.org3.example.com": 105.6,
+   "peer0.org2.example.com": 68.7,
+   "peer0.org1.example.com": 68.6,
+   "orderer.example.com": 20.4
+  }
+ },
+ "wall_s": 222.1,
+ "model_id": "da8baf6596059b8fcb8b720654dccaf673e79279bf6b722aa9cd404f68808b03",
+ "cfg_id": "0621bae89846b26e5fdb0c4d58a9a8b64981bb48eb58d5d5704c79aa1f2ba4f1"
+}

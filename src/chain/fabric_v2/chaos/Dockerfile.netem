@@ -1,0 +1,4 @@
+# Sidecar for tc/netem (P09.6): run with --net container:<peer> --cap-add NET_ADMIN; the peer image is untouched.
+FROM alpine:3.20
+RUN apk add --no-cache iproute2-tc
+ENTRYPOINT ["tc"]

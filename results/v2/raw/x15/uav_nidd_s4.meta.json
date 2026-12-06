@@ -1,0 +1,1 @@
+{"e1_config_hash": "f6d96c79ca87a38958de655fdd84119c54bd65b967db4cec3f0fb33c4f456a73", "dataset": "uav_nidd", "seed": 4, "n_features": 132, "n_flagged": 41978, "n_windows": 500, "test_f1": 0.9997140610479662, "b_budget": 1000, "seconds": 1726.8}

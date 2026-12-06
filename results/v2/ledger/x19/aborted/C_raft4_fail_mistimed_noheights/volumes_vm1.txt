@@ -1,0 +1,7 @@
+compose_orderer2.example.com
+compose_orderer3.example.com
+compose_orderer4.example.com
+compose_orderer.example.com
+compose_peer0.org1.example.com
+compose_peer0.org2.example.com
+compose_peer0.org3.example.com

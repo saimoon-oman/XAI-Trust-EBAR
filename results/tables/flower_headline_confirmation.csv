@@ -1,0 +1,7 @@
+cohort_size,byzantine_ratio,aggregator,seed,num_byzantine,f1,status
+15,0.0,fedavg,0,0,0.8514265419675624,ok
+15,0.0,krum,0,0,0.8580508474576272,ok
+15,0.0,trimmed_mean,0,0,0.9133064516129032,ok
+15,0.3,fedavg,0,4,0.0,ok
+15,0.3,krum,0,4,0.9837645333612653,ok
+15,0.3,trimmed_mean,0,4,0.9624799572421165,ok

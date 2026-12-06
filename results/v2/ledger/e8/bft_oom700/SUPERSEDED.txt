@@ -1,0 +1,1 @@
+Superseded 2026-12-03: orderers pinned at 700 MiB were OOM-killed (orderer4 during N3 rep2; orderer and orderer2 during N5 rep3), invalidating 8 runs. The user chose (A): rerun the full BFT block with orderers at 1200 MiB (results/v2/ledger/e8/bft/). Kept unchanged for the record.

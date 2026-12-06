@@ -1,0 +1,1 @@
+Network bring-up failed 2026-12-02 (addOrg3: fetching config block from orderer -> FORBIDDEN); no rounds run. Block re-run.

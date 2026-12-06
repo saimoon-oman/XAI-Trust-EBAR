@@ -1,0 +1,1 @@
+{"orderer":"raft4","scenario":"N3","rep":1,"targets":"peer0.org3.example.com","t_round_seen":1796227336.152578423,"t_fault":1796227396.168800240,"t_fault_done":1796227396.823890968,"t_heal":1796227456.851768642,"t_heal_done":1796227457.398542794,"caliper_rc":0}

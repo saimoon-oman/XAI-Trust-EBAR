@@ -1,0 +1,308 @@
+{
+ "S1": {
+  "query": "all:UAV AND all:federated AND (all:Byzantine OR all:poisoning)",
+  "total_all": 5,
+  "total_window": 0,
+  "top_recent": [
+   [
+    "2610.10360v2",
+    "2026-10-07",
+    "Receiver-Domain Behavioral Probing for Backdoor-Resilient Federated GPS Spoofing Detection in UAV Networks"
+   ],
+   [
+    "2609.07230v1",
+    "2026-09-07",
+    "Robust Decentralized Federated Distillation via Multi-Modality Knowledge Collaboration"
+   ],
+   [
+    "2603.16881v1",
+    "2026-02-24",
+    "Federated Multi Agent Deep Learning and Neural Networks for Advanced Distributed Sensing in Wireless Networks"
+   ],
+   [
+    "2511.11616v1",
+    "2025-11-05",
+    "Hierarchical Federated Graph Attention Networks for Scalable and Resilient UAV Collision Avoidance"
+   ],
+   [
+    "2312.10411v1",
+    "2023-12-16",
+    "Towards Reliable Participation in UAV-Enabled Federated Edge Learning on Non-IID Data"
+   ]
+  ],
+  "window_hits": []
+ },
+ "S2": {
+  "query": "all:UAV AND all:blockchain AND (all:explainable OR all:SHAP)",
+  "total_all": 0,
+  "total_window": 0,
+  "top_recent": [],
+  "window_hits": []
+ },
+ "S3": {
+  "query": "(all:UAV OR all:drone) AND all:\"Hyperledger Fabric\" AND (all:anomaly OR all:attack OR all:trust)",
+  "total_all": 2,
+  "total_window": 0,
+  "top_recent": [
+   [
+    "2508.18735v1",
+    "2025-08-26",
+    "SkyTrust: Blockchain-Enhanced UAV Security for NTNs with Dynamic Trust and Energy-Aware Consensus"
+   ],
+   [
+    "2304.00795v1",
+    "2023-04-03",
+    "Is Alice Really in Wonderland? UWB-Based Proof of Location for UAVs with Hyperledger Fabric Blockchain"
+   ]
+  ],
+  "window_hits": []
+ },
+ "S4": {
+  "query": "all:SHAP AND (all:manipulation OR all:fool OR all:\"cherry-picking\") AND (all:audit OR all:verifiable)",
+  "total_all": 5,
+  "total_window": 0,
+  "top_recent": [
+   [
+    "2608.21803v1",
+    "2026-08-22",
+    "ExplainGuard: A Zero Trust Framework for Post-Hoc Explanation Integrity Guarantees in Blackbox XAI Models"
+   ],
+   [
+    "2608.00566v1",
+    "2026-08-01",
+    "Crushing the Evidence: A Dual-Penalty Evasion Framework for Fooling White-Box Explainable AI Auditors"
+   ],
+   [
+    "2606.22858v1",
+    "2026-06-22",
+    "The Unseen Hand: Manipulating Model Fairness and SHAP with Targeted Identity Re-Association Attacks"
+   ],
+   [
+    "2205.15419v3",
+    "2022-05-30",
+    "Fool SHAP with Stealthily Biased Sampling"
+   ],
+   [
+    "2205.14772v3",
+    "2022-05-29",
+    "Unfooling Perturbation-Based Post Hoc Explainers"
+   ]
+  ],
+  "window_hits": []
+ },
+ "S5": {
+  "query": "all:blockchain AND (all:SHAP OR all:\"explainable AI\") AND (all:audit OR all:provenance)",
+  "total_all": 5,
+  "total_window": 0,
+  "top_recent": [
+   [
+    "2512.00142v1",
+    "2025-11-28",
+    "DeFi TrustBoost: Blockchain and AI for Trustworthy Decentralized Financial Decisions"
+   ],
+   [
+    "2510.20102v3",
+    "2025-10-23",
+    "Human-Centered LLM-Agent System for Detecting Anomalous Digital Asset Transactions"
+   ],
+   [
+    "2509.14987v1",
+    "2025-09-18",
+    "Blockchain-Enabled Explainable AI for Trusted Healthcare Systems"
+   ],
+   [
+    "2501.01063v1",
+    "2025-01-02",
+    "FAPL-DM-BC: A Secure and Scalable FL Framework with Adaptive Privacy and Dynamic Masking, Blockchain, and XAI for the IoVs"
+   ],
+   [
+    "2304.14095v1",
+    "2023-04-27",
+    "Securing Autonomous Air Traffic Management: Blockchain Networks Driven by Explainable AI"
+   ]
+  ],
+  "window_hits": []
+ },
+ "S6": {
+  "query": "all:\"verifiable explanations\" OR all:\"explanation integrity\" OR all:\"proof of explanation\" OR all:\"explanation provenance\"",
+  "total_all": 34,
+  "total_window": 0,
+  "top_recent": [
+   [
+    "2611.38190v1",
+    "2026-11-27",
+    "Selective Verification of Transferred Evidence-Interaction Explanations in Retrieval-Augmented Language Models"
+   ],
+   [
+    "2610.34754v1",
+    "2026-10-26",
+    "Beyond Profit Rankings: Identifying, Understanding, and Evaluating Smart Money in Prediction Markets"
+   ],
+   [
+    "2610.32073v1",
+    "2026-10-23",
+    "Guided Zero-Shot Anomaly Explanation for Anonymized Crowd Video Monitoring: Context, Categorization, and Spatial Localization"
+   ],
+   [
+    "2609.39101v1",
+    "2026-09-30",
+    "Beyond Prediction: Steering VLM Agents with Retrospective World Modeling"
+   ],
+   [
+    "2609.28097v1",
+    "2026-09-23",
+    "An Introduction to the Lagrange and Markov Spectra through the Lens of Generalized Markov Numbers"
+   ],
+   [
+    "2609.14408v1",
+    "2026-09-13",
+    "Dynamic Learning Solutions: A System for Personalized Educational Video Generation"
+   ],
+   [
+    "2608.21803v1",
+    "2026-08-22",
+    "ExplainGuard: A Zero Trust Framework for Post-Hoc Explanation Integrity Guarantees in Blackbox XAI Models"
+   ],
+   [
+    "2607.13078v1",
+    "2026-07-12",
+    "Operational Evidence Gaps for LLMs in Fraud Detection and Trust-and-Safety Workflows"
+   ],
+   [
+    "2607.00931v1",
+    "2026-07-01",
+    "Explainable AI for Cancer Drug Response Prediction: Beyond Univariate Feature Attributions"
+   ],
+   [
+    "2606.21305v1",
+    "2026-06-19",
+    "LISE : Listenable Interpretable Speaker Embeddings"
+   ],
+   [
+    "2604.06711v1",
+    "2026-04-08",
+    "Specializing Large Models for Oracle Bone Script Interpretation via Component-Grounded Multimodal Knowledge Augmentation"
+   ],
+   [
+    "2602.18905v2",
+    "2026-02-21",
+    "TRUE: A Trustworthy Unified Explanation Framework for Large Language Model Reasoning"
+   ]
+  ],
+  "window_hits": []
+ },
+ "S7": {
+  "query": "all:federated AND all:blockchain AND (all:registry OR all:provenance) AND (all:explainable OR all:SHAP)",
+  "total_all": 2,
+  "total_window": 0,
+  "top_recent": [
+   [
+    "2501.01063v1",
+    "2025-01-02",
+    "FAPL-DM-BC: A Secure and Scalable FL Framework with Adaptive Privacy and Dynamic Masking, Blockchain, and XAI for the IoVs"
+   ],
+   [
+    "2304.14095v1",
+    "2023-04-27",
+    "Securing Autonomous Air Traffic Management: Blockchain Networks Driven by Explainable AI"
+   ]
+  ],
+  "window_hits": []
+ },
+ "S8": {
+  "query": "(all:replay OR all:reproducible OR all:deterministic) AND (all:explanation OR all:inference) AND (all:blockchain OR all:ledger) AND all:audit",
+  "total_all": 12,
+  "total_window": 0,
+  "top_recent": [
+   [
+    "2610.40370v1",
+    "2026-10-29",
+    "The Athlete as a Scientist of One: Agentic Bayesian Experimental Design for Individualized Physiology from Consumer Wearables"
+   ],
+   [
+    "2610.39468v1",
+    "2026-10-29",
+    "Soei: Structured Observability of Evidence and Intent for Multi-Agent AI Software Engineering"
+   ],
+   [
+    "2609.11195v1",
+    "2026-09-10",
+    "FST Pay: Deterministic Safety-Gated Architecture for Youth Digital Payments"
+   ],
+   [
+    "2609.07865v1",
+    "2026-09-07",
+    "EventSpec: Defining and Detecting Event-Semantic Issues in Blockchain Ecosystems"
+   ],
+   [
+    "2608.15416v1",
+    "2026-08-15",
+    "Design-Based Inference under Deep Domain Stratification: Language of Instruction and Private-Institution Choice in India's NSS 71st Round"
+   ],
+   [
+    "2608.00964v1",
+    "2026-08-02",
+    "Copyright Is the Headline; Capability Is the Blind Spot: AI Technology in the Book-Publishing Trade Press, November 2025--August 2026"
+   ],
+   [
+    "2607.00245v2",
+    "2026-06-30",
+    "Agent-to-Agent Finance: Blockchain Payments and Trust Infrastructure for Autonomous AI Agents"
+   ],
+   [
+    "2606.12341v1",
+    "2026-06-10",
+    "OCELOT: Inference-Leakage Budgets for Privacy-Preserving LLM Agents"
+   ],
+   [
+    "2604.25555v1",
+    "2026-04-28",
+    "From CRUD to Autonomous Agents: Formal Validation and Zero-Trust Security for Semantic Gateways in AI-Native Enterprise Systems"
+   ],
+   [
+    "2604.04103v1",
+    "2026-04-05",
+    "Compliance-by-Construction Argument Graphs: Using Generative AI to Produce Evidence-Linked Formal Arguments for Certification-Grade Accountability"
+   ],
+   [
+    "2603.04663v2",
+    "2026-03-04",
+    "Neuro-Symbolic Financial Reasoning via Deterministic Fact Ledgers and Adversarial Low-Latency Hallucination Detector"
+   ],
+   [
+    "2512.21684v2",
+    "2025-12-25",
+    "SlideChain: Semantic Provenance for Lecture Understanding via Blockchain Registration"
+   ]
+  ],
+  "window_hits": []
+ },
+ "S9": {
+  "query": "(all:UAV OR all:drone) AND (all:medical OR all:healthcare) AND all:blockchain AND (all:federated OR all:\"machine learning\")",
+  "total_all": 4,
+  "total_window": 0,
+  "top_recent": [
+   [
+    "2508.08898v1",
+    "2025-08-12",
+    "Redactable Blockchains: An Overview"
+   ],
+   [
+    "2506.12195v1",
+    "2025-06-13",
+    "OSI Stack Redesign for Quantum Networks: Requirements, Technologies, Challenges, and Future Directions"
+   ],
+   [
+    "2210.03638v1",
+    "2022-10-07",
+    "Demystifying Quantum Blockchain for Healthcare"
+   ],
+   [
+    "1912.05062v1",
+    "2019-12-11",
+    "Blockchain for 5G and Beyond Networks: A State of the Art Survey"
+   ]
+  ],
+  "window_hits": []
+ }
+}

@@ -1,0 +1,10 @@
+{
+    "name": "ebar-gateway-probe",
+    "version": "2.0.0",
+    "private": true,
+    "description": "fabric-gateway bridge for the EBAR chaincode (JSON lines on stdin/stdout) with submit->commit latency",
+    "dependencies": {
+        "@grpc/grpc-js": "^1.13.1",
+        "@hyperledger/fabric-gateway": "^1.7.1"
+    }
+}

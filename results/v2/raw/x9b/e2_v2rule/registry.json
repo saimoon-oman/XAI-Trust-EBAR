@@ -1,0 +1,42 @@
+{
+ "cfgs": {
+  "adfec3981309904e8b3a85e16820953eee90cfaa38cbf8d93b5255d2dad5f56b": {
+   "M": 32,
+   "hBg": "87fd9226b004dc0b36b7d28811b27dc7e8756b80690528d7e608a71854cd37b7",
+   "libHash": "e59342b10106ff3d37002c716c42f2676aea5fbeb18a1e597bd56862523e8f91",
+   "method": "shap_lite_permutation_det_v1",
+   "quant": 6,
+   "seedRule": "sha256(seed|cfgId)[:8]",
+   "validFrom": 1779900000000,
+   "validTo": 1790000000000
+  }
+ },
+ "models": {
+  "da8baf6596059b8fcb8b720654dccaf673e79279bf6b722aa9cd404f68808b03": {
+   "active": true,
+   "aggId": "fedavg",
+   "anomalyScores_q": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hTheta": "da8baf6596059b8fcb8b720654dccaf673e79279bf6b722aa9cd404f68808b03",
+   "modelId": "da8baf6596059b8fcb8b720654dccaf673e79279bf6b722aa9cd404f68808b03",
+   "prevModelId": null,
+   "round": 20,
+   "updRoot": "3ad015e0a0c2596dcd6ea14331fd69df0124eb24766b18585ef2497b12d2d6eb"
+  }
+ }
+}

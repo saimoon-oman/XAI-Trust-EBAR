@@ -1,0 +1,53 @@
+{
+ "job": "x13",
+ "grids": {
+  "x1_convergence": {
+   "grid_hash": "4f6909501c3d6f85e4c53b4482f4a2fb8aed9c4d72295230a8750b389bd9569c",
+   "expected_runs": 160,
+   "final_runs": 160,
+   "missing": 0,
+   "missing_with_errors": {},
+   "statuses": {
+    "ok": 160,
+    "diverged": 0,
+    "invalid": 0
+   },
+   "problems": [],
+   "n_problems": 0
+  },
+  "x3_repgate_sens": {
+   "grid_hash": "00786d20033869e1058022da6d6f39a1260885613caccfbb4a87741b3b383983",
+   "expected_runs": 280,
+   "final_runs": 280,
+   "missing": 0,
+   "missing_with_errors": {},
+   "statuses": {
+    "ok": 280,
+    "diverged": 0,
+    "invalid": 0
+   },
+   "problems": [],
+   "n_problems": 0
+  }
+ },
+ "shards": [
+  {
+   "source": "results/kaggle/x13/run1/x13/results/x13/shard0",
+   "status": [
+    {
+     "grid": "x1_convergence",
+     "rc": 0
+    },
+    {
+     "grid": "x3_repgate_sens",
+     "rc": 0
+    }
+   ],
+   "hours": 1.4654075054989921,
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "python": "3.12.3",
+   "bundle_sha": "d8c06418949d",
+   "pip_differences": []
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+peer0.org3.example.com 212.2MiB / 1.172GiB
+orderer4.example.com 148.1MiB / 1.172GiB
+orderer.example.com 153MiB / 1.172GiB
+orderer2.example.com 154.7MiB / 1.172GiB
+peer0.org2.example.com 221.3MiB / 1.172GiB
+peer0.org1.example.com 225MiB / 1.172GiB
+orderer3.example.com 149MiB / 1.172GiB

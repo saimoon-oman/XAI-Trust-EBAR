@@ -1,0 +1,16 @@
+{
+ "setting": "cuda64",
+ "device": "cuda",
+ "dtype": "float64",
+ "deterministic": false,
+ "n": 1000,
+ "accept": 1000,
+ "p_match": 1000,
+ "phi_match": 1000,
+ "p_dev_max": 3.885780586188048e-16,
+ "phi_dev_max": 2.220446049250313e-16,
+ "seconds": 66.5,
+ "torch": "2.11.0+cu130",
+ "gpu": "Tesla T4",
+ "cuda": "13.0"
+}

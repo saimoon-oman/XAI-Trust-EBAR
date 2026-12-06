@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this software or its results, please cite it as below."
+title: "XAI-Trust EBAR: evidence-bound, replay-verifiable audit records for federated UAV attack-risk scoring on Hyperledger Fabric"
+type: software
+authors:
+  - family-names: "Oman"
+    given-names: "Saimoon Al Farshi"
+    affiliation: "Bangladesh University of Business and Technology"
+version: "1.0.0"
+date-released: "2026-12-06"
+license: MIT
+keywords:
+  - Hyperledger Fabric
+  - federated learning
+  - explainable AI
+  - audit
+  - UAV
+references:
+  - type: conference-paper
+    title: "Explainable Federated Learning for On-Chain UAV Trust Scoring in Blockchain-Based Medical Delivery"
+    authors:
+      - family-names: "Oman"
+        given-names: "Saimoon Al Farshi"
+    collection-title: "11th IEEE Asia-Pacific Conference on Computer Science and Data Engineering (CSDE 2026)"
+    year: 2026

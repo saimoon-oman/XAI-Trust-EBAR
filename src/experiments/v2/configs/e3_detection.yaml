@@ -1,0 +1,21 @@
+# E3 detection (RQ4). Pre-registered at prereg-v1. config_hash per run = sha256(sorted JSON of the run config incl. seed).
+experiment: e3_detection
+expected_runs_plan: 250          # A §5.5 "~250" (5 datasets x 2 models x {central, FL} x 10 + cross-dataset)
+seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+base: {model: mlp, mode: fl, aggregator: fedavg, attack: none, f: 0, K: 15, rounds: 25, local_epochs: 2,
+       lr: 0.005, batch: 32, max_rows: 1000, threshold: 0.5}
+blocks:
+  within:          # D2, D5, D8, D9, D4, D3, D10
+    grid: {dataset: [px4sih, synthetic, uav_sead, rflymad, alfa, mendeley, uav_nidd],
+           model: [mlp, tabtransformer], mode: [central, fl]}
+  gbt_reference:   # centralised gradient-boosted trees (A §5.3 baseline)
+    grid: {dataset: [px4sih, synthetic, uav_sead, rflymad, alfa, mendeley, uav_nidd], model: [gbt], mode: [central]}
+  cross:           # train on D2 / D8 (26 schema channels), test on D1 (test-only)
+    grid: {dataset: ["px4sih>uav_attack", "uav_sead>uav_attack"], model: [mlp, tabtransformer], mode: [central]}
+smoke:
+  seeds: [0]
+  blocks:
+    within: {model: [mlp]}
+    gbt_reference: {}
+    cross: {model: [mlp]}
+    tt_timing: {grid: {dataset: [synthetic, mendeley, px4sih], model: [tabtransformer], mode: [fl]}, overrides: {rounds: 1}}

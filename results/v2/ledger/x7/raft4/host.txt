@@ -1,0 +1,17 @@
+nproc=4
+model name	: Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz
+Mem:      8330457088  1869258752  4064886784    76144640  2673852416  6461198336
+29.10.1
+# Fabric for the journal extension (P05.1). CSDE v1 used Fabric v2.5.16 under src/chain/fabric_caliper/ (kept unchanged).
+installed_on=2026-12-01
+install_script_sha256=740eacc549dbb4c124bcddccc36c18ddd065bc8cb6eb8899030c9d83ea42ac3c
+fabric_binaries=v3.1.5
+fabric_samples_commit=5789681b4f4d24e58fa40f19a69f5496892374b6
+image.hyperledger/fabric-peer:3.1.5=hyperledger/fabric-peer@sha256:db65e6f6698e251c92041935598f539cbab35d7624e433c9637c073e68cdd2e3
+image.hyperledger/fabric-orderer:3.1.5=hyperledger/fabric-orderer@sha256:9d15017ba215b186a1401079e9aa68723e2d993fd366c4f2b0c8381b008fe2f7
+image.hyperledger/fabric-ccenv:3.1.5=hyperledger/fabric-ccenv@sha256:274c7d10872ddbf161ad7b08c06eb3eafbfe336531a606f5af7a90a5d2f6af88
+image.hyperledger/fabric-baseos:3.1.5=hyperledger/fabric-baseos@sha256:9673173d2bbf7aac4ba9257f3bb9534ae07bcbc461a9bf047af7e51fb902e100
+image.hyperledger/fabric-ca:1.5.22=hyperledger/fabric-ca@sha256:87c36f0b655838e2c3b00379cafc6efb36dc6f8d88b2cec9c707fd47e93b1c63
+image.hyperledger/fabric-nodeenv:2.5=hyperledger/fabric-nodeenv@sha256:17e2d447ca0de5b4e3f6950a1c9b24ecfdeecdd90e111e11d771970d35159bf1
+policy=OutOf(2,'Org1MSP.peer','Org2MSP.peer','Org3MSP.peer')
+pin=--cpus 1; peers 1200m; orderers 700m

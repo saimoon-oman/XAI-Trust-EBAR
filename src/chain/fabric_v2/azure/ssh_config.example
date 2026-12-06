@@ -1,0 +1,15 @@
+# Copy to ssh_config next to the Azure scripts and fill in your own hosts.
+Host vm1c
+  HostName <public-or-jump-ip-of-vm1>
+  User azureuser
+  IdentityFile ~/.ssh/<your-key>
+Host vm2c
+  HostName <private-ip-of-vm2>
+  User azureuser
+  ProxyJump vm1c
+  IdentityFile ~/.ssh/<your-key>
+Host vm3c
+  HostName <private-ip-of-vm3>
+  User azureuser
+  ProxyJump vm1c
+  IdentityFile ~/.ssh/<your-key>

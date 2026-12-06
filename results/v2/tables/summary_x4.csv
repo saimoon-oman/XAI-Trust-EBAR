@@ -1,0 +1,7 @@
+orderer,block,scenario,rep,targets,status,valid,note,submitted,committed,fault_s,baseline_success,baseline_p50,baseline_p95,baseline_p99,fault_success,fault_p50,fault_p95,fault_p99,recovery_success,recovery_p50,recovery_p95,recovery_p99,ttr_s,errors
+bft,bft_x4_n4diag,N3,1,peer0.org3.example.com,ok,True,,12001,11853,60.5347,1,297,436.6,565,0.951107,340,21108.1,28211.9,1,428,3268,5790.48,70,"{""BAD_COUNTER"": 148}"
+bft,bft_x4_n4diag,N3,2,peer0.org3.example.com,ok,True,,12001,11685,60.5737,1,302,453.6,527.76,0.939234,315,22103.9,27456.1,0.977867,1719.5,19170.8,20898.8,90,"{""ABORTED"": 3, ""BAD_COUNTER"": 313}"
+bft,bft_x4_n4diag,N3,3,peer0.org3.example.com,ok,True,,12001,11862,60.6121,1,279,379.8,423,0.954125,255,19673.5,25589.5,1,371,1811,4846.25,60,"{""ABORTED"": 3, ""BAD_COUNTER"": 136}"
+bft,bft_x4_n4diag,N4,1,orderer4.example.com,ok,True,,12001,12001,60.7739,1,278,390,451.93,1,273,404.1,484,1,1809,7884.35,8813.35,,{}
+bft,bft_x4_n4diag,N4,2,orderer4.example.com,ok,True,,12001,12001,60.8801,1,311,1051,1303.8,1,296,972,1193.28,1,321,945.7,1200.47,0,{}
+bft,bft_x4_n4diag,N4,3,orderer4.example.com,ok,True,,12001,12001,60.6791,1,300,1026.5,1789.98,1,287,904.35,1120.34,1,319,1104.85,1349.74,0,{}

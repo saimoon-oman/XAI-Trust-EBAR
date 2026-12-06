@@ -1,0 +1,35 @@
+[
+  {
+    "offered_tps": 20,
+    "n": 120,
+    "ok": 120,
+    "measured_tps": 19.87,
+    "mean_ms": 306,
+    "p50_ms": 292,
+    "p95_ms": 530,
+    "p99_ms": 537,
+    "max_ms": 544
+  },
+  {
+    "offered_tps": 50,
+    "n": 150,
+    "ok": 150,
+    "measured_tps": 48.06,
+    "mean_ms": 181,
+    "p50_ms": 178,
+    "p95_ms": 269,
+    "p99_ms": 299,
+    "max_ms": 316
+  },
+  {
+    "offered_tps": 100,
+    "n": 150,
+    "ok": 150,
+    "measured_tps": 87.26,
+    "mean_ms": 306,
+    "p50_ms": 307,
+    "p95_ms": 426,
+    "p99_ms": 483,
+    "max_ms": 484
+  }
+]

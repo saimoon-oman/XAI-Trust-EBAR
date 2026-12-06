@@ -1,0 +1,14 @@
+# E1 explanation-shopping study (P06.3). config_hash = sha256 of the canonical JSON of this file's content.
+experiment: e1_shopping
+datasets: [px4sih, uav_attack, synthetic]      # D2 (primary), D1, D5
+seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+n_windows: 500                                 # flagged test windows (p >= 0.5) per dataset per seed
+flag_threshold: 0.5
+model: {aggregator: fedavg, rounds: 20, alt_rounds: [5, 10, 15], alt_aggregator: krum}
+explainer: {M: [32, 25, 50, 10], background_size: 32, pool_size: 1000}
+reference: {background_size: 500, max_evals: 2048}
+budgets: {S1: 200, S2: 200, S2_Ms: [10, 25, 50]}
+n_cfg: [1, 2, 4]
+success: {top_k: 3}                            # attack succeeds if the true top-1 leaves the top-3
+versions: [v0, v1, v1.5, v2]
+smoke: {seeds: [0], n_windows: 50}

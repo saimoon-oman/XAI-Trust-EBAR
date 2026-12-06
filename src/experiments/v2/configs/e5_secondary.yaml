@@ -1,0 +1,18 @@
+# E5 robustness on secondary datasets (RQ5). D1 is test-only (user decision 2026-12-01), so E5 uses
+# D8 UAV-SEAD (platform clients; faults/anomalies, not attacks) and D5 synthetic. Pre-registered at prereg-v1.
+experiment: e5_secondary
+expected_runs_plan: 400          # A §5.5: 2 x (160 + 40)
+seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+base: {model: mlp, mode: fl, K: 15, rounds: 25, local_epochs: 2, lr: 0.005, batch: 32, max_rows: 1000,
+       threshold: 0.5, set: static, poison_scale: -8.0}
+aggregators: &aggs [fedavg, multikrum, trimmed_mean, repgate]
+blocks:
+  clean:
+    grid: {dataset: [uav_sead, synthetic], aggregator: *aggs, attack: [none], f: [0], f_hat: [4]}
+  attacked:
+    grid: {dataset: [uav_sead, synthetic], aggregator: *aggs, attack: [label_flip, scale, alie, minmax], f: [4]}
+smoke:
+  seeds: [0]
+  blocks:
+    clean: {aggregator: [fedavg]}
+    attacked: {aggregator: [repgate], attack: [minmax]}

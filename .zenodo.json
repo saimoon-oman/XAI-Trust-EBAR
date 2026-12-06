@@ -1,0 +1,11 @@
+{
+  "title": "XAI-Trust EBAR: evidence-bound, replay-verifiable audit records for federated UAV attack-risk scoring on Hyperledger Fabric (code, data and results)",
+  "upload_type": "software",
+  "description": "Code, processed data, raw results and logs for the journal extension of the IEEE CSDE 2026 paper 'Explainable Federated Learning for On-Chain UAV Trust Scoring in Blockchain-Based Medical Delivery'. Includes the EBAR chaincode, the replay protocol, the federated-learning grids, Fabric/Caliper measurements on a laptop and on Azure, a ProVerif model, and the pre-registration. Two third-party datasets (D1, D9) are not redistributed.",
+  "creators": [
+    {"name": "Oman, Saimoon Al Farshi", "affiliation": "Bangladesh University of Business and Technology"}
+  ],
+  "license": "MIT",
+  "keywords": ["Hyperledger Fabric", "federated learning", "explainable AI", "audit", "UAV", "SmartBFT"],
+  "access_right": "open"
+}

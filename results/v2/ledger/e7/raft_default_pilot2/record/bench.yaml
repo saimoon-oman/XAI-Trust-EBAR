@@ -1,0 +1,33 @@
+test:
+  name: e7-record
+  workers:
+    number: 1
+  rounds:
+    - label: warm_record_r25_rep1
+      txDuration: 5
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 25
+      workload:
+        module: /home/saimoon/XAI-Trust/src/chain/fabric_v2/caliper/workload/recordDecision.js
+        arguments:
+          label: warm_record_r25_rep1
+          tps: 25
+          batch: 32
+          outDir: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft_default_pilot2/record/lat
+          setup: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft_default_pilot2/setup.json
+    - label: record_r25_rep1
+      txDuration: 20
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 25
+      workload:
+        module: /home/saimoon/XAI-Trust/src/chain/fabric_v2/caliper/workload/recordDecision.js
+        arguments:
+          label: record_r25_rep1
+          tps: 25
+          batch: 32
+          outDir: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft_default_pilot2/record/lat
+          setup: /home/saimoon/XAI-Trust/results/v2/ledger/e7/raft_default_pilot2/setup.json

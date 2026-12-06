@@ -1,0 +1,19 @@
+# X3 (exploratory, added after CP5; NOT pre-registered). Rep-Gated sensitivity, one parameter at a time around the
+# pre-registered setting (rho 0.8, k_mad 3, patience 3, which E4 already covers). D2, K = 15, f = 4.
+experiment: x3_repgate_sens
+expected_runs_plan: 280
+seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+base: {dataset: px4sih, model: mlp, mode: fl, K: 15, rounds: 25, local_epochs: 2, lr: 0.005, batch: 32,
+       max_rows: 1000, threshold: 0.5, poison_scale: -8.0, set: static, aggregator: repgate, f_hat: 4}
+blocks:              # clean: no Byzantine client, server tolerance f_hat = 4 (as E4 clean, which used f_hat = 3 at f = 0)
+  rho_clean:  {grid: {rg_rho: [0.5, 0.95], attack: [none], f: [0]}}
+  rho_att:    {grid: {rg_rho: [0.5, 0.95], attack: [alie, minmax, scale], f: [4]}}
+  kmad_clean: {grid: {rg_k_mad: [2.0, 4.0], attack: [none], f: [0]}}
+  kmad_att:   {grid: {rg_k_mad: [2.0, 4.0], attack: [alie, minmax, scale], f: [4]}}
+  pat_clean:  {grid: {rg_patience: [1, 5], attack: [none], f: [0]}}
+  pat_att:    {grid: {rg_patience: [1, 5], attack: [alie, minmax, scale], f: [4]}}
+  default:    {grid: {attack: [none, alie, minmax, scale], f: [4]}}   # reference at the pre-registered setting, f_hat 4
+smoke:
+  seeds: [0]
+  blocks:
+    kmad_att: {rg_k_mad: [2.0], attack: [scale]}

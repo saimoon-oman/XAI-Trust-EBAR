@@ -1,0 +1,15 @@
+experiment,family,dataset,model,a,b,n,mean_diff,p,p_lower,p_upper,equivalent
+e3,H1,synthetic,mlp,fl,central,10,-0.00809001,6.17509e-08,6.17509e-08,3.12624e-11,True
+e3,H1,synthetic,tabtransformer,fl,central,10,-0.00899725,5.87356e-07,5.87356e-07,1.20861e-10,True
+e3,H1,uav_nidd,mlp,fl,central,10,0.000915522,1.88189e-12,8.27295e-13,1.88189e-12,True
+e3,H1,uav_nidd,tabtransformer,fl,central,10,0.00675716,0.0185911,0.000403302,0.0185911,True
+e3,H1,rflymad,mlp,fl,central,10,-0.0712134,0.998688,0.998688,2.21987e-05,False
+e3,H1,rflymad,tabtransformer,fl,central,10,-0.0211752,0.536223,0.536223,0.00479608,False
+e3,H1,alfa,mlp,fl,central,10,0.0874515,0.999971,6.43353e-07,0.999971,False
+e3,H1,alfa,tabtransformer,fl,central,10,0.106168,0.999909,4.60987e-06,0.999909,False
+e3,H1,mendeley,mlp,fl,central,10,-0.00420611,0.327795,0.327795,0.248771,False
+e3,H1,mendeley,tabtransformer,fl,central,10,-0.305087,0.999172,0.999172,0.000346224,False
+e3,H1,px4sih,mlp,fl,central,10,-0.071988,0.999986,0.999986,1.1761e-07,False
+e3,H1,px4sih,tabtransformer,fl,central,10,-0.00383905,0.227963,0.227963,0.140043,False
+e3,H1,uav_sead,mlp,fl,central,10,0.0200047,0.500144,0.00581467,0.500144,False
+e3,H1,uav_sead,tabtransformer,fl,central,10,-0.105854,0.99814,0.99814,0.000148866,False

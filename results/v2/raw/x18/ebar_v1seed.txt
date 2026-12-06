@@ -1,0 +1,833 @@
+Process 0 (that is, the initial process):
+{1}out(c, pk(sk2));
+{2}out(c, pk(sk3));
+{3}out(c, pk(skr));
+(
+    {4}let skp: skey = sk2 in
+    (
+        {5}!
+        {6}in(c, (=tRec,uav: bitstring,ctr: bitstring,hw: bitstring,mid: bitstring,cid: bitstring,hp: bitstring,sd: bitstring));
+        {13}get models(=mid) in
+        {12}get cfgs(=cid,hbg: bitstring) in
+        {11}get devices(=uav,pkd: pkey) in
+        (
+            {7}if (checksign(sd,pkd) = (uav,ctr,hw)) then
+            {8}out(c, sign((tRec,uav,ctr,hw,mid,cid,hp,sd,pkd),skp))
+        )
+        else
+            {9}if (sd = nosig) then
+            {10}out(c, sign((tRec,uav,ctr,hw,mid,cid,hp,sd,nodev),skp))
+    ) | (
+        {14}!
+        {15}in(c, (=tCfg,cid_1: bitstring,hbg_1: bitstring,cs: bitstring));
+        {16}if (checksign(cs,pk(skr)) = (tCfg,cid_1,hbg_1)) then
+        {17}out(c, sign((tCfg,cid_1,hbg_1),skp))
+    ) | (
+        {18}!
+        {19}in(c, (=tDev,uav_1: bitstring,pkd_1: pkey,cs_1: bitstring));
+        {20}if (checksign(cs_1,pk(skr)) = (tDev,uav_1,pkd_1)) then
+        {23}get devices(=uav_1,x: pkey) in
+            0
+        else
+            {22}get ledger(=uav_1,a: bitstring,b: bitstring,d: bitstring,e: bitstring,f: bitstring) in
+                0
+            else
+                {21}out(c, sign((tDev,uav_1,pkd_1),skp))
+    ) | (
+        {24}!
+        {25}in(c, (=tModel,mid_1: bitstring));
+        {26}out(c, sign((tModel,mid_1),skp))
+    ) | (
+        {27}!
+        {28}in(c, (=tDisp,ms: bitstring,uav_2: bitstring,s1: bitstring,s2: bitstring));
+        {30}get dispatches(=ms,u: bitstring,x1: bitstring,x2: bitstring) in
+            0
+        else
+            {29}out(c, sign((tDisp,ms,uav_2,s1,s2),skp))
+    )
+) | (
+    {31}let skp_1: skey = sk3 in
+    (
+        {32}!
+        {33}in(c, (=tRec,uav_3: bitstring,ctr_1: bitstring,hw_1: bitstring,mid_2: bitstring,cid_2: bitstring,hp_1: bitstring,sd_1: bitstring));
+        {40}get models(=mid_2) in
+        {39}get cfgs(=cid_2,hbg_2: bitstring) in
+        {38}get devices(=uav_3,pkd_2: pkey) in
+        (
+            {34}if (checksign(sd_1,pkd_2) = (uav_3,ctr_1,hw_1)) then
+            {35}out(c, sign((tRec,uav_3,ctr_1,hw_1,mid_2,cid_2,hp_1,sd_1,pkd_2),skp_1))
+        )
+        else
+            {36}if (sd_1 = nosig) then
+            {37}out(c, sign((tRec,uav_3,ctr_1,hw_1,mid_2,cid_2,hp_1,sd_1,nodev),skp_1))
+    ) | (
+        {41}!
+        {42}in(c, (=tCfg,cid_3: bitstring,hbg_3: bitstring,cs_2: bitstring));
+        {43}if (checksign(cs_2,pk(skr)) = (tCfg,cid_3,hbg_3)) then
+        {44}out(c, sign((tCfg,cid_3,hbg_3),skp_1))
+    ) | (
+        {45}!
+        {46}in(c, (=tDev,uav_4: bitstring,pkd_3: pkey,cs_3: bitstring));
+        {47}if (checksign(cs_3,pk(skr)) = (tDev,uav_4,pkd_3)) then
+        {50}get devices(=uav_4,x_1: pkey) in
+            0
+        else
+            {49}get ledger(=uav_4,a_1: bitstring,b_1: bitstring,d_1: bitstring,e_1: bitstring,f_1: bitstring) in
+                0
+            else
+                {48}out(c, sign((tDev,uav_4,pkd_3),skp_1))
+    ) | (
+        {51}!
+        {52}in(c, (=tModel,mid_3: bitstring));
+        {53}out(c, sign((tModel,mid_3),skp_1))
+    ) | (
+        {54}!
+        {55}in(c, (=tDisp,ms_1: bitstring,uav_5: bitstring,s1_1: bitstring,s2_1: bitstring));
+        {57}get dispatches(=ms_1,u_1: bitstring,x1_1: bitstring,x2_1: bitstring) in
+            0
+        else
+            {56}out(c, sign((tDisp,ms_1,uav_5,s1_1,s2_1),skp_1))
+    )
+) | (
+    {58}!
+    {59}in(c, (uav_6: bitstring,ctr_2: bitstring,hw_2: bitstring,mid_4: bitstring,cid_4: bitstring,hp_2: bitstring,sd_2: bitstring,rd: pkey,e_2: bitstring));
+    {60}let m: bitstring = (tRec,uav_6,ctr_2,hw_2,mid_4,cid_4,hp_2,sd_2,rd) in
+    {61}if (okby(e_2,pk(sk2),m) || okby(e_2,pk(sk3),m)) then
+    {70}get ledger(=uav_6,=ctr_2,a_2: bitstring,b_2: bitstring,d_2: bitstring,f_2: bitstring) in
+        0
+    else
+        {69}get devices(=uav_6,pkcur: pkey) in
+        (
+            {62}if (rd = pkcur) then
+            {63}event CommittedRec(uav_6,ctr_2,hw_2,mid_4,cid_4,hp_2);
+            {64}insert ledger(uav_6,ctr_2,hw_2,mid_4,cid_4,hp_2);
+            {65}event CommittedEnrolled(uav_6,ctr_2,hw_2)
+        )
+        else
+            {66}if (rd = nodev) then
+            {67}event CommittedRec(uav_6,ctr_2,hw_2,mid_4,cid_4,hp_2);
+            {68}insert ledger(uav_6,ctr_2,hw_2,mid_4,cid_4,hp_2)
+) | (
+    {71}!
+    {72}in(c, (cid_5: bitstring,hbg_4: bitstring,e_3: bitstring));
+    {73}let m_1: bitstring = (tCfg,cid_5,hbg_4) in
+    {74}if (okby(e_3,pk(sk2),m_1) || okby(e_3,pk(sk3),m_1)) then
+    {75}insert cfgs(cid_5,hbg_4)
+) | (
+    {76}!
+    {77}in(c, (uav_7: bitstring,pkd_4: pkey,e_4: bitstring));
+    {78}let m_2: bitstring = (tDev,uav_7,pkd_4) in
+    {79}if (okby(e_4,pk(sk2),m_2) || okby(e_4,pk(sk3),m_2)) then
+    {82}get devices(=uav_7,x_2: pkey) in
+        0
+    else
+        {81}get ledger(=uav_7,a_3: bitstring,b_3: bitstring,d_3: bitstring,f_3: bitstring,g: bitstring) in
+            0
+        else
+            {80}insert devices(uav_7,pkd_4)
+) | (
+    {83}!
+    {84}in(c, (mid_5: bitstring,e_5: bitstring));
+    {85}let m_3: bitstring = (tModel,mid_5) in
+    {86}if (okby(e_5,pk(sk2),m_3) || okby(e_5,pk(sk3),m_3)) then
+    {87}event ModelRegistered(mid_5);
+    {88}insert models(mid_5)
+) | (
+    {89}!
+    {90}in(c, (ms_2: bitstring,uav_8: bitstring,s1_2: bitstring,s2_2: bitstring,e_6: bitstring));
+    {91}let m_4: bitstring = (tDisp,ms_2,uav_8,s1_2,s2_2) in
+    {92}if (okby(e_6,pk(sk2),m_4) || okby(e_6,pk(sk3),m_4)) then
+    {95}get dispatches(=ms_2,u_2: bitstring,x1_2: bitstring,x2_2: bitstring) in
+        0
+    else
+        {93}event DispatchCommitted(ms_2,uav_8,s1_2,s2_2);
+        {94}insert dispatches(ms_2,uav_8,s1_2,s2_2)
+) | (
+    {96}!
+    {97}new bgv: bitstring;
+    {98}new cfgbody: bitstring;
+    {99}let cid_6: bitstring = h((cfgbody,h(bgv))) in
+    {100}event CfgApproved(cid_6);
+    {101}out(c, (bgv,cfgbody,sign((tCfg,cid_6,h(bgv)),skr)))
+) | (
+    {102}!
+    {103}new uav_9: bitstring;
+    {104}new skd: skey;
+    {105}event Enrolled(uav_9,pk(skd));
+    {106}out(c, (uav_9,pk(skd),sign((tDev,uav_9,pk(skd)),skr)));
+    {107}!
+    {108}new w: bitstring;
+    {109}new ctr_3: bitstring;
+    {110}event UAVSigned(uav_9,ctr_3,h(w));
+    {111}out(c, (w,ctr_3,sign((uav_9,ctr_3,h(w)),skd)))
+) | (
+    {112}!
+    {113}in(c, (uav_10: bitstring,ctr_4: bitstring,w_1: bitstring,th: bitstring,bgv_1: bitstring,ph: bitstring));
+    {118}get ledger(=uav_10,=ctr_4,hw_3: bitstring,mid_6: bitstring,cid_7: bitstring,hp_3: bitstring) in
+    {117}get cfgs(=cid_7,hbg_5: bitstring) in
+    {114}if ((h(w_1) = hw_3) && ((h(th) = mid_6) && ((h(bgv_1) = hbg_5) && ((h(ph) = hp_3) && (ph = explain(th,w_1,bgv_1,seedv1(cid_7,uav_10,ctr_4))))))) then
+    {115}event RapAccept(uav_10,ctr_4,hw_3,mid_6,cid_7,hp_3);
+    {116}event RapAcceptU(hw_3,mid_6,cid_7,hp_3)
+) | (
+    {119}!
+    {120}in(c, ms_3: bitstring);
+    {124}get dispatches(=ms_3,uav_11: bitstring,s1_3: bitstring,s2_3: bitstring) in
+    {123}get ledger(=uav_11,=s1_3,a1: bitstring,b1: bitstring,c1: bitstring,d1: bitstring) in
+    {122}get ledger(=uav_11,=s2_3,a2: bitstring,b2: bitstring,c2: bitstring,d2: bitstring) in
+    {121}event MissionComplete(ms_3,uav_11,s1_3,s2_3)
+)
+
+--  Process 1 (that is, process 0, with let moved downwards):
+{1}out(c, pk(sk2));
+{2}out(c, pk(sk3));
+{3}out(c, pk(skr));
+(
+    {4}let skp: skey = sk2 in
+    (
+        {5}!
+        {6}in(c, (=tRec,uav: bitstring,ctr: bitstring,hw: bitstring,mid: bitstring,cid: bitstring,hp: bitstring,sd: bitstring));
+        {13}get models(=mid) in
+        {12}get cfgs(=cid,hbg: bitstring) in
+        {11}get devices(=uav,pkd: pkey) in
+        (
+            {7}if (checksign(sd,pkd) = (uav,ctr,hw)) then
+            {8}out(c, sign((tRec,uav,ctr,hw,mid,cid,hp,sd,pkd),skp))
+        )
+        else
+            {9}if (sd = nosig) then
+            {10}out(c, sign((tRec,uav,ctr,hw,mid,cid,hp,sd,nodev),skp))
+    ) | (
+        {14}!
+        {15}in(c, (=tCfg,cid_1: bitstring,hbg_1: bitstring,cs: bitstring));
+        {16}if (checksign(cs,pk(skr)) = (tCfg,cid_1,hbg_1)) then
+        {17}out(c, sign((tCfg,cid_1,hbg_1),skp))
+    ) | (
+        {18}!
+        {19}in(c, (=tDev,uav_1: bitstring,pkd_1: pkey,cs_1: bitstring));
+        {20}if (checksign(cs_1,pk(skr)) = (tDev,uav_1,pkd_1)) then
+        {23}get devices(=uav_1,x: pkey) in
+            0
+        else
+            {22}get ledger(=uav_1,a: bitstring,b: bitstring,d: bitstring,e: bitstring,f: bitstring) in
+                0
+            else
+                {21}out(c, sign((tDev,uav_1,pkd_1),skp))
+    ) | (
+        {24}!
+        {25}in(c, (=tModel,mid_1: bitstring));
+        {26}out(c, sign((tModel,mid_1),skp))
+    ) | (
+        {27}!
+        {28}in(c, (=tDisp,ms: bitstring,uav_2: bitstring,s1: bitstring,s2: bitstring));
+        {30}get dispatches(=ms,u: bitstring,x1: bitstring,x2: bitstring) in
+            0
+        else
+            {29}out(c, sign((tDisp,ms,uav_2,s1,s2),skp))
+    )
+) | (
+    {31}let skp_1: skey = sk3 in
+    (
+        {32}!
+        {33}in(c, (=tRec,uav_3: bitstring,ctr_1: bitstring,hw_1: bitstring,mid_2: bitstring,cid_2: bitstring,hp_1: bitstring,sd_1: bitstring));
+        {40}get models(=mid_2) in
+        {39}get cfgs(=cid_2,hbg_2: bitstring) in
+        {38}get devices(=uav_3,pkd_2: pkey) in
+        (
+            {34}if (checksign(sd_1,pkd_2) = (uav_3,ctr_1,hw_1)) then
+            {35}out(c, sign((tRec,uav_3,ctr_1,hw_1,mid_2,cid_2,hp_1,sd_1,pkd_2),skp_1))
+        )
+        else
+            {36}if (sd_1 = nosig) then
+            {37}out(c, sign((tRec,uav_3,ctr_1,hw_1,mid_2,cid_2,hp_1,sd_1,nodev),skp_1))
+    ) | (
+        {41}!
+        {42}in(c, (=tCfg,cid_3: bitstring,hbg_3: bitstring,cs_2: bitstring));
+        {43}if (checksign(cs_2,pk(skr)) = (tCfg,cid_3,hbg_3)) then
+        {44}out(c, sign((tCfg,cid_3,hbg_3),skp_1))
+    ) | (
+        {45}!
+        {46}in(c, (=tDev,uav_4: bitstring,pkd_3: pkey,cs_3: bitstring));
+        {47}if (checksign(cs_3,pk(skr)) = (tDev,uav_4,pkd_3)) then
+        {50}get devices(=uav_4,x_1: pkey) in
+            0
+        else
+            {49}get ledger(=uav_4,a_1: bitstring,b_1: bitstring,d_1: bitstring,e_1: bitstring,f_1: bitstring) in
+                0
+            else
+                {48}out(c, sign((tDev,uav_4,pkd_3),skp_1))
+    ) | (
+        {51}!
+        {52}in(c, (=tModel,mid_3: bitstring));
+        {53}out(c, sign((tModel,mid_3),skp_1))
+    ) | (
+        {54}!
+        {55}in(c, (=tDisp,ms_1: bitstring,uav_5: bitstring,s1_1: bitstring,s2_1: bitstring));
+        {57}get dispatches(=ms_1,u_1: bitstring,x1_1: bitstring,x2_1: bitstring) in
+            0
+        else
+            {56}out(c, sign((tDisp,ms_1,uav_5,s1_1,s2_1),skp_1))
+    )
+) | (
+    {58}!
+    {59}in(c, (uav_6: bitstring,ctr_2: bitstring,hw_2: bitstring,mid_4: bitstring,cid_4: bitstring,hp_2: bitstring,sd_2: bitstring,rd: pkey,e_2: bitstring));
+    {60}let m: bitstring = (tRec,uav_6,ctr_2,hw_2,mid_4,cid_4,hp_2,sd_2,rd) in
+    {61}if (okby(e_2,pk(sk2),m) || okby(e_2,pk(sk3),m)) then
+    {70}get ledger(=uav_6,=ctr_2,a_2: bitstring,b_2: bitstring,d_2: bitstring,f_2: bitstring) in
+        0
+    else
+        {69}get devices(=uav_6,pkcur: pkey) in
+        (
+            {62}if (rd = pkcur) then
+            {63}event CommittedRec(uav_6,ctr_2,hw_2,mid_4,cid_4,hp_2);
+            {64}insert ledger(uav_6,ctr_2,hw_2,mid_4,cid_4,hp_2);
+            {65}event CommittedEnrolled(uav_6,ctr_2,hw_2)
+        )
+        else
+            {66}if (rd = nodev) then
+            {67}event CommittedRec(uav_6,ctr_2,hw_2,mid_4,cid_4,hp_2);
+            {68}insert ledger(uav_6,ctr_2,hw_2,mid_4,cid_4,hp_2)
+) | (
+    {71}!
+    {72}in(c, (cid_5: bitstring,hbg_4: bitstring,e_3: bitstring));
+    {73}let m_1: bitstring = (tCfg,cid_5,hbg_4) in
+    {74}if (okby(e_3,pk(sk2),m_1) || okby(e_3,pk(sk3),m_1)) then
+    {75}insert cfgs(cid_5,hbg_4)
+) | (
+    {76}!
+    {77}in(c, (uav_7: bitstring,pkd_4: pkey,e_4: bitstring));
+    {78}let m_2: bitstring = (tDev,uav_7,pkd_4) in
+    {79}if (okby(e_4,pk(sk2),m_2) || okby(e_4,pk(sk3),m_2)) then
+    {82}get devices(=uav_7,x_2: pkey) in
+        0
+    else
+        {81}get ledger(=uav_7,a_3: bitstring,b_3: bitstring,d_3: bitstring,f_3: bitstring,g: bitstring) in
+            0
+        else
+            {80}insert devices(uav_7,pkd_4)
+) | (
+    {83}!
+    {84}in(c, (mid_5: bitstring,e_5: bitstring));
+    {85}let m_3: bitstring = (tModel,mid_5) in
+    {86}if (okby(e_5,pk(sk2),m_3) || okby(e_5,pk(sk3),m_3)) then
+    {87}event ModelRegistered(mid_5);
+    {88}insert models(mid_5)
+) | (
+    {89}!
+    {90}in(c, (ms_2: bitstring,uav_8: bitstring,s1_2: bitstring,s2_2: bitstring,e_6: bitstring));
+    {91}let m_4: bitstring = (tDisp,ms_2,uav_8,s1_2,s2_2) in
+    {92}if (okby(e_6,pk(sk2),m_4) || okby(e_6,pk(sk3),m_4)) then
+    {95}get dispatches(=ms_2,u_2: bitstring,x1_2: bitstring,x2_2: bitstring) in
+        0
+    else
+        {93}event DispatchCommitted(ms_2,uav_8,s1_2,s2_2);
+        {94}insert dispatches(ms_2,uav_8,s1_2,s2_2)
+) | (
+    {96}!
+    {97}new bgv: bitstring;
+    {98}new cfgbody: bitstring;
+    {99}let cid_6: bitstring = h((cfgbody,h(bgv))) in
+    {100}event CfgApproved(cid_6);
+    {101}out(c, (bgv,cfgbody,sign((tCfg,cid_6,h(bgv)),skr)))
+) | (
+    {102}!
+    {103}new uav_9: bitstring;
+    {104}new skd: skey;
+    {105}event Enrolled(uav_9,pk(skd));
+    {106}out(c, (uav_9,pk(skd),sign((tDev,uav_9,pk(skd)),skr)));
+    {107}!
+    {108}new w: bitstring;
+    {109}new ctr_3: bitstring;
+    {110}event UAVSigned(uav_9,ctr_3,h(w));
+    {111}out(c, (w,ctr_3,sign((uav_9,ctr_3,h(w)),skd)))
+) | (
+    {112}!
+    {113}in(c, (uav_10: bitstring,ctr_4: bitstring,w_1: bitstring,th: bitstring,bgv_1: bitstring,ph: bitstring));
+    {118}get ledger(=uav_10,=ctr_4,hw_3: bitstring,mid_6: bitstring,cid_7: bitstring,hp_3: bitstring) in
+    {117}get cfgs(=cid_7,hbg_5: bitstring) in
+    {114}if ((h(w_1) = hw_3) && ((h(th) = mid_6) && ((h(bgv_1) = hbg_5) && ((h(ph) = hp_3) && (ph = explain(th,w_1,bgv_1,seedv1(cid_7,uav_10,ctr_4))))))) then
+    {115}event RapAccept(uav_10,ctr_4,hw_3,mid_6,cid_7,hp_3);
+    {116}event RapAcceptU(hw_3,mid_6,cid_7,hp_3)
+) | (
+    {119}!
+    {120}in(c, ms_3: bitstring);
+    {124}get dispatches(=ms_3,uav_11: bitstring,s1_3: bitstring,s2_3: bitstring) in
+    {123}get ledger(=uav_11,=s1_3,a1: bitstring,b1: bitstring,c1: bitstring,d1: bitstring) in
+    {122}get ledger(=uav_11,=s2_3,a2: bitstring,b2: bitstring,c2: bitstring,d2: bitstring) in
+    {121}event MissionComplete(ms_3,uav_11,s1_3,s2_3)
+)
+
+-- Query event(CommittedRec(uav_12,ctr_5,hw_4,mid_7,cid_8,hp_4)) ==> event(ModelRegistered(mid_7)) && event(CfgApproved(cid_8)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 157 rules (57 with conclusion selected). Queue: 6 rules.
+Starting query event(CommittedRec(uav_12,ctr_5,hw_4,mid_7,cid_8,hp_4)) ==> event(ModelRegistered(mid_7)) && event(CfgApproved(cid_8))
+goal reachable: b-event(ModelRegistered(mid_7)) && attacker(uav_12) && attacker(ctr_5) && attacker(hw_4) && attacker(mid_7) && b-event(CfgApproved(h((cfgbody_1,h(bgv_2))))) && attacker(hp_4) -> event(CommittedRec(uav_12,ctr_5,hw_4,mid_7,h((cfgbody_1,h(bgv_2))),hp_4))
+Abbreviations:
+cfgbody_1 = cfgbody[!1 = @sid]
+bgv_2 = bgv[!1 = @sid]
+RESULT event(CommittedRec(uav_12,ctr_5,hw_4,mid_7,cid_8,hp_4)) ==> event(ModelRegistered(mid_7)) && event(CfgApproved(cid_8)) is true.
+-- Query event(CommittedEnrolled(uav_12,ctr_5,hw_4)) ==> event(UAVSigned(uav_12,ctr_5,hw_4)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 141 rules (56 with conclusion selected). Queue: 8 rules.
+Starting query event(CommittedEnrolled(uav_12,ctr_5,hw_4)) ==> event(UAVSigned(uav_12,ctr_5,hw_4))
+goal reachable: b-event(UAVSigned(uav_12,ctr_5,h(w_2))) -> event(CommittedEnrolled(uav_12,ctr_5,h(w_2)))
+Abbreviations:
+uav_12 = uav_9[!1 = @sid]
+ctr_5 = ctr_3[!2 = @sid_1,!1 = @sid]
+w_2 = w[!2 = @sid_1,!1 = @sid]
+RESULT event(CommittedEnrolled(uav_12,ctr_5,hw_4)) ==> event(UAVSigned(uav_12,ctr_5,hw_4)) is true.
+-- Query event(RapAccept(uav_12,ctr_5,hw_4,mid_7,cid_8,hp_4)) ==> event(CommittedRec(uav_12,ctr_5,hw_4,mid_7,cid_8,hp_4)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 136 rules (57 with conclusion selected). Queue: 3 rules.
+Starting query event(RapAccept(uav_12,ctr_5,hw_4,mid_7,cid_8,hp_4)) ==> event(CommittedRec(uav_12,ctr_5,hw_4,mid_7,cid_8,hp_4))
+goal reachable: b-event(CommittedRec(uav_12,ctr_5,h(w_2),h(th_1),h((cfgbody_1,h(bgv_2))),h(explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_12,ctr_5))))) && attacker(th_1) && attacker(w_2) && attacker(uav_12) && attacker(ctr_5) -> event(RapAccept(uav_12,ctr_5,h(w_2),h(th_1),h((cfgbody_1,h(bgv_2))),h(explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_12,ctr_5)))))
+Abbreviations:
+cfgbody_1 = cfgbody[!1 = @sid]
+bgv_2 = bgv[!1 = @sid]
+RESULT event(RapAccept(uav_12,ctr_5,hw_4,mid_7,cid_8,hp_4)) ==> event(CommittedRec(uav_12,ctr_5,hw_4,mid_7,cid_8,hp_4)) is true.
+-- Query event(RapAcceptU(hw_4,mid_7,cid_8,hp1)) && event(RapAcceptU(hw_4,mid_7,cid_8,hp2)) ==> hp1 = hp2 in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 136 rules (57 with conclusion selected). Queue: 3 rules.
+Starting query event(RapAcceptU(hw_4,mid_7,cid_8,hp1)) && event(RapAcceptU(hw_4,mid_7,cid_8,hp2)) ==> hp1 = hp2
+goal reachable: attacker(uav_12) && attacker(ctr_5) && attacker(th_1) && attacker(w_2) && attacker(uav_13) && attacker(ctr_6) -> event(RapAcceptU(h(w_2),h(th_1),h((cfgbody_1,h(bgv_2))),h(explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_12,ctr_5))))) && event(RapAcceptU(h(w_2),h(th_1),h((cfgbody_1,h(bgv_2))),h(explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_13,ctr_6)))))
+Abbreviations:
+cfgbody_1 = cfgbody[!1 = @sid]
+bgv_2 = bgv[!1 = @sid]
+
+Derivation:
+Abbreviations:
+cfgbody_1 = cfgbody[!1 = @sid]
+bgv_2 = bgv[!1 = @sid]
+
+1. We assume as hypothesis that
+attacker(ctr_5).
+
+2. We assume as hypothesis that
+attacker(uav_12).
+
+3. The message (bgv_2,cfgbody_1,sign((tCfg,h((cfgbody_1,h(bgv_2))),h(bgv_2)),skr[])) may be sent to the attacker at output {101}.
+attacker((bgv_2,cfgbody_1,sign((tCfg,h((cfgbody_1,h(bgv_2))),h(bgv_2)),skr[]))).
+
+4. By 3, the attacker may know (bgv_2,cfgbody_1,sign((tCfg,h((cfgbody_1,h(bgv_2))),h(bgv_2)),skr[])).
+Using the function 1-proj-3-tuple the attacker may obtain bgv_2.
+attacker(bgv_2).
+
+5. By 4, the attacker may know bgv_2.
+Using the function h the attacker may obtain h(bgv_2).
+attacker(h(bgv_2)).
+
+6. By 3, the attacker may know (bgv_2,cfgbody_1,sign((tCfg,h((cfgbody_1,h(bgv_2))),h(bgv_2)),skr[])).
+Using the function 2-proj-3-tuple the attacker may obtain cfgbody_1.
+attacker(cfgbody_1).
+
+7. By 6, the attacker may know cfgbody_1.
+By 5, the attacker may know h(bgv_2).
+Using the function 2-tuple the attacker may obtain (cfgbody_1,h(bgv_2)).
+attacker((cfgbody_1,h(bgv_2))).
+
+8. By 7, the attacker may know (cfgbody_1,h(bgv_2)).
+Using the function h the attacker may obtain h((cfgbody_1,h(bgv_2))).
+attacker(h((cfgbody_1,h(bgv_2)))).
+
+9. By 8, the attacker may know h((cfgbody_1,h(bgv_2))).
+By 2, the attacker may know uav_12.
+By 1, the attacker may know ctr_5.
+Using the function seedv1 the attacker may obtain seedv1(h((cfgbody_1,h(bgv_2))),uav_12,ctr_5).
+attacker(seedv1(h((cfgbody_1,h(bgv_2))),uav_12,ctr_5)).
+
+10. We assume as hypothesis that
+attacker(w_2).
+
+11. We assume as hypothesis that
+attacker(th_1).
+
+12. By 11, the attacker may know th_1.
+By 10, the attacker may know w_2.
+By 4, the attacker may know bgv_2.
+By 9, the attacker may know seedv1(h((cfgbody_1,h(bgv_2))),uav_12,ctr_5).
+Using the function explain the attacker may obtain explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_12,ctr_5)).
+attacker(explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_12,ctr_5))).
+
+13. By 2, the attacker may know uav_12.
+By 1, the attacker may know ctr_5.
+By 10, the attacker may know w_2.
+By 11, the attacker may know th_1.
+By 4, the attacker may know bgv_2.
+By 12, the attacker may know explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_12,ctr_5)).
+Using the function 6-tuple the attacker may obtain (uav_12,ctr_5,w_2,th_1,bgv_2,explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_12,ctr_5))).
+attacker((uav_12,ctr_5,w_2,th_1,bgv_2,explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_12,ctr_5)))).
+
+14. Using the function nosig the attacker may obtain nosig.
+attacker(nosig).
+
+15. By 12, the attacker may know explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_12,ctr_5)).
+Using the function h the attacker may obtain h(explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_12,ctr_5))).
+attacker(h(explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_12,ctr_5)))).
+
+16. By 11, the attacker may know th_1.
+Using the function h the attacker may obtain h(th_1).
+attacker(h(th_1)).
+
+17. By 10, the attacker may know w_2.
+Using the function h the attacker may obtain h(w_2).
+attacker(h(w_2)).
+
+18. Using the function tRec the attacker may obtain tRec.
+attacker(tRec).
+
+19. By 18, the attacker may know tRec.
+By 2, the attacker may know uav_12.
+By 1, the attacker may know ctr_5.
+By 17, the attacker may know h(w_2).
+By 16, the attacker may know h(th_1).
+By 8, the attacker may know h((cfgbody_1,h(bgv_2))).
+By 15, the attacker may know h(explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_12,ctr_5))).
+By 14, the attacker may know nosig.
+Using the function 8-tuple the attacker may obtain (tRec,uav_12,ctr_5,h(w_2),h(th_1),h((cfgbody_1,h(bgv_2))),h(explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_12,ctr_5))),nosig).
+attacker((tRec,uav_12,ctr_5,h(w_2),h(th_1),h((cfgbody_1,h(bgv_2))),h(explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_12,ctr_5))),nosig)).
+
+20. Using the function tModel the attacker may obtain tModel.
+attacker(tModel).
+
+21. By 20, the attacker may know tModel.
+By 16, the attacker may know h(th_1).
+Using the function 2-tuple the attacker may obtain (tModel,h(th_1)).
+attacker((tModel,h(th_1))).
+
+22. The message (tModel,h(th_1)) that the attacker may have by 21 may be received at input {52}.
+So the message sign((tModel,h(th_1)),sk3[]) may be sent to the attacker at output {53}.
+attacker(sign((tModel,h(th_1)),sk3[])).
+
+23. By 16, the attacker may know h(th_1).
+By 22, the attacker may know sign((tModel,h(th_1)),sk3[]).
+Using the function 2-tuple the attacker may obtain (h(th_1),sign((tModel,h(th_1)),sk3[])).
+attacker((h(th_1),sign((tModel,h(th_1)),sk3[]))).
+
+24. The message (h(th_1),sign((tModel,h(th_1)),sk3[])) that the attacker may have by 23 may be received at input {84}.
+So the entry models(h(th_1)) may be inserted in a table at insert {88}.
+table(models(h(th_1))).
+
+25. By 3, the attacker may know (bgv_2,cfgbody_1,sign((tCfg,h((cfgbody_1,h(bgv_2))),h(bgv_2)),skr[])).
+Using the function 3-proj-3-tuple the attacker may obtain sign((tCfg,h((cfgbody_1,h(bgv_2))),h(bgv_2)),skr[]).
+attacker(sign((tCfg,h((cfgbody_1,h(bgv_2))),h(bgv_2)),skr[])).
+
+26. Using the function tCfg the attacker may obtain tCfg.
+attacker(tCfg).
+
+27. By 26, the attacker may know tCfg.
+By 8, the attacker may know h((cfgbody_1,h(bgv_2))).
+By 5, the attacker may know h(bgv_2).
+By 25, the attacker may know sign((tCfg,h((cfgbody_1,h(bgv_2))),h(bgv_2)),skr[]).
+Using the function 4-tuple the attacker may obtain (tCfg,h((cfgbody_1,h(bgv_2))),h(bgv_2),sign((tCfg,h((cfgbody_1,h(bgv_2))),h(bgv_2)),skr[])).
+attacker((tCfg,h((cfgbody_1,h(bgv_2))),h(bgv_2),sign((tCfg,h((cfgbody_1,h(bgv_2))),h(bgv_2)),skr[]))).
+
+28. The message (tCfg,h((cfgbody_1,h(bgv_2))),h(bgv_2),sign((tCfg,h((cfgbody_1,h(bgv_2))),h(bgv_2)),skr[])) that the attacker may have by 27 may be received at input {42}.
+So the message sign((tCfg,h((cfgbody_1,h(bgv_2))),h(bgv_2)),sk3[]) may be sent to the attacker at output {44}.
+attacker(sign((tCfg,h((cfgbody_1,h(bgv_2))),h(bgv_2)),sk3[])).
+
+29. By 8, the attacker may know h((cfgbody_1,h(bgv_2))).
+By 5, the attacker may know h(bgv_2).
+By 28, the attacker may know sign((tCfg,h((cfgbody_1,h(bgv_2))),h(bgv_2)),sk3[]).
+Using the function 3-tuple the attacker may obtain (h((cfgbody_1,h(bgv_2))),h(bgv_2),sign((tCfg,h((cfgbody_1,h(bgv_2))),h(bgv_2)),sk3[])).
+attacker((h((cfgbody_1,h(bgv_2))),h(bgv_2),sign((tCfg,h((cfgbody_1,h(bgv_2))),h(bgv_2)),sk3[]))).
+
+30. The message (h((cfgbody_1,h(bgv_2))),h(bgv_2),sign((tCfg,h((cfgbody_1,h(bgv_2))),h(bgv_2)),sk3[])) that the attacker may have by 29 may be received at input {72}.
+So the entry cfgs(h((cfgbody_1,h(bgv_2))),h(bgv_2)) may be inserted in a table at insert {75}.
+table(cfgs(h((cfgbody_1,h(bgv_2))),h(bgv_2))).
+
+31. The message (tRec,uav_12,ctr_5,h(w_2),h(th_1),h((cfgbody_1,h(bgv_2))),h(explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_12,ctr_5))),nosig) that the attacker may have by 19 may be received at input {33}.
+The entry models(h(th_1)) that may be in a table by 24 may be read at get {40}.
+The entry cfgs(h((cfgbody_1,h(bgv_2))),h(bgv_2)) that may be in a table by 30 may be read at get {39}.
+So the message sign((tRec,uav_12,ctr_5,h(w_2),h(th_1),h((cfgbody_1,h(bgv_2))),h(explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_12,ctr_5))),nosig,nodev),sk3[]) may be sent to the attacker at output {37}.
+attacker(sign((tRec,uav_12,ctr_5,h(w_2),h(th_1),h((cfgbody_1,h(bgv_2))),h(explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_12,ctr_5))),nosig,nodev),sk3[])).
+
+32. Using the function nodev the attacker may obtain nodev.
+attacker(nodev).
+
+33. By 2, the attacker may know uav_12.
+By 1, the attacker may know ctr_5.
+By 17, the attacker may know h(w_2).
+By 16, the attacker may know h(th_1).
+By 8, the attacker may know h((cfgbody_1,h(bgv_2))).
+By 15, the attacker may know h(explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_12,ctr_5))).
+By 14, the attacker may know nosig.
+By 32, the attacker may know nodev.
+By 31, the attacker may know sign((tRec,uav_12,ctr_5,h(w_2),h(th_1),h((cfgbody_1,h(bgv_2))),h(explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_12,ctr_5))),nosig,nodev),sk3[]).
+Using the function 9-tuple the attacker may obtain (uav_12,ctr_5,h(w_2),h(th_1),h((cfgbody_1,h(bgv_2))),h(explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_12,ctr_5))),nosig,nodev,sign((tRec,uav_12,ctr_5,h(w_2),h(th_1),h((cfgbody_1,h(bgv_2))),h(explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_12,ctr_5))),nosig,nodev),sk3[])).
+attacker((uav_12,ctr_5,h(w_2),h(th_1),h((cfgbody_1,h(bgv_2))),h(explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_12,ctr_5))),nosig,nodev,sign((tRec,uav_12,ctr_5,h(w_2),h(th_1),h((cfgbody_1,h(bgv_2))),h(explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_12,ctr_5))),nosig,nodev),sk3[]))).
+
+34. The message (uav_12,ctr_5,h(w_2),h(th_1),h((cfgbody_1,h(bgv_2))),h(explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_12,ctr_5))),nosig,nodev,sign((tRec,uav_12,ctr_5,h(w_2),h(th_1),h((cfgbody_1,h(bgv_2))),h(explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_12,ctr_5))),nosig,nodev),sk3[])) that the attacker may have by 33 may be received at input {59}.
+So the entry ledger(uav_12,ctr_5,h(w_2),h(th_1),h((cfgbody_1,h(bgv_2))),h(explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_12,ctr_5)))) may be inserted in a table at insert {68}.
+table(ledger(uav_12,ctr_5,h(w_2),h(th_1),h((cfgbody_1,h(bgv_2))),h(explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_12,ctr_5))))).
+
+35. The message (h((cfgbody_1,h(bgv_2))),h(bgv_2),sign((tCfg,h((cfgbody_1,h(bgv_2))),h(bgv_2)),sk3[])) that the attacker may have by 29 may be received at input {72}.
+So the entry cfgs(h((cfgbody_1,h(bgv_2))),h(bgv_2)) may be inserted in a table at insert {75}.
+table(cfgs(h((cfgbody_1,h(bgv_2))),h(bgv_2))).
+
+36. The message (uav_12,ctr_5,w_2,th_1,bgv_2,explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_12,ctr_5))) that the attacker may have by 13 may be received at input {113}.
+The entry ledger(uav_12,ctr_5,h(w_2),h(th_1),h((cfgbody_1,h(bgv_2))),h(explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_12,ctr_5)))) that may be in a table by 34 may be read at get {118}.
+The entry cfgs(h((cfgbody_1,h(bgv_2))),h(bgv_2)) that may be in a table by 35 may be read at get {117}.
+So event RapAcceptU(h(w_2),h(th_1),h((cfgbody_1,h(bgv_2))),h(explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_12,ctr_5)))) may be executed at {116}.
+event(RapAcceptU(h(w_2),h(th_1),h((cfgbody_1,h(bgv_2))),h(explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_12,ctr_5))))).
+
+37. We assume as hypothesis that
+attacker(ctr_6).
+
+38. We assume as hypothesis that
+attacker(uav_13).
+
+39. By 8, the attacker may know h((cfgbody_1,h(bgv_2))).
+By 38, the attacker may know uav_13.
+By 37, the attacker may know ctr_6.
+Using the function seedv1 the attacker may obtain seedv1(h((cfgbody_1,h(bgv_2))),uav_13,ctr_6).
+attacker(seedv1(h((cfgbody_1,h(bgv_2))),uav_13,ctr_6)).
+
+40. By 11, the attacker may know th_1.
+By 10, the attacker may know w_2.
+By 4, the attacker may know bgv_2.
+By 39, the attacker may know seedv1(h((cfgbody_1,h(bgv_2))),uav_13,ctr_6).
+Using the function explain the attacker may obtain explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_13,ctr_6)).
+attacker(explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_13,ctr_6))).
+
+41. By 38, the attacker may know uav_13.
+By 37, the attacker may know ctr_6.
+By 10, the attacker may know w_2.
+By 11, the attacker may know th_1.
+By 4, the attacker may know bgv_2.
+By 40, the attacker may know explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_13,ctr_6)).
+Using the function 6-tuple the attacker may obtain (uav_13,ctr_6,w_2,th_1,bgv_2,explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_13,ctr_6))).
+attacker((uav_13,ctr_6,w_2,th_1,bgv_2,explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_13,ctr_6)))).
+
+42. By 40, the attacker may know explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_13,ctr_6)).
+Using the function h the attacker may obtain h(explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_13,ctr_6))).
+attacker(h(explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_13,ctr_6)))).
+
+43. By 18, the attacker may know tRec.
+By 38, the attacker may know uav_13.
+By 37, the attacker may know ctr_6.
+By 17, the attacker may know h(w_2).
+By 16, the attacker may know h(th_1).
+By 8, the attacker may know h((cfgbody_1,h(bgv_2))).
+By 42, the attacker may know h(explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_13,ctr_6))).
+By 14, the attacker may know nosig.
+Using the function 8-tuple the attacker may obtain (tRec,uav_13,ctr_6,h(w_2),h(th_1),h((cfgbody_1,h(bgv_2))),h(explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_13,ctr_6))),nosig).
+attacker((tRec,uav_13,ctr_6,h(w_2),h(th_1),h((cfgbody_1,h(bgv_2))),h(explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_13,ctr_6))),nosig)).
+
+44. The message (h(th_1),sign((tModel,h(th_1)),sk3[])) that the attacker may have by 23 may be received at input {84}.
+So the entry models(h(th_1)) may be inserted in a table at insert {88}.
+table(models(h(th_1))).
+
+45. The message (h((cfgbody_1,h(bgv_2))),h(bgv_2),sign((tCfg,h((cfgbody_1,h(bgv_2))),h(bgv_2)),sk3[])) that the attacker may have by 29 may be received at input {72}.
+So the entry cfgs(h((cfgbody_1,h(bgv_2))),h(bgv_2)) may be inserted in a table at insert {75}.
+table(cfgs(h((cfgbody_1,h(bgv_2))),h(bgv_2))).
+
+46. The message (tRec,uav_13,ctr_6,h(w_2),h(th_1),h((cfgbody_1,h(bgv_2))),h(explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_13,ctr_6))),nosig) that the attacker may have by 43 may be received at input {33}.
+The entry models(h(th_1)) that may be in a table by 44 may be read at get {40}.
+The entry cfgs(h((cfgbody_1,h(bgv_2))),h(bgv_2)) that may be in a table by 45 may be read at get {39}.
+So the message sign((tRec,uav_13,ctr_6,h(w_2),h(th_1),h((cfgbody_1,h(bgv_2))),h(explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_13,ctr_6))),nosig,nodev),sk3[]) may be sent to the attacker at output {37}.
+attacker(sign((tRec,uav_13,ctr_6,h(w_2),h(th_1),h((cfgbody_1,h(bgv_2))),h(explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_13,ctr_6))),nosig,nodev),sk3[])).
+
+47. By 38, the attacker may know uav_13.
+By 37, the attacker may know ctr_6.
+By 17, the attacker may know h(w_2).
+By 16, the attacker may know h(th_1).
+By 8, the attacker may know h((cfgbody_1,h(bgv_2))).
+By 42, the attacker may know h(explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_13,ctr_6))).
+By 14, the attacker may know nosig.
+By 32, the attacker may know nodev.
+By 46, the attacker may know sign((tRec,uav_13,ctr_6,h(w_2),h(th_1),h((cfgbody_1,h(bgv_2))),h(explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_13,ctr_6))),nosig,nodev),sk3[]).
+Using the function 9-tuple the attacker may obtain (uav_13,ctr_6,h(w_2),h(th_1),h((cfgbody_1,h(bgv_2))),h(explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_13,ctr_6))),nosig,nodev,sign((tRec,uav_13,ctr_6,h(w_2),h(th_1),h((cfgbody_1,h(bgv_2))),h(explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_13,ctr_6))),nosig,nodev),sk3[])).
+attacker((uav_13,ctr_6,h(w_2),h(th_1),h((cfgbody_1,h(bgv_2))),h(explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_13,ctr_6))),nosig,nodev,sign((tRec,uav_13,ctr_6,h(w_2),h(th_1),h((cfgbody_1,h(bgv_2))),h(explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_13,ctr_6))),nosig,nodev),sk3[]))).
+
+48. The message (uav_13,ctr_6,h(w_2),h(th_1),h((cfgbody_1,h(bgv_2))),h(explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_13,ctr_6))),nosig,nodev,sign((tRec,uav_13,ctr_6,h(w_2),h(th_1),h((cfgbody_1,h(bgv_2))),h(explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_13,ctr_6))),nosig,nodev),sk3[])) that the attacker may have by 47 may be received at input {59}.
+So the entry ledger(uav_13,ctr_6,h(w_2),h(th_1),h((cfgbody_1,h(bgv_2))),h(explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_13,ctr_6)))) may be inserted in a table at insert {68}.
+table(ledger(uav_13,ctr_6,h(w_2),h(th_1),h((cfgbody_1,h(bgv_2))),h(explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_13,ctr_6))))).
+
+49. The message (h((cfgbody_1,h(bgv_2))),h(bgv_2),sign((tCfg,h((cfgbody_1,h(bgv_2))),h(bgv_2)),sk3[])) that the attacker may have by 29 may be received at input {72}.
+So the entry cfgs(h((cfgbody_1,h(bgv_2))),h(bgv_2)) may be inserted in a table at insert {75}.
+table(cfgs(h((cfgbody_1,h(bgv_2))),h(bgv_2))).
+
+50. The message (uav_13,ctr_6,w_2,th_1,bgv_2,explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_13,ctr_6))) that the attacker may have by 41 may be received at input {113}.
+The entry ledger(uav_13,ctr_6,h(w_2),h(th_1),h((cfgbody_1,h(bgv_2))),h(explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_13,ctr_6)))) that may be in a table by 48 may be read at get {118}.
+The entry cfgs(h((cfgbody_1,h(bgv_2))),h(bgv_2)) that may be in a table by 49 may be read at get {117}.
+So event RapAcceptU(h(w_2),h(th_1),h((cfgbody_1,h(bgv_2))),h(explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_13,ctr_6)))) may be executed at {116}.
+event(RapAcceptU(h(w_2),h(th_1),h((cfgbody_1,h(bgv_2))),h(explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_13,ctr_6))))).
+
+51. By 50, event(RapAcceptU(h(w_2),h(th_1),h((cfgbody_1,h(bgv_2))),h(explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_13,ctr_6))))).
+By 36, event(RapAcceptU(h(w_2),h(th_1),h((cfgbody_1,h(bgv_2))),h(explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_12,ctr_5))))).
+The goals are reached, combined in the following fact:
+event(RapAcceptU(h(w_2),h(th_1),h((cfgbody_1,h(bgv_2))),h(explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_13,ctr_6))))) && event(RapAcceptU(h(w_2),h(th_1),h((cfgbody_1,h(bgv_2))),h(explain(th_1,w_2,bgv_2,seedv1(h((cfgbody_1,h(bgv_2))),uav_12,ctr_5))))).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+out(c, ~M) with ~M = pk(sk2) at {1}
+
+out(c, ~M_1) with ~M_1 = pk(sk3) at {2}
+
+out(c, ~M_2) with ~M_2 = pk(skr) at {3}
+
+new bgv: bitstring creating bgv_3 at {97} in copy a_4
+
+new cfgbody: bitstring creating cfgbody_2 at {98} in copy a_4
+
+event CfgApproved(h((cfgbody_2,h(bgv_3)))) at {100} in copy a_4
+
+out(c, (~M_3,~M_4,~M_5)) with ~M_3 = bgv_3, ~M_4 = cfgbody_2, ~M_5 = sign((tCfg,h((cfgbody_2,h(bgv_3))),h(bgv_3)),skr) at {101} in copy a_4
+
+in(c, (tRec,a_5,a_6,h(a_7),h(a_8),h((~M_4,h(~M_3))),h(explain(a_8,a_7,~M_3,seedv1(h((~M_4,h(~M_3))),a_5,a_6))),nosig)) with h((~M_4,h(~M_3))) = h((cfgbody_2,h(bgv_3))), h(explain(a_8,a_7,~M_3,seedv1(h((~M_4,h(~M_3))),a_5,a_6))) = h(explain(a_8,a_7,bgv_3,seedv1(h((cfgbody_2,h(bgv_3))),a_5,a_6))) at {33} in copy a_9
+
+in(c, (tRec,a_10,a_11,h(a_7),h(a_8),h((~M_4,h(~M_3))),h(explain(a_8,a_7,~M_3,seedv1(h((~M_4,h(~M_3))),a_10,a_11))),nosig)) with h((~M_4,h(~M_3))) = h((cfgbody_2,h(bgv_3))), h(explain(a_8,a_7,~M_3,seedv1(h((~M_4,h(~M_3))),a_10,a_11))) = h(explain(a_8,a_7,bgv_3,seedv1(h((cfgbody_2,h(bgv_3))),a_10,a_11))) at {33} in copy a_12
+
+in(c, (tCfg,h((~M_4,h(~M_3))),h(~M_3),~M_5)) with h((~M_4,h(~M_3))) = h((cfgbody_2,h(bgv_3))), h(~M_3) = h(bgv_3), ~M_5 = sign((tCfg,h((cfgbody_2,h(bgv_3))),h(bgv_3)),skr) at {42} in copy a_13
+
+out(c, ~M_6) with ~M_6 = sign((tCfg,h((cfgbody_2,h(bgv_3))),h(bgv_3)),sk3) at {44} in copy a_13
+
+in(c, (tModel,h(a_8))) at {52} in copy a_14
+
+out(c, ~M_7) with ~M_7 = sign((tModel,h(a_8)),sk3) at {53} in copy a_14
+
+in(c, (h((~M_4,h(~M_3))),h(~M_3),~M_6)) with h((~M_4,h(~M_3))) = h((cfgbody_2,h(bgv_3))), h(~M_3) = h(bgv_3), ~M_6 = sign((tCfg,h((cfgbody_2,h(bgv_3))),h(bgv_3)),sk3) at {72} in copy a_15
+
+insert cfgs(h((cfgbody_2,h(bgv_3))),h(bgv_3)) at {75} in copy a_15
+
+in(c, (h((~M_4,h(~M_3))),h(~M_3),~M_6)) with h((~M_4,h(~M_3))) = h((cfgbody_2,h(bgv_3))), h(~M_3) = h(bgv_3), ~M_6 = sign((tCfg,h((cfgbody_2,h(bgv_3))),h(bgv_3)),sk3) at {72} in copy a_16
+
+insert cfgs(h((cfgbody_2,h(bgv_3))),h(bgv_3)) at {75} in copy a_16
+
+in(c, (h((~M_4,h(~M_3))),h(~M_3),~M_6)) with h((~M_4,h(~M_3))) = h((cfgbody_2,h(bgv_3))), h(~M_3) = h(bgv_3), ~M_6 = sign((tCfg,h((cfgbody_2,h(bgv_3))),h(bgv_3)),sk3) at {72} in copy a_17
+
+insert cfgs(h((cfgbody_2,h(bgv_3))),h(bgv_3)) at {75} in copy a_17
+
+in(c, (h((~M_4,h(~M_3))),h(~M_3),~M_6)) with h((~M_4,h(~M_3))) = h((cfgbody_2,h(bgv_3))), h(~M_3) = h(bgv_3), ~M_6 = sign((tCfg,h((cfgbody_2,h(bgv_3))),h(bgv_3)),sk3) at {72} in copy a_18
+
+insert cfgs(h((cfgbody_2,h(bgv_3))),h(bgv_3)) at {75} in copy a_18
+
+in(c, (h(a_8),~M_7)) with ~M_7 = sign((tModel,h(a_8)),sk3) at {84} in copy a_19
+
+event ModelRegistered(h(a_8)) at {87} in copy a_19
+
+insert models(h(a_8)) at {88} in copy a_19
+
+get models(h(a_8)) at {40} in copy a_9
+
+get cfgs(h((cfgbody_2,h(bgv_3))),h(bgv_3)) at {39} in copy a_9
+
+get devices(=a_5,pkd_2: pkey): else branch taken at {38} in copy a_9
+
+out(c, ~M_8) with ~M_8 = sign((tRec,a_5,a_6,h(a_7),h(a_8),h((cfgbody_2,h(bgv_3))),h(explain(a_8,a_7,bgv_3,seedv1(h((cfgbody_2,h(bgv_3))),a_5,a_6))),nosig,nodev),sk3) at {37} in copy a_9
+
+get models(h(a_8)) at {40} in copy a_12
+
+get cfgs(h((cfgbody_2,h(bgv_3))),h(bgv_3)) at {39} in copy a_12
+
+get devices(=a_10,pkd_2: pkey): else branch taken at {38} in copy a_12
+
+out(c, ~M_9) with ~M_9 = sign((tRec,a_10,a_11,h(a_7),h(a_8),h((cfgbody_2,h(bgv_3))),h(explain(a_8,a_7,bgv_3,seedv1(h((cfgbody_2,h(bgv_3))),a_10,a_11))),nosig,nodev),sk3) at {37} in copy a_12
+
+in(c, (a_5,a_6,h(a_7),h(a_8),h((~M_4,h(~M_3))),h(explain(a_8,a_7,~M_3,seedv1(h((~M_4,h(~M_3))),a_5,a_6))),nosig,nodev,~M_8)) with h((~M_4,h(~M_3))) = h((cfgbody_2,h(bgv_3))), h(explain(a_8,a_7,~M_3,seedv1(h((~M_4,h(~M_3))),a_5,a_6))) = h(explain(a_8,a_7,bgv_3,seedv1(h((cfgbody_2,h(bgv_3))),a_5,a_6))), ~M_8 = sign((tRec,a_5,a_6,h(a_7),h(a_8),h((cfgbody_2,h(bgv_3))),h(explain(a_8,a_7,bgv_3,seedv1(h((cfgbody_2,h(bgv_3))),a_5,a_6))),nosig,nodev),sk3) at {59} in copy a_20
+
+get ledger(=a_5,=a_6,a_2: bitstring,b_2: bitstring,d_2: bitstring,f_2: bitstring): else branch taken at {70} in copy a_20
+
+get devices(=a_5,pkcur: pkey): else branch taken at {69} in copy a_20
+
+event CommittedRec(a_5,a_6,h(a_7),h(a_8),h((cfgbody_2,h(bgv_3))),h(explain(a_8,a_7,bgv_3,seedv1(h((cfgbody_2,h(bgv_3))),a_5,a_6)))) at {67} in copy a_20
+
+insert ledger(a_5,a_6,h(a_7),h(a_8),h((cfgbody_2,h(bgv_3))),h(explain(a_8,a_7,bgv_3,seedv1(h((cfgbody_2,h(bgv_3))),a_5,a_6)))) at {68} in copy a_20
+
+in(c, (a_10,a_11,h(a_7),h(a_8),h((~M_4,h(~M_3))),h(explain(a_8,a_7,~M_3,seedv1(h((~M_4,h(~M_3))),a_10,a_11))),nosig,nodev,~M_9)) with h((~M_4,h(~M_3))) = h((cfgbody_2,h(bgv_3))), h(explain(a_8,a_7,~M_3,seedv1(h((~M_4,h(~M_3))),a_10,a_11))) = h(explain(a_8,a_7,bgv_3,seedv1(h((cfgbody_2,h(bgv_3))),a_10,a_11))), ~M_9 = sign((tRec,a_10,a_11,h(a_7),h(a_8),h((cfgbody_2,h(bgv_3))),h(explain(a_8,a_7,bgv_3,seedv1(h((cfgbody_2,h(bgv_3))),a_10,a_11))),nosig,nodev),sk3) at {59} in copy a_21
+
+get ledger(=a_10,=a_11,a_2: bitstring,b_2: bitstring,d_2: bitstring,f_2: bitstring): else branch taken at {70} in copy a_21
+
+get devices(=a_10,pkcur: pkey): else branch taken at {69} in copy a_21
+
+event CommittedRec(a_10,a_11,h(a_7),h(a_8),h((cfgbody_2,h(bgv_3))),h(explain(a_8,a_7,bgv_3,seedv1(h((cfgbody_2,h(bgv_3))),a_10,a_11)))) at {67} in copy a_21
+
+insert ledger(a_10,a_11,h(a_7),h(a_8),h((cfgbody_2,h(bgv_3))),h(explain(a_8,a_7,bgv_3,seedv1(h((cfgbody_2,h(bgv_3))),a_10,a_11)))) at {68} in copy a_21
+
+in(c, (h(a_8),~M_7)) with ~M_7 = sign((tModel,h(a_8)),sk3) at {84} in copy a_22
+
+event ModelRegistered(h(a_8)) at {87} in copy a_22
+
+insert models(h(a_8)) at {88} in copy a_22
+
+in(c, (a_5,a_6,a_7,a_8,~M_3,explain(a_8,a_7,~M_3,seedv1(h((~M_4,h(~M_3))),a_5,a_6)))) with ~M_3 = bgv_3, explain(a_8,a_7,~M_3,seedv1(h((~M_4,h(~M_3))),a_5,a_6)) = explain(a_8,a_7,bgv_3,seedv1(h((cfgbody_2,h(bgv_3))),a_5,a_6)) at {113} in copy a_23
+
+get ledger(a_5,a_6,h(a_7),h(a_8),h((cfgbody_2,h(bgv_3))),h(explain(a_8,a_7,bgv_3,seedv1(h((cfgbody_2,h(bgv_3))),a_5,a_6)))) at {118} in copy a_23
+
+get cfgs(h((cfgbody_2,h(bgv_3))),h(bgv_3)) at {117} in copy a_23
+
+event RapAccept(a_5,a_6,h(a_7),h(a_8),h((cfgbody_2,h(bgv_3))),h(explain(a_8,a_7,bgv_3,seedv1(h((cfgbody_2,h(bgv_3))),a_5,a_6)))) at {115} in copy a_23
+
+event RapAcceptU(h(a_7),h(a_8),h((cfgbody_2,h(bgv_3))),h(explain(a_8,a_7,bgv_3,seedv1(h((cfgbody_2,h(bgv_3))),a_5,a_6)))) at {116} in copy a_23 (goal)
+
+in(c, (a_10,a_11,a_7,a_8,~M_3,explain(a_8,a_7,~M_3,seedv1(h((~M_4,h(~M_3))),a_10,a_11)))) with ~M_3 = bgv_3, explain(a_8,a_7,~M_3,seedv1(h((~M_4,h(~M_3))),a_10,a_11)) = explain(a_8,a_7,bgv_3,seedv1(h((cfgbody_2,h(bgv_3))),a_10,a_11)) at {113} in copy a_24
+
+get ledger(a_10,a_11,h(a_7),h(a_8),h((cfgbody_2,h(bgv_3))),h(explain(a_8,a_7,bgv_3,seedv1(h((cfgbody_2,h(bgv_3))),a_10,a_11)))) at {118} in copy a_24
+
+get cfgs(h((cfgbody_2,h(bgv_3))),h(bgv_3)) at {117} in copy a_24
+
+event RapAccept(a_10,a_11,h(a_7),h(a_8),h((cfgbody_2,h(bgv_3))),h(explain(a_8,a_7,bgv_3,seedv1(h((cfgbody_2,h(bgv_3))),a_10,a_11)))) at {115} in copy a_24
+
+event RapAcceptU(h(a_7),h(a_8),h((cfgbody_2,h(bgv_3))),h(explain(a_8,a_7,bgv_3,seedv1(h((cfgbody_2,h(bgv_3))),a_10,a_11)))) at {116} in copy a_24 (goal)
+
+The event RapAcceptU(h(a_7),h(a_8),h((cfgbody_2,h(bgv_3))),h(explain(a_8,a_7,bgv_3,seedv1(h((cfgbody_2,h(bgv_3))),a_5,a_6)))) is executed at {116} in copy a_23.
+The event RapAcceptU(h(a_7),h(a_8),h((cfgbody_2,h(bgv_3))),h(explain(a_8,a_7,bgv_3,seedv1(h((cfgbody_2,h(bgv_3))),a_10,a_11)))) is executed at {116} in copy a_24.
+A trace has been found.
+RESULT event(RapAcceptU(hw_4,mid_7,cid_8,hp1)) && event(RapAcceptU(hw_4,mid_7,cid_8,hp2)) ==> hp1 = hp2 is false.
+-- Query event(MissionComplete(ms_4,uav_12,s1_4,s2_4)) ==> event(DispatchCommitted(ms_4,uav_12,s1_4,s2_4)) && event(CommittedRec(uav_12,s1_4,hw1,m1,c1_1,p1)) && event(CommittedRec(uav_12,s2_4,hw2,m2,c2_1,p2)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 136 rules (57 with conclusion selected). Queue: 3 rules.
+Starting query event(MissionComplete(ms_4,uav_12,s1_4,s2_4)) ==> event(DispatchCommitted(ms_4,uav_12,s1_4,s2_4)) && event(CommittedRec(uav_12,s1_4,hw1,m1,c1_1,p1)) && event(CommittedRec(uav_12,s2_4,hw2,m2,c2_1,p2))
+goal reachable: b-event(CommittedRec(uav_12,s2_4,a2_1,b2_1,h((cfgbody_1,h(bgv_2))),d2_1)) && attacker(a2_1) && attacker(b2_1) && attacker(d2_1) && b-event(CommittedRec(uav_12,s1_4,a1_1,b1_1,h((cfgbody_2,h(bgv_3))),d1_1)) && attacker(a1_1) && attacker(b1_1) && attacker(d1_1) && b-event(DispatchCommitted(ms_4,uav_12,s1_4,s2_4)) && attacker(uav_12) && attacker(s1_4) && attacker(s2_4) && attacker(ms_4) -> event(MissionComplete(ms_4,uav_12,s1_4,s2_4))
+Abbreviations:
+cfgbody_1 = cfgbody[!1 = @sid]
+bgv_2 = bgv[!1 = @sid]
+cfgbody_2 = cfgbody[!1 = @sid_1]
+bgv_3 = bgv[!1 = @sid_1]
+RESULT event(MissionComplete(ms_4,uav_12,s1_4,s2_4)) ==> event(DispatchCommitted(ms_4,uav_12,s1_4,s2_4)) && event(CommittedRec(uav_12,s1_4,hw1,m1,c1_1,p1)) && event(CommittedRec(uav_12,s2_4,hw2,m2,c2_1,p2)) is true.
+-- Query not attacker(sk2[]) in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 136 rules (57 with conclusion selected). Queue: 3 rules.
+Starting query not attacker(sk2[])
+RESULT not attacker(sk2[]) is true.
+-- Query not attacker(sk3[]) in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 136 rules (57 with conclusion selected). Queue: 3 rules.
+Starting query not attacker(sk3[])
+RESULT not attacker(sk3[]) is true.
+-- Query not attacker(skr[]) in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 136 rules (57 with conclusion selected). Queue: 3 rules.
+Starting query not attacker(skr[])
+RESULT not attacker(skr[]) is true.
+
+--------------------------------------------------------------
+Verification summary:
+
+Query event(CommittedRec(uav_12,ctr_5,hw_4,mid_7,cid_8,hp_4)) ==> event(ModelRegistered(mid_7)) && event(CfgApproved(cid_8)) is true.
+
+Query event(CommittedEnrolled(uav_12,ctr_5,hw_4)) ==> event(UAVSigned(uav_12,ctr_5,hw_4)) is true.
+
+Query event(RapAccept(uav_12,ctr_5,hw_4,mid_7,cid_8,hp_4)) ==> event(CommittedRec(uav_12,ctr_5,hw_4,mid_7,cid_8,hp_4)) is true.
+
+Query event(RapAcceptU(hw_4,mid_7,cid_8,hp1)) && event(RapAcceptU(hw_4,mid_7,cid_8,hp2)) ==> hp1 = hp2 is false.
+
+Query event(MissionComplete(ms_4,uav_12,s1_4,s2_4)) ==> event(DispatchCommitted(ms_4,uav_12,s1_4,s2_4)) && event(CommittedRec(uav_12,s1_4,hw1,m1,c1_1,p1)) && event(CommittedRec(uav_12,s2_4,hw2,m2,c2_1,p2)) is true.
+
+Query not attacker(sk2[]) is true.
+
+Query not attacker(sk3[]) is true.
+
+Query not attacker(skr[]) is true.
+
+--------------------------------------------------------------
+

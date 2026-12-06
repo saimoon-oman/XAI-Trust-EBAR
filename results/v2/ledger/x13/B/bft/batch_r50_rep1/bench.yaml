@@ -1,0 +1,33 @@
+test:
+  name: e7-batch
+  workers:
+    number: 1
+  rounds:
+    - label: warm_batch_r50_rep1
+      txDuration: 10
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 50
+      workload:
+        module: /home/azureuser/XAI-Trust/src/chain/fabric_v2/caliper/workload/anchorBatch.js
+        arguments:
+          label: warm_batch_r50_rep1
+          tps: 50
+          batch: 32
+          outDir: /home/azureuser/XAI-Trust/results/v2/ledger/x13/B/bft/batch_r50_rep1/lat
+          setup: /home/azureuser/XAI-Trust/results/v2/ledger/x13/B/bft/setup.json
+    - label: batch_r50_rep1
+      txDuration: 60
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 50
+      workload:
+        module: /home/azureuser/XAI-Trust/src/chain/fabric_v2/caliper/workload/anchorBatch.js
+        arguments:
+          label: batch_r50_rep1
+          tps: 50
+          batch: 32
+          outDir: /home/azureuser/XAI-Trust/results/v2/ledger/x13/B/bft/batch_r50_rep1/lat
+          setup: /home/azureuser/XAI-Trust/results/v2/ledger/x13/B/bft/setup.json

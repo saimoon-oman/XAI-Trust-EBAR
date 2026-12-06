@@ -1,0 +1,8 @@
+# PX4 SIH runtime for D2 (P03.1, option 1: official prebuilt container)
+image=px4io/px4-sitl:v1.18.0
+digest=sha256:2d6aedd3dd89f238b08afc64bcbbcba9150e579549f342e405a8279a4a175c13
+px4_release=v1.18.0 (ULog ver_sw_release decodes to v1.18.0)
+model=sihsim_quadx (SYS_AUTOSTART 10040)
+selected=2026-12-01
+note=phase file names v1.16.x for the build-from-source fallback; no stable v1.16/v1.17 prebuilt image exists on Docker Hub, v1.18.0 is the latest stable prebuilt (released 2026-11-24)
+client=mavsdk 4.3.0 (native binding; asyncio wrapper) -> src/sim/px4/client.py

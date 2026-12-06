@@ -1,0 +1,23 @@
+{
+ "uavA": "x14a-8691e8",
+ "uavF": "x14f-8691e8",
+ "enrolA": "OK",
+ "a_signed": "OK",
+ "b_swapped_window": "BAD_SIG",
+ "c_unsigned": "SIG_MISSING",
+ "d_enrol_by_org1": "MSP",
+ "e_reused_sig": "BAD_SIG",
+ "f_unenrolled": "UNREGISTERED_DEVICE",
+ "countersA": [
+  1
+ ],
+ "checks": {
+  "a_ok": true,
+  "b_bad_sig": true,
+  "c_sig_missing": true,
+  "d_msp": true,
+  "e_bad_sig": true,
+  "f_unregistered": true
+ },
+ "pass": true
+}

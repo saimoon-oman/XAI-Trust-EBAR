@@ -1,0 +1,7 @@
+2026-12-05T19:21:51.872Z registry setup ok (try 1)
+2026-12-05T19:21:52.234Z heights before: org1 14 hCGAmWz3vebcn8NE3O7kN3r4EcunzQ5XQGaWq/Sj3p8= | org3 14 hCGAmWz3vebcn8NE3O7kN3r4EcunzQ5XQGaWq/Sj3p8=
+2026-12-05T19:21:55.324Z caliper record r25 rep1 start
+2026-12-05T19:25:23.938Z caliper record r25 rep1 exit 0
+2026-12-05T19:25:29.330Z org3 caught up: 1441 zCp/C5OFQCJblfxr32zLwZ3UZYhT1orNmvtScxV9IK4= (check 1)
+2026-12-05T19:25:29.678Z heights after: org1 1441 zCp/C5OFQCJblfxr32zLwZ3UZYhT1orNmvtScxV9IK4= | org3 1441 zCp/C5OFQCJblfxr32zLwZ3UZYhT1orNmvtScxV9IK4=
+2026-12-05T19:25:29.713Z measure done

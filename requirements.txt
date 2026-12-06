@@ -1,0 +1,15 @@
+# torch needs the CPU wheel index; install separately, see README/guideline Section 1:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+numpy
+scipy
+scikit-learn
+pandas
+matplotlib
+seaborn
+shap
+lime
+flwr[simulation]
+pytest
+jupyter
+tqdm
+pyyaml

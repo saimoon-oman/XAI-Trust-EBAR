@@ -1,0 +1,5 @@
+layout,orderer,n,committed,rap_accept,total_p50,total_p99,commit_p50,source,laptop_total_p50
+A,raft4,1000,1000,1000/1000,2086.92,2109.01,2034.79,results/v2/ledger/x13/A/raft4_x5/x5,2137.32
+A,bft,1000,1000,1000/1000,99.67,151.89,50.03,results/v2/ledger/x13/A/bft/x5,184.53
+B,raft4,1000,1000,1000/1000,2304.46,2325.18,2110.1,results/v2/ledger/x13/B/raft4/x5,2137.32
+B,bft,1000,1000,1000/1000,276.67,292.97,75.77,results/v2/ledger/x13/B/bft/x5,184.53

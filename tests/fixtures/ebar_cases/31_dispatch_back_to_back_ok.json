@@ -1,0 +1,61 @@
+{
+ "expected": "OK",
+ "name": "dispatch_back_to_back_ok",
+ "op": {
+  "arg": {
+   "count": 10,
+   "endMs": 1780000460000,
+   "missionId": "m-2",
+   "startMs": 1780000260000,
+   "uavId": "uav-7"
+  },
+  "creator": "Org1MSP",
+  "fn": "CommitDispatch",
+  "tx_ts_ms": 1780000000000
+ },
+ "setup": [
+  {
+   "arg": {
+    "M": 3,
+    "hBg": "4045eb048b813307a86f99c2b5b0f7ef0a0b25cf6dc5588212d063069e97883b",
+    "libHash": "1111111111111111111111111111111111111111111111111111111111111111",
+    "method": "shap_lite_permutation_det_v1",
+    "quant": 6,
+    "seedRule": "sha256(seed|cfgId|uavId|ctr)[:8]",
+    "validFrom": 1779999000000,
+    "validTo": 1780100000000
+   },
+   "creator": "Org2MSP",
+   "fn": "RegisterExplainerConfig",
+   "tx_ts_ms": 1780000000000
+  },
+  {
+   "arg": {
+    "aggId": "krum",
+    "anomalyScores_q": [
+     250000
+    ],
+    "hTheta": "2b8aa3c651870bafc22841f5b43a12f18b81659adaa145275718ded59d689b3e",
+    "modelId": "2b8aa3c651870bafc22841f5b43a12f18b81659adaa145275718ded59d689b3e",
+    "prevModelId": null,
+    "round": 2,
+    "updRoot": "dbd7bf1d2344eee82a210180ef8ee90abea5ecbb6da4290f6c04169ca9be343f"
+   },
+   "creator": "Org1MSP",
+   "fn": "RegisterModel",
+   "tx_ts_ms": 1780000000000
+  },
+  {
+   "arg": {
+    "count": 10,
+    "endMs": 1780000260000,
+    "missionId": "m-1",
+    "startMs": 1780000060000,
+    "uavId": "uav-7"
+   },
+   "creator": "Org1MSP",
+   "fn": "CommitDispatch",
+   "tx_ts_ms": 1780000000000
+  }
+ ]
+}

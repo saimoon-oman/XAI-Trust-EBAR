@@ -1,0 +1,49 @@
+{
+ "job": "x6",
+ "grids": {
+  "x6_akrepw": {
+   "grid_hash": "64b28b4eb789cb386256866fa8d3548bbaeede4187e042df197440d79ca9cbd0",
+   "expected_runs": 580,
+   "final_runs": 580,
+   "missing": 0,
+   "missing_with_errors": {},
+   "statuses": {
+    "ok": 580,
+    "diverged": 0,
+    "invalid": 0
+   },
+   "problems": [],
+   "n_problems": 0
+  }
+ },
+ "shards": [
+  {
+   "source": "results/kaggle/x6/run1/x6_s0/results/x6/shard0",
+   "status": [
+    {
+     "grid": "x6_akrepw",
+     "rc": 0
+    }
+   ],
+   "hours": 0.44015379309654235,
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "python": "3.12.3",
+   "bundle_sha": "180ac355132f",
+   "pip_differences": []
+  },
+  {
+   "source": "results/kaggle/x6/run1/x6_s1/results/x6/shard1",
+   "status": [
+    {
+     "grid": "x6_akrepw",
+     "rc": 0
+    }
+   ],
+   "hours": 0.4450539244545831,
+   "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+   "python": "3.12.3",
+   "bundle_sha": "180ac355132f",
+   "pip_differences": []
+  }
+ ]
+}

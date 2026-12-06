@@ -1,0 +1,3 @@
+env,n,bit_exact,nondet,tamper,mean_ms,p95_ms
+venv,1000,1000,0,0,36.694,39.075
+docker,1000,1000,0,0,41.731,41.913

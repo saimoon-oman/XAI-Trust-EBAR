@@ -1,0 +1,1 @@
+Aborted 2026-12-02: run_scenario.sh waited for a log line Caliper never prints, so the fault would have fired after the measured round. Fixed (wait for 'Started round N (<label>)'); block rerun from scratch.

@@ -1,0 +1,6 @@
+pin=--cpus 1; peers 1200m; orderers 1200m
+4
+model name	: Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz
+184:  BatchTimeout: 2s
+188:    MaxMessageCount: 10
+266:        RequestBatchMaxInterval: 50ms
