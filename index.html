@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add("js")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evidence-Bound Audit Records (EBAR) · Auditable UAV risk decisions on Hyperledger Fabric</title>
+<meta name="description" content="EBAR binds each UAV attack-risk decision to a registered model, a signed input window and one regulator-approved explainer configuration on Hyperledger Fabric, so any organisation can replay it bit for bit.">
+<meta name="author" content="Saimoon Al Farshi Oman">
+<meta property="og:title" content="Evidence-Bound Audit Records for federated UAV risk scoring">
+<meta property="og:description" content="A ledger fixes what was written, not what was chosen. EBAR removes the operator's choice of explanation before the commit.">
+<meta name="theme-color" content="#0f1e3a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f1e3a'/%3E%3Cpath d='M8 11h16M8 16h11M8 21h16' stroke='%237fb3f5' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="top" aria-label="Sections">
+  <div class="wrap">
+    <a class="brand" href="#top">EBAR<span>·</span>XAI-Trust</a>
+    <ul>
+      <li><a class="l" href="#problem">Problem</a></li>
+      <li><a class="l" href="#ebar">EBAR</a></li>
+      <li><a class="l" href="#replay">Replay</a></li>
+      <li><a class="l" href="#shopping">Results</a></li>
+      <li><a class="l" href="#ledger">Ledger</a></li>
+      <li><a class="l" href="#security">Security</a></li>
+      <li><a class="l" href="#detector">Detector</a></li>
+      <li><a class="l" href="#experiments">Experiments</a></li>
+      <li><a class="l" href="#limits">Limits</a></li>
+      <li><a class="l" href="#reproduce">Reproduce</a></li>
+    </ul>
+  </div>
+  <div class="progress" id="progress"></div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <span class="tag">Permissioned blockchain · Explainable AI · Federated learning</span>
+        <h1>A ledger fixes what was written.<br><em>EBAR fixes what was chosen.</em></h1>
+        <p class="lead">Evidence-Bound Audit Records bind every UAV attack-risk decision to a registered model, a drone-signed
+          input window and one regulator-approved explainer configuration on Hyperledger Fabric. Any organisation can replay
+          the decision and its explanation bit for bit.</p>
+        <p class="author"><b>Saimoon Al Farshi Oman</b><br>Department of Computer Science and Engineering,
+          Bangladesh University of Business and Technology</p>
+        <div class="cta">
+          <a class="btn pri" href="#problem">See the problem</a>
+          <a class="btn ghost" href="#shopping">Jump to results</a>
+        </div>
+      </div>
+      <div>
+        <svg id="heroSvg" viewBox="0 0 520 380" role="img" aria-label="Animated illustration: three drones send decisions that are recorded as blocks on a ledger kept by three organisations">
+          <defs>
+            <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#7fb3f5"/><stop offset="1" stop-color="#5fd3c0"/></linearGradient>
+            <path id="route1" d="M95 92 C 180 140, 230 200, 300 262"/>
+            <path id="route2" d="M250 60 C 270 140, 280 200, 300 262"/>
+            <path id="route3" d="M420 110 C 380 170, 340 220, 300 262"/>
+          </defs>
+          <g opacity=".25" stroke="#7fa6dd" stroke-width="1" fill="none" stroke-dasharray="3 6">
+            <use href="#route1"/><use href="#route2"/><use href="#route3"/>
+          </g>
+          <g class="drone"><g transform="translate(95 92)">
+            <circle class="pulse" r="14" fill="none" stroke="#7fb3f5"/>
+            <rect x="-14" y="-4" width="28" height="8" rx="4" fill="#dbe7fb"/>
+            <ellipse class="rotor" cx="-16" cy="-7" rx="9" ry="2.2" fill="#9fc0ef"/><ellipse class="rotor" cx="16" cy="-7" rx="9" ry="2.2" fill="#9fc0ef"/>
+            <rect x="-4" y="4" width="8" height="6" rx="1.5" fill="#e07a2f"/></g></g>
+          <g class="drone d2"><g transform="translate(250 60)">
+            <circle class="pulse" r="14" fill="none" stroke="#7fb3f5"/>
+            <rect x="-14" y="-4" width="28" height="8" rx="4" fill="#dbe7fb"/>
+            <ellipse class="rotor" cx="-16" cy="-7" rx="9" ry="2.2" fill="#9fc0ef"/><ellipse class="rotor" cx="16" cy="-7" rx="9" ry="2.2" fill="#9fc0ef"/>
+            <rect x="-4" y="4" width="8" height="6" rx="1.5" fill="#e07a2f"/></g></g>
+          <g class="drone d3"><g transform="translate(420 110)">
+            <circle class="pulse" r="14" fill="none" stroke="#7fb3f5"/>
+            <rect x="-14" y="-4" width="28" height="8" rx="4" fill="#dbe7fb"/>
+            <ellipse class="rotor" cx="-16" cy="-7" rx="9" ry="2.2" fill="#9fc0ef"/><ellipse class="rotor" cx="16" cy="-7" rx="9" ry="2.2" fill="#9fc0ef"/>
+            <rect x="-4" y="4" width="8" height="6" rx="1.5" fill="#e07a2f"/></g></g>
+          <g fill="url(#g1)">
+            <rect class="packet" width="12" height="9" rx="2" style="offset-path: path('M95 92 C 180 140, 230 200, 300 262')"/>
+            <rect class="packet p2" width="12" height="9" rx="2" style="offset-path: path('M250 60 C 270 140, 280 200, 300 262')"/>
+            <rect class="packet p3" width="12" height="9" rx="2" style="offset-path: path('M420 110 C 380 170, 340 220, 300 262')"/>
+          </g>
+          <g transform="translate(118 266)">
+            <rect class="chainblk" x="0" y="0" width="70" height="46" rx="8" fill="#1b3363" stroke="#3b5f9e"/>
+            <rect class="chainblk c2" x="92" y="0" width="70" height="46" rx="8" fill="#1b3363" stroke="#3b5f9e"/>
+            <rect class="chainblk c3" x="184" y="0" width="70" height="46" rx="8" fill="#1b3363" stroke="#3b5f9e"/>
+            <rect class="chainblk c4" x="276" y="0" width="70" height="46" rx="8" fill="#1b3363" stroke="#3b5f9e"/>
+            <g stroke="#7fa6dd" stroke-width="2"><line x1="70" y1="23" x2="92" y2="23"/><line x1="162" y1="23" x2="184" y2="23"/><line x1="254" y1="23" x2="276" y2="23"/></g>
+            <g font-family="ui-monospace, Consolas, monospace" font-size="10" fill="#cfe0ff">
+              <text x="10" y="19">EBAR #41</text><text x="10" y="34" fill="#7fb3f5">hCtx 9f…</text>
+              <text x="102" y="19">EBAR #42</text><text x="102" y="34" fill="#7fb3f5">hCtx 3a…</text>
+              <text x="194" y="19">EBAR #43</text><text x="194" y="34" fill="#7fb3f5">hCtx c0…</text>
+              <text x="286" y="19">EBAR #44</text><text x="286" y="34" fill="#7fb3f5">hCtx 71…</text>
+            </g>
+          </g>
+          <g font-size="11.5" fill="#aebbd3" font-family="system-ui, sans-serif">
+            <text x="118" y="334">Org1 operator</text><text x="236" y="334">Org2 regulator</text><text x="360" y="334">Org3 hospital</text>
+          </g>
+          <g fill="#5fd3c0"><circle cx="110" cy="330" r="4"/><circle cx="228" cy="330" r="4"/><circle cx="352" cy="330" r="4"/></g>
+          <text x="118" y="358" font-size="11" fill="#7f92b8" font-family="system-ui, sans-serif">each organisation keeps a copy and can replay every record</text>
+        </svg>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="v" data-count="99.1" data-suffix="%">99.1%</div><div class="k">top-feature hiding with an explainer swap on older record formats (D2)</div></div>
+      <div class="stat"><div class="v" data-count="8.8" data-suffix="%">8.8%</div><div class="k">the same attack under EBAR with one approved configuration, the honest level</div></div>
+      <div class="stat"><div class="v" data-count="5000">5,000</div><div class="k">replays, all bit-exact across laptop, container and Kaggle</div></div>
+      <div class="stat"><div class="v" data-count="8" data-suffix="/8">8/8</div><div class="k">ProVerif security queries proved for the design</div></div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<section id="story">
+  <div class="wrap">
+    <div class="eyebrow reveal">The setting</div>
+    <h2 class="reveal">Drones that carry medicine, and organisations that must agree on what happened</h2>
+    <p class="sub reveal">A delivery drone is cleared or grounded by an attack-risk score p. The trust score is s&nbsp;=&nbsp;1&nbsp;−&nbsp;p. Three organisations share the record of every decision. None of them fully trusts the others.</p>
+    <div class="story">
+      <div class="card reveal"><span class="ic" aria-hidden="true">🛩️</span><h3>Sense</h3><p>The PX4 flight controller streams GPS, speed, altitude, battery and motor data. A few seconds of it form one window.</p></div>
+      <div class="card reveal"><span class="ic" aria-hidden="true">🧠</span><h3>Score</h3><p>A detector trained by federated learning across 15 depots gives p. Raw flight data never leave the depot.</p></div>
+      <div class="card reveal"><span class="ic" aria-hidden="true">🔍</span><h3>Explain</h3><p>SHAP explains which features drove p. The explanation depends on a background set, a seed, a sample size M and a method.</p></div>
+      <div class="card reveal"><span class="ic" aria-hidden="true">⛓️</span><h3>Record</h3><p>The decision is committed to Hyperledger Fabric, a permissioned ledger kept by the operator, the regulator and the hospital.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="problem" class="alt">
+  <div class="wrap">
+    <div class="eyebrow reveal">The problem</div>
+    <h2 class="reveal">Explanation shopping: choosing the convenient explanation before the commit</h2>
+    <p class="sub reveal">Every one of these explainer choices is valid. So an operator can try many of them in private and commit only the one that hides an embarrassing feature. The ledger then preserves that choice faithfully. Try it below.</p>
+    <div class="demo reveal">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+          <h3 style="margin:0">Explanation of one flagged window</h3>
+          <div class="mode" role="group" aria-label="Record format">
+            <button id="mBase" class="on" type="button">Older formats</button>
+            <button id="mEbar" type="button">EBAR</button>
+          </div>
+        </div>
+        <p class="note" style="margin:6px 0 0">Illustration with made-up values. The measured rates are in the results section.</p>
+        <div class="bars" id="bars" aria-live="polite"></div>
+        <div class="controls">
+          <button class="btn dark" id="shopBtn" type="button">Shop for a better explanation</button>
+          <button class="btn light" id="resetBtn" type="button">Reset</button>
+        </div>
+        <div class="chainrow" id="chain" aria-label="Committed records"></div>
+      </div>
+      <div>
+        <div class="log" id="log" role="log" aria-live="polite"><span class="dim"># the operator's private console</span>
+</div>
+        <p class="note" style="margin-top:10px">The true top feature is <b>gps_herr</b>. Shopping succeeds when it drops out of the top three.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ebar">
+  <div class="wrap">
+    <div class="eyebrow reveal">The design</div>
+    <h2 class="reveal">One record that binds the score to everything that produced it</h2>
+    <p class="sub reveal">EBAR is a record format and chaincode for Fabric. Click a field to see what it means and which shopping strategy it closes. The full objects live in a content-addressed store, where each file is named by its own SHA-256 hash.</p>
+    <div class="cols reveal">
+<pre class="record" id="record" aria-label="EBAR record fields"><span class="c">// one EBAR record, committed by RecordDecision</span>
+{
+<span class="fld" tabindex="0" data-f="uav"> <span class="k">"uavId"</span>: <span class="s">"uav-07"</span>, <span class="k">"ctr"</span>: 42,</span><span class="fld" tabindex="0" data-f="ts"> <span class="k">"tsClient"</span>: 1781104800000,</span><span class="fld" tabindex="0" data-f="p"> <span class="k">"p_q"</span>: 913402,</span><span class="fld" tabindex="0" data-f="win"> <span class="k">"hWin"</span>: <span class="s">"5be1…"</span>, <span class="k">"sigDev"</span>: <span class="s">"ed25519:…"</span>,</span><span class="fld" tabindex="0" data-f="model"> <span class="k">"modelId"</span>: <span class="s">"a4c9…"</span>, <span class="k">"round"</span>: 30, <span class="k">"aggId"</span>: <span class="s">"fedavg"</span>,</span><span class="fld" tabindex="0" data-f="cfg"> <span class="k">"cfgId"</span>: <span class="s">"77d2…"</span>, <span class="k">"hBg"</span>: <span class="s">"e019…"</span>,</span><span class="fld" tabindex="0" data-f="phi"> <span class="k">"hPhi"</span>: <span class="s">"0c3f…"</span>,</span><span class="fld" tabindex="0" data-f="ctx"> <span class="k">"hCtx"</span>: <span class="s">"9f21…"</span>,</span><span class="fld" tabindex="0" data-f="cas"> <span class="k">"casPtr"</span>: <span class="s">"sha256:31aa…"</span></span>}</pre>
+      <div class="card explain" id="explain" aria-live="polite">
+        <h3>Select a field</h3>
+        <p>Each field closes a gap that older record formats leave open. Together they leave the operator no choice before the commit.</p>
+      </div>
+    </div>
+    <div class="cols3 reveal" style="margin-top:26px">
+      <div class="card flat"><span class="pill">Model registry</span><h3 style="margin-top:10px">Only the active model</h3><p>Two organisations endorse each model. The chaincode rejects a decision whose model is not the active registered one. A model swap never committed.</p></div>
+      <div class="card flat"><span class="pill">Explainer registry</span><h3 style="margin-top:10px">One approved configuration</h3><p>Only the regulator proposes a configuration. It fixes the method, M, the background and the seed rule for a stated time interval.</p></div>
+      <div class="card flat"><span class="pill">Seed rule v2</span><h3 style="margin-top:10px">One seed per configuration</h3><p>Our first rule used the record counter, and a stronger operator gamed it with filler records (52.0% of windows). The seed now comes from the configuration alone.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="replay" class="alt">
+  <div class="wrap">
+    <div class="eyebrow reveal">The audit</div>
+    <h2 class="reveal">The Replay Audit Protocol: any organisation can recompute a decision</h2>
+    <p class="sub reveal">An auditor needs only the ledger and the store. The replay runs the approved configuration with its fixed seed and compares every byte.</p>
+    <div class="steps" id="steps">
+      <div class="step"><div class="n">STEP 1</div><h4>Read</h4><p>Read the EBAR record and the registry entries from the ledger.</p></div>
+      <div class="step"><div class="n">STEP 2</div><h4>Fetch</h4><p>Fetch the window, model, background and explanation from the store.</p></div>
+      <div class="step"><div class="n">STEP 3</div><h4>Check hashes</h4><p>Every object must hash to the value in the record.</p></div>
+      <div class="step"><div class="n">STEP 4</div><h4>Recompute</h4><p>Score the window and explain it with the approved configuration and seed.</p></div>
+      <div class="step"><div class="n">STEP 5</div><h4>Compare</h4><p>The recomputed score and explanation must match bit for bit.</p></div>
+    </div>
+    <div class="verdicts reveal">
+      <div class="verdict accept"><b>ACCEPT</b> everything matches</div>
+      <div class="verdict tamper"><b>TAMPER</b> a stored object does not match its hash</div>
+      <div class="verdict nondet"><b>NONDETERMINISM</b> the recomputation differs</div>
+      <div class="verdict invalid"><b>INVALID</b> for example an unknown configuration</div>
+    </div>
+    <div class="kpis reveal">
+      <div class="kpi"><div class="v">5,000 / 5,000</div><div class="k">bit-exact replays across laptop, a pinned container and Kaggle, in 5 directions</div></div>
+      <div class="kpi"><div class="v">1,000 vs 239</div><div class="k">of 1,000 records bit-exact on a GPU in 64-bit vs 32-bit arithmetic</div></div>
+      <div class="kpi"><div class="v">37 ms</div><div class="k">mean replay time per record on the laptop. A tree model (F1 0.583) also replayed bit-exactly</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="shopping">
+  <div class="wrap">
+    <div class="eyebrow reveal">RQ1 · Results</div>
+    <h2 class="reveal">How much does shopping gain, and does EBAR stop it?</h2>
+    <p class="sub reveal">Share of windows where the true top feature was pushed out of the recorded top three (lower is better). "Honest" is the rate without any shopping. EBAR with one approved configuration brought every strategy down to the honest level.</p>
+    <div class="card reveal">
+      <div class="tabs" id="dsTabs" role="tablist" aria-label="Dataset"></div>
+      <div class="legend" id="e1Legend"></div>
+      <svg class="chart" id="e1Chart" viewBox="0 0 900 340" role="img" aria-label="Bar chart of shopping success rates"></svg>
+      <p class="note" id="e1Note"></p>
+    </div>
+    <div class="cols reveal" style="margin-top:24px">
+      <div class="card">
+        <span class="pill">X15 · exploratory</span>
+        <h3 style="margin-top:10px">Shopping is not an artefact of a weak detector</h3>
+        <p>We repeated the study where the federated detector is strong: D10 (F1 0.999) and D9 (F1 0.677).</p>
+        <table class="t">
+          <thead><tr><th></th><th class="num">D10</th><th class="num">D9</th></tr></thead>
+          <tbody>
+            <tr><td>Honest</td><td class="num">17.8%</td><td class="num">14.5%</td></tr>
+            <tr><td>S1 background (older formats)</td><td class="num">73.8%</td><td class="num">62.6%</td></tr>
+            <tr><td>S2 seed and M (older formats)</td><td class="num">90.5%</td><td class="num">91.3%</td></tr>
+            <tr><td>S4 method (older formats)</td><td class="num">38.4%</td><td class="num">95.4%</td></tr>
+            <tr class="hl"><td><b>EBAR, one configuration</b></td><td class="num"><b>15.1%</b></td><td class="num"><b>19.5%</b></td></tr>
+          </tbody>
+        </table>
+        <p class="note">Our pre-set rule asked EBAR to stay within 2 points of honest. It did not (−2.7 and +5.0 points). The operator has no choice under EBAR, so this is seed spread, not an attack. We report it as missed.</p>
+        <p class="note"><b>X20.</b> A larger explainer sample M narrowed the seed spread on D2 (9.6 → 1.9 points) and D9 (9.2 → 2.7) but not enough on D10 (20.4 → 12.5), so it is not a general fix. With M ≥ 128, EBAR stayed within 2 points of honest on all three datasets.</p>
+      </div>
+      <div class="card">
+        <span class="pill">X9 · X16 · exploratory</span>
+        <h3 style="margin-top:10px">A stronger operator, and every binding matters</h3>
+        <p>With 1,000 tries per window, seed search on older formats reached <b>96.0%</b>. Filler records gamed our first, counter-based seed rule in <b>89.3%</b> of windows. Under the new rule the same attack reached only <b>8.0%</b>.</p>
+        <p>Removing any one binding of EBAR reopened an attack on D2: without a fixed seed and M the rate was 91.1%, without a fixed method 99.1%, without a model registry 59.1%, and without a fixed background 37.6%.</p>
+        <p class="note">With two or four approved configurations some choice returns (17.4% and 33.3%). A regulator should keep exactly one configuration valid per model.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ledger" class="alt">
+  <div class="wrap">
+    <div class="eyebrow reveal">RQ3 · Results</div>
+    <h2 class="reveal">What the ledger costs: Raft and SmartBFT on Fabric 3.1</h2>
+    <p class="sub reveal">p99 commit latency, one record per transaction. The laptop is a single-host Docker emulation of a three-organisation network. X19 used separate Azure machines in East Asia, South Central India and Japan East. The dashed line is the 20&nbsp;s decision interval.</p>
+    <div class="card reveal">
+      <div class="tabs" id="ordTabs" role="tablist" aria-label="Orderer"></div>
+      <div class="legend"><span><i style="background:#9aa7bd"></i>Laptop (E7)</span><span><i style="background:#2b6cb0"></i>Three regions (X19)</span><span><i style="background:#c2413b"></i>failed transactions</span></div>
+      <svg class="chart" id="ledChart" viewBox="0 0 900 330" role="img" aria-label="p99 latency by offered load"></svg>
+      <p class="note" id="ledNote"></p>
+    </div>
+    <div class="cols reveal" style="margin-top:24px">
+      <div class="card">
+        <span class="pill">X5</span>
+        <h3 style="margin-top:10px">One audited decision, end to end</h3>
+        <p>Median time from scoring to commit with one decision in flight.</p>
+        <svg class="chart" id="x5Chart" viewBox="0 0 520 150" role="img" aria-label="Stacked time breakdown of one audited decision"></svg>
+        <p class="note">Raft waits for its 2 s batch timeout when only one decision is in flight. Both are far below the 20 s decision interval.</p>
+      </div>
+      <div class="card">
+        <span class="pill">X7 · X14 · X21 · X8</span>
+        <h3 style="margin-top:10px">Small overheads, and failures explained</h3>
+        <ul style="padding-left:18px;margin:8px 0 0">
+          <li>EBAR over plain score-and-hash anchoring: +16 ms (Raft) and +3 ms (SmartBFT) median at 10 decisions/s.</li>
+          <li>Drone-signed inputs changed the median by at most 6 ms at 10 and 25 decisions/s.</li>
+          <li>67.1% of per-record failures were EBAR's own counter check, not ledger losses. Rule: send a drone's next decision after the previous one commits.</li>
+          <li>The dispatch manifest found all 3 dropped records of a mission on both orderers.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="security">
+  <div class="wrap">
+    <div class="eyebrow reveal">Security analysis</div>
+    <h2 class="reveal">Seven properties, stated as games and checked by ProVerif</h2>
+    <p class="sub reveal">Each bound reduces to SHA-256 collision resistance, Fabric's signatures or Ed25519. The ProVerif model gives the attacker the network and the operator's keys.</p>
+    <div class="props reveal">
+      <div class="prop"><div class="id">P1</div><h4>Binding</h4><p>A committed record cannot later point to different data.</p></div>
+      <div class="prop"><div class="id">P2</div><h4>Registry consistency</h4><p>A committed decision uses a registered model and an approved configuration.</p></div>
+      <div class="prop"><div class="id">P3</div><h4>Replay soundness</h4><p>Replay accepts only if the stored data match the record.</p></div>
+      <div class="prop"><div class="id">P4</div><h4>Replay completeness</h4><p>Replay accepts every honest record.</p></div>
+      <div class="prop"><div class="id">P5</div><h4>Omission evidence</h4><p>Dropped records of a dispatched mission leave a visible gap or shortfall.</p></div>
+      <div class="prop"><div class="id">P6</div><h4>Explanation uniqueness</h4><p>One window has exactly one valid explanation.</p></div>
+      <div class="prop"><div class="id">P7</div><h4>Input origin</h4><p>With signed inputs, the window came from the named drone.</p></div>
+      <div class="prop" style="background:var(--navy2);color:#dfe7f5;border:0"><div class="id" style="color:#9fc0ef">X18</div><h4>ProVerif</h4><p style="color:#c9d4e8">An automatic protocol verifier, run on three model variants.</p></div>
+    </div>
+    <div class="pv reveal">
+      <div class="card"><b>Our design</b><div class="meter"><i data-w="8" data-of="8"></i></div><span class="note">8 of 8 queries proved</span></div>
+      <div class="card"><b>Old counter-based seed rule</b><div class="meter warn"><i data-w="7" data-of="8"></i></div><span class="note">7 of 8: ProVerif found the counter-grinding attack by itself</span></div>
+      <div class="card"><b>Without Fabric's read check</b><div class="meter warn"><i data-w="7" data-of="8"></i></div><span class="note">7 of 8: a key-registration race appears, so the check is needed</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="detector" class="alt">
+  <div class="wrap">
+    <div class="eyebrow reveal">RQ4 · The workload EBAR protects</div>
+    <h2 class="reveal">The federated detector, honestly</h2>
+    <p class="sub reveal">The audit layer works with any registered model. The detector itself is the weaker part of the system. It was near-perfect on D5 and D10, reasonable on D9 and D4, and weak on D2, D3 and D8 for every model we tried. Tuned detectors reached at most F1 0.582 on D2. Robust aggregation rules beat FedAvg under scaling attacks but lost under adaptive attacks at high attacker fractions.</p>
+    <div class="gallery reveal" id="gallery">
+      <figure data-cap="E3: detection quality of federated and central models on each dataset."><img loading="lazy" src="assets/fig/fig_e3_detection.png" alt="E3 detection by dataset"><figcaption>E3: detection by dataset</figcaption></figure>
+      <figure data-cap="E4: F1 of each aggregation rule under each attack on D2 (10 seeds)."><img loading="lazy" src="assets/fig/fig_e4_robustness.png" alt="E4 robustness heat map"><figcaption>E4: aggregation rules under attack</figcaption></figure>
+      <figure data-cap="E1: success rate of each shopping strategy under each record format."><img loading="lazy" src="assets/fig/fig_e1_shopping.png" alt="E1 shopping results"><figcaption>E1: shopping by record format</figcaption></figure>
+      <figure data-cap="E7: commit latency against offered load, one record per transaction, on the laptop."><img loading="lazy" src="assets/fig/fig_e7_latency.png" alt="E7 latency"><figcaption>E7: latency against load</figcaption></figure>
+      <figure data-cap="E7: ledger growth per peer, per record and batched."><img loading="lazy" src="assets/fig/fig_e7_storage.png" alt="E7 storage"><figcaption>E7: ledger growth</figcaption></figure>
+      <figure data-cap="E8: recovery after network faults."><img loading="lazy" src="assets/fig/fig_e8_recovery.png" alt="E8 recovery"><figcaption>E8: fault recovery</figcaption></figure>
+      <figure data-cap="System architecture: edge scorer, content-addressed store, Fabric network and auditors."><img loading="lazy" src="assets/fig/fig_architecture.png" alt="Architecture"><figcaption>Architecture</figcaption></figure>
+      <figure data-cap="The replay sequence of the audit protocol."><img loading="lazy" src="assets/fig/fig_rap_sequence.png" alt="Replay sequence"><figcaption>Replay sequence</figcaption></figure>
+      <figure data-cap="X5: where the time of one audited decision goes."><img loading="lazy" src="assets/fig/fig_x5_cost.png" alt="X5 cost"><figcaption>X5: cost of one decision</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="experiments">
+  <div class="wrap">
+    <div class="eyebrow reveal">Method</div>
+    <h2 class="reveal">Pre-registered, then every extra study labelled exploratory</h2>
+    <p class="sub reveal">Hypotheses, metrics and margins were written down and tagged before the main grids. Nothing was tuned afterwards. Each later study was written down before it ran. Learning cells use 10 seeds, ledger cells 3 repetitions, and every number on this page is read from the result files.</p>
+    <div class="filters reveal" id="xFilters"></div>
+    <div class="xgrid" id="xgrid"></div>
+  </div>
+</section>
+
+<section id="limits" class="alt">
+  <div class="wrap">
+    <div class="eyebrow reveal">Scope</div>
+    <h2 class="reveal">What this work does not show</h2>
+    <ul class="limits reveal">
+      <li>EBAR proves that a registered model produced the decision from a committed window under the approved explainer. It does not prove that the window is true. A spoofed sensor gives a faithful, signed record of a false reading.</li>
+      <li>EBAR pins the explanation procedure. It does not show that a registered model is honest or fair.</li>
+      <li>The regulator chooses the background set. A biased regulator is outside the threat model.</li>
+      <li>Most ledger numbers come from one laptop. The cloud runs used three machines with one CPU per container.</li>
+      <li>The four orderers belong to one orderer organisation. A Byzantine-tolerant deployment needs orderers run by independent organisations.</li>
+      <li>SmartBFT stopped committing after an overload in X19. X22 reproduced this on the laptop with a 38 ms orderer delay (not without it): the four orderers ended in three different views, so no three agreed and no block was ordered for 13.9 minutes. A repeat (X23) failed in a related way: one orderer fell behind and every new submission failed. With the input capped at 50 decisions per second, every probe round committed every transaction (one run each).</li>
+      <li>The federated detector is weak on the main dataset, and transfer to the real attacked flights of D1 failed.</li>
+      <li>Privacy means raw-data locality unless differential privacy is applied. EBAR shows the model and data to the auditing organisations.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="reproduce">
+  <div class="wrap">
+    <div class="eyebrow reveal">Artefact</div>
+    <h2 class="reveal">Reproduce the work</h2>
+    <div class="cols reveal">
+<pre class="code"><span class="c"># environment (set-up steps in ARTIFACT.md)</span>
+cd XAI-Trust-EBAR &amp;&amp; source .venv/bin/activate
+make test            <span class="c"># all unit tests</span>
+make verify-data-public  <span class="c"># SHA-256 check of every data file in the checkout</span>
+make smoke           <span class="c"># reduced grid of every federated-learning config</span>
+
+<span class="c"># ledger</span>
+make fabric-up-raft  <span class="c"># or fabric-up-bft</span>
+make e7              <span class="c"># Caliper rounds</span>
+make fabric-down
+
+<span class="c"># every reported number and figure from results/v2</span>
+make figures &amp;&amp; make numbers</pre>
+      <div class="card">
+        <h3>Stack</h3>
+        <p>Hyperledger Fabric 3.1.5 (Raft and SmartBFT), Node.js chaincode, Hyperledger Caliper 0.7.1, Python with NumPy and scikit-learn, PX4 software-in-the-loop, ProVerif, Docker, Kaggle notebooks and Azure virtual machines.</p>
+        <h3 style="margin-top:18px">Code, data and paper</h3>
+        <p>The code, the derived data, the raw results and the pre-registration are public in the <a id="repo-link" href="https://github.com/">GitHub repository</a> of this project. A journal manuscript based on this work is in preparation. It will be linked here once it is published.</p>
+        <p class="note">This page builds on the conference version, "Explainable Federated Learning for On-Chain UAV Trust Scoring in Blockchain-Based Medical Delivery" (IEEE CSDE 2026).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Saimoon Al Farshi Oman</b><br>Department of Computer Science and Engineering<br>Bangladesh University of Business and Technology</div>
+    <div style="max-width:460px">Every number on this page is generated from the project's result files by <code>tools/build_site.py</code>. Illustrations in the interactive demo are marked as such.</div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Figure"><img alt=""><p></p></div>
+
+<script>
+window.DATA = {
+  e1: {
+    D2: { name: "D2 · PX4-SIH fleet", honest: 8.8,
+      v1: [37.6, 91.1, 59.1, 99.1],
+      c1: [8.8, 8.8, 0.0, 8.8],
+      c2: [17.4, 17.4, 0.0, 17.4],
+      c4: [33.3, 33.3, 0.0, 33.3] },
+    D1: { name: "D1 · UAV Attack (real flights)", honest: 8.3,
+      v1: [13.5, 71.9, 42.8, 79.3],
+      c1: [8.3, 8.3, 0.0, 8.3],
+      c2: [13.5, 13.5, 0.0, 13.5],
+      c4: [21.9, 21.9, 0.0, 21.9] },
+    D5: { name: "D5 · synthetic", honest: 0.0,
+      v1: [0.0, 2.7, 0.3, 32.0],
+      c1: [0.0, 0.0, 0.0, 0.0],
+      c2: [0.0, 0.0, 0.0, 0.0],
+      c4: [0.0, 0.0, 0.0, 0.0] }
+  },
+  ledger: {
+    raft: { name: "Raft-4", rates: [10, 50, 100, 200],
+      lap: [1022, 324, 20395, 62327],
+      lapFail: [0.0, 0.0, 11.2, 63.4],
+      x19: [1218, 447, 363, 413],
+      x19Fail: [0.0, 0.0, 0.0, 0.0],
+      note: "Raft-4 on three regions committed every transaction up to 200 decisions/s in every repetition. On the laptop the p99 crossed 20 s at 100/s." },
+    bft: { name: "SmartBFT-4", rates: [10, 50, 100, 200],
+      lap: [1534, 1545, 26084, 82922],
+      lapFail: [0.0, 0.0, 29.2, 77.7],
+      x19: [288, 304, 324, 22073],
+      x19Fail: [0.0, 0.0, 0.0, 49.2],
+      note: "Repetitions 1 and 2 shown. SmartBFT-4 committed every transaction up to 100/s and saturated at 200/s (47.9–49.2% failed). After the second overload it stopped committing for about eleven minutes, so repetition 3 failed." }
+  },
+  x5: {
+    raft: [0, 20, 24, 20, 2073],
+    bft: [0, 26, 27, 23, 103],
+    totRaft: 2137, totBft: 185
+  }
+};
+</script>
+<script src="assets/main.js"></script>
+</body>
+</html>
