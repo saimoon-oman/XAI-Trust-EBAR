@@ -66,7 +66,7 @@ Azure: 4-vCPU Linux machines in two (X13) or three (X19) regions.
 
 | Id | Dataset | In the archive | Licence / access |
 |---|---|---|---|
-| D2 | PX4-SIH fleet (generated for this work) | processed windows (`data/processed/px4sih/`) + generator (`src/sim/px4/`) | CC BY 4.0 |
+| D2 | PX4-SIH fleet (generated for this work) | generator (`src/sim/px4/`), flight list, splits and data card (`data/processed/px4sih/`). The processed windows (`windows.csv.gz`, 47 MB) are not included; regenerate with `make px4-plan`, `make px4`, then `python -m data.px4sih --build` | CC BY 4.0 |
 | D5 | synthetic telemetry | generator only (`src/telemetry_gen.py`, deterministic) | CC BY 4.0 |
 | D1 | UAV Attack Dataset (IEEE DataPort, doi:10.21227/00dg-0d12) | **not redistributed**: download from IEEE DataPort (free login), place as in `data/DATASHEET.md`, then `python -m data.uav_attack --build` | CC BY 4.0 (publisher terms) |
 | D3 | GPS spoofing (Mendeley, doi:10.17632/z7dj3yyzt8.3) | adapter `python -m data.mendeley --build` (raw file named in `data/DATASHEET.md`) | CC BY 4.0 |
