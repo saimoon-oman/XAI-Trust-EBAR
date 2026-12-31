@@ -61,7 +61,7 @@ missed their pre-set reading. All deviations are listed in that file.
 
 Two datasets are not in this repository because their terms do not allow it: D1 (UAV Attack Dataset, IEEE DataPort)
 and D9 (RflyMAD, non-commercial licence). `data/DATASHEET.md` says where to get them and how to rebuild the
-processed files. All other processed datasets are included with their licences.
+processed files. All other processed datasets are included with their licences. For the other datasets, the processed window files (`windows.csv.gz`) are not included because of their size; `data/DATASHEET.md` and `ARTIFACT.md` say how to rebuild them.
 
 ## Licences
 
@@ -69,7 +69,4 @@ processed files. All other processed datasets are included with their licences.
 - Our results, figures, documentation and the D2 PX4-SIH dataset: CC BY 4.0 ([`LICENSE-DATA.md`](LICENSE-DATA.md)).
 - Third-party datasets keep their own licences (see each `data/processed/*/datacard.md`).
 
-## How to cite
 
-See [`CITATION.cff`](CITATION.cff). Until the journal article is out, please cite the software archive and the
-CSDE 2026 paper.
